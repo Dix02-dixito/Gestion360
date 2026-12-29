@@ -1,0 +1,1637 @@
+@host = http://127.0.0.1:5260
+@base = {{host}}/api/v1
+@correo = jesus.rivera@neogear.pe
+@clave = Demo2026!
+@token = {{login.response.body.$.accessToken}}
+@refresh = {{login.response.body.$.refreshToken}}
+@foto = ./ejemplo.png
+@producto = 00000000-0000-0000-0000-000000000000
+@codigo = 000000
+@libro = ./Productos.xlsx
+@cuentaNegocio = {{baseDemo.response.body.$.cobros[0].cuentaId}}
+@idCategoria = {{altaCategoria.response.body.$.id}}
+@idCliente = {{altaCliente.response.body.$.id}}
+@idProducto = {{altaProducto.response.body.$.id}}
+@idVenta = {{altaVenta.response.body.$.id}}
+@idPedido = {{altaPedido.response.body.$.id}}
+@idDevolucion = {{altaDevolucion.response.body.$.id}}
+
+@idProveedor = {{altaProveedor.response.body.$.id}}
+@idMateria = {{altaMateria.response.body.$.id}}
+@idCompra = {{altaCompra.response.body.$.id}}
+@idReceta = {{altaReceta.response.body.$.id}}
+@idLote = {{altaLote.response.body.$.id}}
+@comprobante = ./comprobante.pdf
+
+@idCuentaNueva = {{crearCuenta.response.body.$.id}}
+@idPersonal = {{cuentasPersonales.response.body.$.items[0].id}}
+@idRubro = {{crearRubro.response.body.$.id}}
+@idMovimiento = {{ingresoManual.response.body.$.id}}
+@idTransferencia = {{transferir.response.body.$.id}}
+
+### Estado de SQL Server
+GET {{host}}/health
+
+### Documento OpenAPI
+GET {{host}}/swagger/v1/swagger.json
+
+### Iniciar sesión
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"correo":"{{correo}}","password":"{{clave}}"}
+
+### Datos del administrador
+# @name perfil
+GET {{base}}/perfil
+Authorization: Bearer {{token}}
+
+### Editar perfil
+PUT {{base}}/perfil
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Jesús Rivera",
+  "correo": "{{correo}}",
+  "telefono": "999000360",
+  "rowVersion": "{{perfil.response.body.$.rowVersion}}"
+}
+
+### Preferencias del administrador
+PUT {{base}}/perfil/preferencias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "espacioInicial": "Personal",
+  "idioma": "es-PE",
+  "zonaHoraria": "America/Lima",
+  "notificaciones": true,
+  "rowVersion": "{{perfil.response.body.$.preferencias.rowVersion}}"
+}
+
+### Avatar
+# @name avatar
+POST {{base}}/perfil/avatar
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=Gestion360
+
+--Gestion360
+Content-Disposition: form-data; name="archivo"; filename="avatar.png"
+Content-Type: image/png
+
+< {{foto}}
+--Gestion360--
+
+### Descargar avatar con autorización
+GET {{base}}/archivos/{{avatar.response.body.$.original.id}}
+Authorization: Bearer {{token}}
+
+### Avance de configuración
+GET {{base}}/negocio/setup-status
+Authorization: Bearer {{token}}
+
+### Obtener negocio
+# @name negocio
+GET {{base}}/negocio
+Authorization: Bearer {{token}}
+
+### Guardar negocio
+PUT {{base}}/negocio
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre":"NeoGear Perú",
+  "ruc":"20601234565",
+  "rubro":"Periféricos gamer y moda DTF",
+  "telefono":"999000360",
+  "direccion":"C.C. Compuplaza, Av. Garcilaso de la Vega 1348, Lima",
+  "correo":"{{correo}}",
+  "moneda":"PEN",
+  "stockMinimoPorDefecto":5,
+  "preciosConIgv":true,
+  "alertas":true,
+  "ventasAlCredito":true,
+  "pasoCompletado":3,
+  "rowVersion":"{{negocio.response.body.$.rowVersion}}"
+}
+
+### Logo
+POST {{base}}/negocio/logo
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=Gestion360
+
+--Gestion360
+Content-Disposition: form-data; name="archivo"; filename="logo.png"
+Content-Type: image/png
+
+< {{foto}}
+--Gestion360--
+
+### Indicadores del mes
+GET {{base}}/espacios/resumen
+Authorization: Bearer {{token}}
+
+### Notificaciones del negocio
+# @name avisos
+GET {{base}}/notificaciones?page=1&pageSize=10&search=Reponer&sortBy=createdAt&sortDir=desc&noLeidas=true&espacio=Negocio
+Authorization: Bearer {{token}}
+
+### Leer una notificación
+PATCH {{base}}/notificaciones/{{avisos.response.body.$.items[0].id}}/leer
+Authorization: Bearer {{token}}
+
+### Leer todas las del negocio
+PATCH {{base}}/notificaciones/leer-todas?espacio=Negocio
+Authorization: Bearer {{token}}
+
+### Archivar la primera notificación consultada
+DELETE {{base}}/notificaciones/{{avisos.response.body.$.items[0].id}}
+Authorization: Bearer {{token}}
+
+### Preferencias de notificación
+# @name preferencias
+GET {{base}}/notificaciones/preferencias
+Authorization: Bearer {{token}}
+
+### Guardar alertas
+PUT {{base}}/notificaciones/preferencias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "notificaciones":true,"stock":true,"pedidos":true,
+  "vencimientos":true,"presupuestos":true,"pagos":true,
+  "rowVersion":"{{preferencias.response.body.$.rowVersion}}"
+}
+
+### Agregar una imagen de producto
+# @name imagen
+POST {{base}}/productos/{{producto}}/imagenes
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=Gestion360
+
+--Gestion360
+Content-Disposition: form-data; name="archivo"; filename="tienda.png"
+Content-Type: image/png
+
+< {{foto}}
+--Gestion360--
+
+### Listar imágenes
+GET {{base}}/productos/{{producto}}/imagenes?page=1&pageSize=10&search=tienda&sortBy=principal&sortDir=desc
+Authorization: Bearer {{token}}
+
+### Seleccionar la imagen principal
+PATCH {{base}}/productos/{{producto}}/imagenes/{{imagen.response.body.$.id}}/principal
+Authorization: Bearer {{token}}
+
+### Archivar la imagen
+DELETE {{base}}/productos/{{producto}}/imagenes/{{imagen.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Renovar una sola vez por cada inicio de sesión
+# @name rotacion
+POST {{base}}/auth/refresh
+Content-Type: application/json
+
+{"refreshToken":"{{refresh}}"}
+
+### Cerrar la sesión renovada
+POST {{base}}/auth/logout
+Content-Type: application/json
+
+{"refreshToken":"{{rotacion.response.body.$.refreshToken}}"}
+
+### Cambio de contraseña independiente. Requiere una sesión vigente.
+PUT {{base}}/perfil/password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"passwordActual":"{{clave}}","nuevaPassword":"ClavePrueba2026!"}
+
+### Solicitar código por correo
+POST {{base}}/auth/forgot-password
+Content-Type: application/json
+
+{"correo":"{{correo}}"}
+
+### Verificar el código recibido
+# @name verificacion
+POST {{base}}/auth/verify-code
+Content-Type: application/json
+
+{"correo":"{{correo}}","codigo":"{{codigo}}"}
+
+### Restablecer la contraseña y revocar todas las sesiones
+POST {{base}}/auth/reset-password
+Content-Type: application/json
+
+{
+  "correo":"{{correo}}",
+  "tokenRestablecimiento":"{{verificacion.response.body.$.tokenRestablecimiento}}",
+  "nuevaPassword":"Restablecida2026!"
+}
+
+### Comercio · Seleccionar una venta de la demo para identificar la cuenta de caja
+# @name ventasDemo
+GET {{base}}/ventas?estado=Pagada&metodo=Efectivo&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Consultar los cobros de la venta demo
+# @name baseDemo
+GET {{base}}/ventas/{{ventasDemo.response.body.$.items[0].id}}
+Authorization: Bearer {{token}}
+
+### Dashboard del negocio
+GET {{base}}/negocio/dashboard?periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Listar categorias
+GET {{base}}/categorias?page=1&pageSize=10&sortBy=nombre&sortDir=asc
+Authorization: Bearer {{token}}
+
+### Crear categoria
+# @name altaCategoria
+POST {{base}}/categorias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Estampados especiales",
+  "color": "#0D9488"
+}
+
+### Consultar categoria
+# @name verCategoria
+GET {{base}}/categorias/{{idCategoria}}
+Authorization: Bearer {{token}}
+
+### Editar categoria
+PUT {{base}}/categorias/{{idCategoria}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Estampados especiales",
+  "color": "#0D9488",
+  "descripcion": "Prendas de edición limitada",
+  "rowVersion": "{{verCategoria.response.body.$.rowVersion}}"
+}
+
+### Listar clientes
+GET {{base}}/clientes?page=1&pageSize=10&sortBy=nombre&sortDir=asc
+Authorization: Bearer {{token}}
+
+### Crear cliente
+# @name altaCliente
+POST {{base}}/clientes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "María Ruiz",
+  "tipo": "Persona",
+  "correo": "maria@example.com"
+}
+
+### Consultar cliente
+# @name verCliente
+GET {{base}}/clientes/{{idCliente}}
+Authorization: Bearer {{token}}
+
+### Editar cliente
+PUT {{base}}/clientes/{{idCliente}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "María Ruiz",
+  "tipo": "Persona",
+  "correo": "maria@example.com",
+  "distrito": "Lince",
+  "rowVersion": "{{verCliente.response.body.$.rowVersion}}"
+}
+
+### Listar productos
+GET {{base}}/productos?page=1&pageSize=10&sortBy=nombre&sortDir=asc
+Authorization: Bearer {{token}}
+
+### Crear producto
+# @name altaProducto
+POST {{base}}/productos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Polo Neo",
+  "sku": "NG-POL-XL",
+  "categoriaId": "{{idCategoria}}",
+  "costo": 25,
+  "precio": 60,
+  "stockInicial": 20,
+  "stockMinimo": 4
+}
+
+### Consultar producto
+# @name verProducto
+GET {{base}}/productos/{{idProducto}}
+Authorization: Bearer {{token}}
+
+### Editar producto
+PUT {{base}}/productos/{{idProducto}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Polo Neo",
+  "sku": "NG-POL-XL",
+  "categoriaId": "{{idCategoria}}",
+  "costo": 25,
+  "precio": 60,
+  "stockInicial": 20,
+  "stockMinimo": 4,
+  "ubicacion": "A-03",
+  "rowVersion": "{{verProducto.response.body.$.producto.rowVersion}}"
+}
+
+### Descargar plantilla con referencias del negocio
+GET {{base}}/productos/plantilla-importacion
+Authorization: Bearer {{token}}
+
+### Importar el archivo completado
+POST {{base}}/productos/importar
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=Gestion360
+
+--Gestion360
+Content-Disposition: form-data; name="archivo"; filename="Productos.xlsx"
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+
+< {{libro}}
+--Gestion360--
+
+### Inventario valorizado
+GET {{base}}/inventario/existencias?categoriaId={{idCategoria}}&situacion=Normal
+Authorization: Bearer {{token}}
+
+### Registrar una merma
+POST {{base}}/inventario/ajustes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productoId": "{{idProducto}}",
+  "aumentar": false,
+  "cantidad": 1,
+  "motivo": "MermaODano",
+  "observacion": "Costura dañada"
+}
+
+### Historial del producto
+GET {{base}}/inventario/movimientos?productoId={{idProducto}}&periodo=mes-actual
+Authorization: Bearer {{token}}
+
+### Catálogo del punto de venta
+GET {{base}}/pos/productos?search=Neo&categoriaId={{idCategoria}}
+Authorization: Bearer {{token}}
+
+### Venta parcial con descuento
+# @name altaVenta
+POST {{base}}/ventas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaId": "{{cuentaNegocio}}",
+  "metodo": "Efectivo",
+  "clienteId": "{{idCliente}}",
+  "items": [
+    {
+      "productoId": "{{idProducto}}",
+      "cantidad": 2
+    }
+  ],
+  "descuento": 2,
+  "montoRecibido": 70
+}
+
+### Cartera del cliente
+GET {{base}}/cuentas-por-cobrar?clienteId={{idCliente}}&documento=Venta
+Authorization: Bearer {{token}}
+
+### Cobrar los 48 soles restantes
+POST {{base}}/cobros
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaId": "{{cuentaNegocio}}",
+  "metodo": "Efectivo",
+  "documento": "Venta",
+  "documentoId": "{{idVenta}}",
+  "monto": 48
+}
+
+### Descargar comprobante PDF
+GET {{base}}/ventas/{{idVenta}}/comprobante
+Authorization: Bearer {{token}}
+
+### Alternativa a la devolución · Anular la venta completa
+POST {{base}}/ventas/{{idVenta}}/anular
+Authorization: Bearer {{token}}
+
+### Crear pedido con anticipo
+# @name altaPedido
+POST {{base}}/pedidos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaId": "{{cuentaNegocio}}",
+  "metodo": "Efectivo",
+  "clienteId": "{{idCliente}}",
+  "canal": "WhatsApp",
+  "fechaEntrega": "{{$datetime iso8601 5 d}}",
+  "items": [
+    {
+      "productoId": "{{idProducto}}",
+      "cantidad": 2
+    }
+  ],
+  "anticipo": 30
+}
+
+### Pedidos por canal
+GET {{base}}/pedidos?canal=WhatsApp&estado=Pendiente
+Authorization: Bearer {{token}}
+
+### Tablero Kanban por columna
+GET {{base}}/pedidos/kanban?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Obtener detalle e historial del pedido
+# @name verPedido
+GET {{base}}/pedidos/{{idPedido}}
+Authorization: Bearer {{token}}
+
+### Actualizar el pedido pendiente
+PUT {{base}}/pedidos/{{idPedido}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaId": "{{cuentaNegocio}}",
+  "metodo": "Efectivo",
+  "clienteId": "{{idCliente}}",
+  "canal": "WhatsApp",
+  "fechaEntrega": "{{$datetime iso8601 5 d}}",
+  "items": [
+    {
+      "productoId": "{{idProducto}}",
+      "cantidad": 2
+    }
+  ],
+  "anticipo": 30,
+  "notas": "Recojo en tienda",
+  "rowVersion": "{{verPedido.response.body.$.rowVersion}}"
+}
+
+### Avanzar el pedido a preparación
+PATCH {{base}}/pedidos/{{idPedido}}/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "estado": "EnPreparacion"
+}
+
+### Cancelar el pedido y solicitar devolución de sus pagos
+POST {{base}}/pedidos/{{idPedido}}/cancelar
+Authorization: Bearer {{token}}
+
+### Devoluciones pendientes
+GET {{base}}/devoluciones?estado=Pendiente
+Authorization: Bearer {{token}}
+
+### Crear solicitud sobre una venta vigente
+# @name altaDevolucion
+POST {{base}}/devoluciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ventaId": "{{idVenta}}",
+  "productoId": "{{idProducto}}",
+  "cantidad": 1,
+  "motivo": "Empaque intacto",
+  "solucion": "Reembolso",
+  "reingresarStock": true
+}
+
+### Consultar la devolución
+# @name verDevolucion
+GET {{base}}/devoluciones/{{idDevolucion}}
+Authorization: Bearer {{token}}
+
+### Enviar a revisión
+PUT {{base}}/devoluciones/{{idDevolucion}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ventaId": "{{idVenta}}",
+  "productoId": "{{idProducto}}",
+  "cantidad": 1,
+  "motivo": "Empaque intacto",
+  "solucion": "Reembolso",
+  "reingresarStock": true,
+  "enRevision": true,
+  "rowVersion": "{{verDevolucion.response.body.$.rowVersion}}"
+}
+
+### Resolver con reembolso
+POST {{base}}/devoluciones/{{idDevolucion}}/aprobar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaId": "{{cuentaNegocio}}"
+}
+
+### Alternativa a aprobar · Rechazar la devolución pendiente
+POST {{base}}/devoluciones/{{idDevolucion}}/rechazar
+Authorization: Bearer {{token}}
+
+### Archivar · devoluciones
+PATCH {{base}}/devoluciones/{{idDevolucion}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar · devoluciones
+PATCH {{base}}/devoluciones/{{idDevolucion}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo · devoluciones
+DELETE {{base}}/devoluciones/{{idDevolucion}}
+Authorization: Bearer {{token}}
+
+### Archivar · pedidos
+PATCH {{base}}/pedidos/{{idPedido}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar · pedidos
+PATCH {{base}}/pedidos/{{idPedido}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo · pedidos
+DELETE {{base}}/pedidos/{{idPedido}}
+Authorization: Bearer {{token}}
+
+### Archivar · productos
+PATCH {{base}}/productos/{{idProducto}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar · productos
+PATCH {{base}}/productos/{{idProducto}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo · productos
+DELETE {{base}}/productos/{{idProducto}}
+Authorization: Bearer {{token}}
+
+### Archivar · clientes
+PATCH {{base}}/clientes/{{idCliente}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar · clientes
+PATCH {{base}}/clientes/{{idCliente}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo · clientes
+DELETE {{base}}/clientes/{{idCliente}}
+Authorization: Bearer {{token}}
+
+### Archivar · categorias
+PATCH {{base}}/categorias/{{idCategoria}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar · categorias
+PATCH {{base}}/categorias/{{idCategoria}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo · categorias
+DELETE {{base}}/categorias/{{idCategoria}}
+Authorization: Bearer {{token}}
+
+### Abastecimiento · Listar proveedores
+GET {{base}}/proveedores?page=1&pageSize=10&sortBy=razonSocial&sortDir=asc
+Authorization: Bearer {{token}}
+
+### Crear proveedores
+# @name altaProveedor
+POST {{base}}/proveedores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "razonSocial": "Estampados Industriales SAC",
+  "ruc": "20607891236",
+  "rubro": "Textil",
+  "contacto": "José Nieto",
+  "telefono": "900221310"
+}
+
+### Consultar ficha de proveedores
+# @name verProveedor
+GET {{base}}/proveedores/{{idProveedor}}
+Authorization: Bearer {{token}}
+
+### Editar proveedores
+PUT {{base}}/proveedores/{{idProveedor}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "razonSocial": "Estampados Industriales SAC",
+  "ruc": "20607891236",
+  "rubro": "Textil",
+  "contacto": "José Nieto",
+  "telefono": "900221310",
+  "rowVersion": "{{verProveedor.response.body.$.rowVersion}}"
+}
+
+### Listar materias-primas
+GET {{base}}/materias-primas?page=1&pageSize=10&unidad=m&sortBy=stock&sortDir=desc
+Authorization: Bearer {{token}}
+
+### Crear materias-primas
+# @name altaMateria
+POST {{base}}/materias-primas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Film mate",
+  "unidad": "m",
+  "costo": 8.5,
+  "stock": 20,
+  "stockMinimo": 4,
+  "proveedorId": "{{idProveedor}}"
+}
+
+### Consultar ficha de materias-primas
+# @name verMateria
+GET {{base}}/materias-primas/{{idMateria}}
+Authorization: Bearer {{token}}
+
+### Editar materias-primas
+PUT {{base}}/materias-primas/{{idMateria}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Film mate",
+  "unidad": "m",
+  "costo": 8.5,
+  "stock": 20,
+  "stockMinimo": 4,
+  "proveedorId": "{{idProveedor}}",
+  "rowVersion": "{{verMateria.response.body.$.rowVersion}}"
+}
+
+### Compras del mes
+GET {{base}}/compras?periodo=mes-actual&page=1&pageSize=10&sortBy=fecha&sortDir=desc
+Authorization: Bearer {{token}}
+
+### Compra mixta a crédito · Para contado, cambia condicion y agrega cuentaId
+# @name altaCompra
+POST {{base}}/compras
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "proveedorId": "{{idProveedor}}",
+  "comprobante": "F002-45123",
+  "condicion": "Credito15",
+  "items": [
+    {
+      "tipo": "Producto",
+      "productoId": "{{idProducto}}",
+      "cantidad": 3,
+      "costoUnitario": 20
+    },
+    {
+      "tipo": "MateriaPrima",
+      "materiaPrimaId": "{{idMateria}}",
+      "cantidad": 2.5,
+      "costoUnitario": 8.5
+    }
+  ]
+}
+
+### Consultar líneas y pagos de la compra
+# @name verCompra
+GET {{base}}/compras/{{idCompra}}
+Authorization: Bearer {{token}}
+
+### Adjuntar comprobante PDF · Asigna la ruta del archivo local a @comprobante
+POST {{base}}/compras/{{idCompra}}/adjunto
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=Gestion360Comprobante
+
+--Gestion360Comprobante
+Content-Disposition: form-data; name="archivo"; filename="comprobante.pdf"
+Content-Type: application/pdf
+
+< {{comprobante}}
+--Gestion360Comprobante--
+
+### Buscar la deuda de esta compra
+# @name deudas
+GET {{base}}/cuentas-por-pagar?proveedorId={{idProveedor}}&search=F002-45123&estado=Pendiente&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Abono desde la cuenta comercial de la demo
+POST {{base}}/pagos-proveedor
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaPorPagarId": "{{verCompra.response.body.$.cuentaPorPagarId}}",
+  "cuentaId": "{{cuentaNegocio}}",
+  "monto": 25,
+  "rowVersion": "{{deudas.response.body.$.items[0].rowVersion}}"
+}
+
+### Anular la compra y revertir el abono
+POST {{base}}/compras/{{idCompra}}/anular
+Authorization: Bearer {{token}}
+
+### Listar recetas
+GET {{base}}/recetas?page=1&pageSize=10&estado=Activo&sortBy=nombre
+Authorization: Bearer {{token}}
+
+### Crear recetas
+# @name altaReceta
+POST {{base}}/recetas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Impresión mate",
+  "productoId": "{{idProducto}}",
+  "rendimiento": 10,
+  "insumos": [
+    {
+      "materiaPrimaId": "{{idMateria}}",
+      "cantidad": 2.5
+    }
+  ],
+  "manoObra": 20,
+  "costosIndirectos": 4
+}
+
+### Consultar ficha de recetas
+# @name verReceta
+GET {{base}}/recetas/{{idReceta}}
+Authorization: Bearer {{token}}
+
+### Editar recetas
+PUT {{base}}/recetas/{{idReceta}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Impresión mate",
+  "productoId": "{{idProducto}}",
+  "rendimiento": 10,
+  "insumos": [
+    {
+      "materiaPrimaId": "{{idMateria}}",
+      "cantidad": 2.5
+    }
+  ],
+  "manoObra": 20,
+  "costosIndirectos": 4,
+  "rowVersion": "{{verReceta.response.body.$.rowVersion}}"
+}
+
+### Desglose de costos
+GET {{base}}/recetas/{{idReceta}}/costeo
+Authorization: Bearer {{token}}
+
+### Simular el margen para un precio de venta
+GET {{base}}/recetas/{{idReceta}}/simular-precio?precio=39.9
+Authorization: Bearer {{token}}
+
+### Disponibilidad y faltantes para dos lotes
+GET {{base}}/recetas/{{idReceta}}/disponibilidad?lotes=2
+Authorization: Bearer {{token}}
+
+### Producción del mes
+GET {{base}}/lotes?periodo=mes-actual&page=1&pageSize=10&sortBy=fecha&sortDir=desc
+Authorization: Bearer {{token}}
+
+### Abrir un lote y consumir materias primas
+# @name altaLote
+POST {{base}}/lotes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "recetaId": "{{idReceta}}",
+  "numeroLotes": 2,
+  "responsable": "Jesús Rivera"
+}
+
+### Consultar rendimiento y consumos
+# @name verLote
+GET {{base}}/lotes/{{idLote}}
+Authorization: Bearer {{token}}
+
+### Registrar la producción terminada
+POST {{base}}/lotes/{{idLote}}/terminar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "unidadesObtenidas": 19,
+  "desperdicio": 1,
+  "motivo": "Falla de estampado",
+  "rowVersion": "{{verLote.response.body.$.rowVersion}}"
+}
+
+### Archivar · recetas
+PATCH {{base}}/recetas/{{idReceta}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar · recetas
+PATCH {{base}}/recetas/{{idReceta}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo · recetas
+DELETE {{base}}/recetas/{{idReceta}}
+Authorization: Bearer {{token}}
+
+### Archivar · materias-primas
+PATCH {{base}}/materias-primas/{{idMateria}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar · materias-primas
+PATCH {{base}}/materias-primas/{{idMateria}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo · materias-primas
+DELETE {{base}}/materias-primas/{{idMateria}}
+Authorization: Bearer {{token}}
+
+### Archivar · proveedores
+PATCH {{base}}/proveedores/{{idProveedor}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar · proveedores
+PATCH {{base}}/proveedores/{{idProveedor}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo · proveedores
+DELETE {{base}}/proveedores/{{idProveedor}}
+Authorization: Bearer {{token}}
+
+### Finanzas · Elegir una cuenta personal activa de la demo
+# @name cuentasPersonales
+GET {{base}}/cuentas?espacio=Personal&estado=Activo&page=1&pageSize=10&sortBy=nombre
+Authorization: Bearer {{token}}
+
+### Patrimonio consolidado
+GET {{base}}/cuentas/resumen
+Authorization: Bearer {{token}}
+
+### Abrir una cuenta de negocio
+# @name crearCuenta
+POST {{base}}/cuentas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Caja ferias",
+  "tipo": "Efectivo",
+  "espacio": "Negocio",
+  "saldoInicial": 0
+}
+
+### Consultar versión de la cuenta
+# @name cuentaNueva
+GET {{base}}/cuentas/{{idCuentaNueva}}
+Authorization: Bearer {{token}}
+
+### Editar referencia y conservar saldo de apertura
+PUT {{base}}/cuentas/{{idCuentaNueva}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Caja ferias",
+  "tipo": "Efectivo",
+  "espacio": "Negocio",
+  "saldoInicial": 0,
+  "referencia": "Puesto 4",
+  "rowVersion": "{{cuentaNueva.response.body.$.rowVersion}}"
+}
+
+### Listar categorías comerciales
+GET {{base}}/finanzas/categorias?tipo=Ingreso&estado=Activo&sortBy=nombre&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Crear categoría financiera
+# @name crearRubro
+POST {{base}}/finanzas/categorias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Servicios externos",
+  "tipo": "Ingreso"
+}
+
+### Consultar participación de la categoría
+# @name rubro
+GET {{base}}/finanzas/categorias/{{idRubro}}
+Authorization: Bearer {{token}}
+
+### Editar categoría
+PUT {{base}}/finanzas/categorias/{{idRubro}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Servicio de montaje",
+  "tipo": "Ingreso",
+  "rowVersion": "{{rubro.response.body.$.rowVersion}}"
+}
+
+### Subir comprobante opcional · Asigna la ruta del archivo local a @comprobante
+# @name comprobanteCaja
+POST {{base}}/finanzas/comprobantes
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=Gestion360Caja
+
+--Gestion360Caja
+Content-Disposition: form-data; name="archivo"; filename="comprobante.pdf"
+Content-Type: application/pdf
+
+< {{comprobante}}
+--Gestion360Caja--
+
+### Registrar ingreso mensual · Opcionalmente agrega comprobanteId con el id de comprobanteCaja
+# @name ingresoManual
+POST {{base}}/finanzas/movimientos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaId": "{{idCuentaNueva}}",
+  "categoriaId": "{{idRubro}}",
+  "tipo": "Ingreso",
+  "monto": 250,
+  "descripcion": "Montaje de equipos",
+  "recurrente": true
+}
+
+### Consultar caja del negocio
+GET {{base}}/caja/movimientos?cuentaId={{idCuentaNueva}}&tipo=Ingreso&estado=Vigente&periodo=mes-actual&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Flujo y saldos de caja
+GET {{base}}/caja/resumen?periodo=mes-actual&cuentaId={{idCuentaNueva}}
+Authorization: Bearer {{token}}
+
+### Arqueo de caja
+POST {{base}}/caja/cierre
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaId": "{{idCuentaNueva}}",
+  "contado": 249.5,
+  "observacion": "Cierre de turno"
+}
+
+### Historial de arqueos
+GET {{base}}/caja/cierres?cuentaId={{idCuentaNueva}}&sortBy=fecha&sortDir=desc&pageSize=10
+Authorization: Bearer {{token}}
+
+### Detener la programación sin revertir el asiento
+PATCH {{base}}/finanzas/movimientos/{{idMovimiento}}/detener-recurrencia
+Authorization: Bearer {{token}}
+
+### Retiro del propietario · Ejecuta ventasDemo y baseDemo antes de esta solicitud
+# @name transferir
+POST {{base}}/transferencias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaOrigenId": "{{cuentaNegocio}}",
+  "cuentaDestinoId": "{{idPersonal}}",
+  "monto": 25,
+  "concepto": "Ahorro personal"
+}
+
+### Verificar ambas cuentas de la transferencia
+GET {{base}}/transferencias/{{idTransferencia}}
+Authorization: Bearer {{token}}
+
+### Buscar transferencias entre espacios
+GET {{base}}/transferencias?tipo=RetiroPropietario&espacio=Personal&page=1&pageSize=10&sortBy=fecha&sortDir=desc
+Authorization: Bearer {{token}}
+
+### Consultar movimientos de la cuenta de destino
+GET {{base}}/cuentas/{{idPersonal}}/movimientos?origen=Transferencia&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Estado de resultados
+GET {{base}}/reportes/estado-resultados?periodo=mes-actual
+Authorization: Bearer {{token}}
+
+### Comparar los últimos seis meses
+GET {{base}}/reportes/comparativo-mensual?periodo=ultimos-6-meses&sortBy=mes&sortDir=asc
+Authorization: Bearer {{token}}
+
+### Ventas y cobros según método
+GET {{base}}/reportes/ventas-por-metodo?periodo=ultimos-3-meses
+Authorization: Bearer {{token}}
+
+### Margen mensual
+GET {{base}}/reportes/margen-mensual?periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Rendimiento, clases ABC y dispersión
+GET {{base}}/reportes/rendimiento-productos?periodo=ultimos-6-meses&sortBy=ventas&sortDir=desc&pageSize=10
+Authorization: Bearer {{token}}
+
+### Recomendaciones de inventario
+GET {{base}}/reportes/recomendaciones?periodo=mes-actual&sortBy=montoInmovilizado&sortDir=desc
+Authorization: Bearer {{token}}
+
+### Revertir el ingreso de la cuenta de prueba
+POST {{base}}/caja/movimientos/{{idMovimiento}}/anular
+Authorization: Bearer {{token}}
+
+### Archivar categoría financiera
+PATCH {{base}}/finanzas/categorias/{{idRubro}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar categoría financiera
+PATCH {{base}}/finanzas/categorias/{{idRubro}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo de la categoría financiera
+DELETE {{base}}/finanzas/categorias/{{idRubro}}
+Authorization: Bearer {{token}}
+
+### Archivar cuenta con saldo cero
+PATCH {{base}}/cuentas/{{idCuentaNueva}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar cuenta con saldo cero
+PATCH {{base}}/cuentas/{{idCuentaNueva}}/restaurar
+Authorization: Bearer {{token}}
+
+### Borrado lógico alternativo de la cuenta con saldo cero
+DELETE {{base}}/cuentas/{{idCuentaNueva}}
+Authorization: Bearer {{token}}
+
+### Mi día a día · Ejecuta login y cuentasPersonales antes de iniciar este bloque
+GET {{base}}/personal/dashboard?periodo=mes-actual
+Authorization: Bearer {{token}}
+
+### Listar categorías personales
+GET {{base}}/personal/categorias?page=1&pageSize=10&tipo=Gasto&estado=Activo&sortBy=nombre
+Authorization: Bearer {{token}}
+
+### Crear registro de categorías personales
+# @name crearCategoriaPersonal
+POST {{base}}/personal/categorias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Paseos de fin de semana",
+  "tipo": "Gasto",
+  "icono": "map"
+}
+
+### Consultar registro de categorías personales
+# @name consultarCategoriaPersonal
+GET {{base}}/personal/categorias/{{crearCategoriaPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Editar registro de categorías personales
+PUT {{base}}/personal/categorias/{{crearCategoriaPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Paseos de fin de semana",
+  "tipo": "Gasto",
+  "icono": "park",
+  "rowVersion": "{{consultarCategoriaPersonal.response.body.$.rowVersion}}"
+}
+
+### Listar ingresos personales
+GET {{base}}/personal/ingresos?page=1&pageSize=10&periodo=mes-actual&sortBy=monto&sortDir=desc
+Authorization: Bearer {{token}}
+
+### Crear registro de ingresos personales
+# @name crearIngresoPersonal
+POST {{base}}/personal/ingresos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Clase particular",
+  "tipo": "Variable",
+  "monto": 200,
+  "cuentaId": "{{idPersonal}}",
+  "frecuencia": "PorProyecto"
+}
+
+### Consultar registro de ingresos personales
+# @name consultarIngresoPersonal
+GET {{base}}/personal/ingresos/{{crearIngresoPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Editar registro de ingresos personales
+PUT {{base}}/personal/ingresos/{{crearIngresoPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Clase particular",
+  "tipo": "Variable",
+  "monto": 220,
+  "cuentaId": "{{idPersonal}}",
+  "frecuencia": "PorProyecto",
+  "rowVersion": "{{consultarIngresoPersonal.response.body.$.rowVersion}}"
+}
+
+### Listar gastos personales
+GET {{base}}/personal/gastos?page=1&pageSize=10&periodo=mes-actual&categoriaId={{crearCategoriaPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Crear registro de gastos personales
+# @name crearGastoPersonal
+POST {{base}}/personal/gastos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "descripcion": "Salida al parque",
+  "categoriaId": "{{crearCategoriaPersonal.response.body.$.id}}",
+  "tipo": "Variable",
+  "monto": 50,
+  "cuentaId": "{{idPersonal}}",
+  "frecuencia": "Unica"
+}
+
+### Consultar registro de gastos personales
+# @name consultarGastoPersonal
+GET {{base}}/personal/gastos/{{crearGastoPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Editar registro de gastos personales
+PUT {{base}}/personal/gastos/{{crearGastoPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "descripcion": "Salida al parque",
+  "categoriaId": "{{crearCategoriaPersonal.response.body.$.id}}",
+  "tipo": "Variable",
+  "monto": 55,
+  "cuentaId": "{{idPersonal}}",
+  "frecuencia": "Unica",
+  "rowVersion": "{{consultarGastoPersonal.response.body.$.rowVersion}}"
+}
+
+### Listar recordatorios
+GET {{base}}/personal/recordatorios?page=1&pageSize=10&completado=false&sortBy=fecha
+Authorization: Bearer {{token}}
+
+### Crear registro de recordatorios
+# @name crearRecordatorioPersonal
+POST {{base}}/personal/recordatorios
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Renovar membresía",
+  "fecha": "{{crearIngresoPersonal.response.body.$.fecha}}",
+  "frecuencia": "Mensual",
+  "monto": 35
+}
+
+### Consultar registro de recordatorios
+# @name consultarRecordatorioPersonal
+GET {{base}}/personal/recordatorios/{{crearRecordatorioPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Editar registro de recordatorios
+PUT {{base}}/personal/recordatorios/{{crearRecordatorioPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Renovar membresía",
+  "fecha": "{{crearIngresoPersonal.response.body.$.fecha}}",
+  "frecuencia": "Mensual",
+  "monto": 35,
+  "rowVersion": "{{consultarRecordatorioPersonal.response.body.$.rowVersion}}",
+  "detalle": "Revisar el plan familiar"
+}
+
+### Consultar calendario del mes y proyecciones
+GET {{base}}/personal/calendario
+Authorization: Bearer {{token}}
+
+### Ver presupuesto de la categoría y recuperar el mes de Lima
+# @name limitesPersonales
+GET {{base}}/personal/presupuestos?categoriaId={{crearCategoriaPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Establecer el límite del mes · Para cambiarlo incluye rowVersion
+PUT {{base}}/personal/presupuestos/{{crearCategoriaPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "anio": {{limitesPersonales.response.body.$.anio}},
+  "mes": {{limitesPersonales.response.body.$.mes}},
+  "monto": 150
+}
+
+### Copiar presupuestos activos al siguiente mes sin sobrescribir
+POST {{base}}/personal/presupuestos/copiar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "anio": {{limitesPersonales.response.body.$.anio}},
+  "mes": {{limitesPersonales.response.body.$.mes}},
+  "sobrescribir": false
+}
+
+### Listar gastos hormiga
+GET {{base}}/personal/gastos-hormiga?page=1&pageSize=10&sortBy=totalMensual&sortDir=desc
+Authorization: Bearer {{token}}
+
+### Crear registro de gastos hormiga
+# @name crearGastoHormiga
+POST {{base}}/personal/gastos-hormiga
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "descripcion": "Bebida al pasear",
+  "costoUnitario": 4,
+  "vecesAlMes": 8,
+  "categoriaId": "{{crearCategoriaPersonal.response.body.$.id}}"
+}
+
+### Consultar registro de gastos hormiga
+# @name consultarGastoHormiga
+GET {{base}}/personal/gastos-hormiga/{{crearGastoHormiga.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Editar registro de gastos hormiga
+PUT {{base}}/personal/gastos-hormiga/{{crearGastoHormiga.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "descripcion": "Bebida al pasear",
+  "costoUnitario": 4,
+  "vecesAlMes": 10,
+  "categoriaId": "{{crearCategoriaPersonal.response.body.$.id}}",
+  "rowVersion": "{{consultarGastoHormiga.response.body.$.rowVersion}}"
+}
+
+### Comparar gastos hormiga con el mes anterior
+GET {{base}}/personal/gastos-hormiga/analisis
+Authorization: Bearer {{token}}
+
+### Proyectar ahorro sin modificar las cuentas
+POST {{base}}/personal/simulador
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "reduccionGeneral": 10,
+  "reducciones": [
+    {
+      "gastoHormigaId": "{{crearGastoHormiga.response.body.$.id}}",
+      "porcentaje": 50
+    }
+  ],
+  "meta": 1200,
+  "horizonteMeses": 12
+}
+
+### Guardar meta y calcular su cuota
+# @name guardarMeta
+POST {{base}}/personal/metas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Fondo de emergencia",
+  "monto": 1200,
+  "horizonteMeses": 12
+}
+
+### Buscar metas activas
+GET {{base}}/personal/metas?estado=Activo&sortBy=fecha&sortDir=desc&pageSize=10
+Authorization: Bearer {{token}}
+
+### Comparar gastos y tasas de ahorro mensuales
+GET {{base}}/personal/reportes?periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Archivar registro de metas
+PATCH {{base}}/personal/metas/{{guardarMeta.response.body.$.id}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar registro de metas
+PATCH {{base}}/personal/metas/{{guardarMeta.response.body.$.id}}/restaurar
+Authorization: Bearer {{token}}
+
+### Baja lógica en metas
+DELETE {{base}}/personal/metas/{{guardarMeta.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Archivar registro de gastos hormiga
+PATCH {{base}}/personal/gastos-hormiga/{{crearGastoHormiga.response.body.$.id}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar registro de gastos hormiga
+PATCH {{base}}/personal/gastos-hormiga/{{crearGastoHormiga.response.body.$.id}}/restaurar
+Authorization: Bearer {{token}}
+
+### Baja lógica en gastos hormiga
+DELETE {{base}}/personal/gastos-hormiga/{{crearGastoHormiga.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Archivar registro de recordatorios
+PATCH {{base}}/personal/recordatorios/{{crearRecordatorioPersonal.response.body.$.id}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar registro de recordatorios
+PATCH {{base}}/personal/recordatorios/{{crearRecordatorioPersonal.response.body.$.id}}/restaurar
+Authorization: Bearer {{token}}
+
+### Baja lógica en recordatorios
+DELETE {{base}}/personal/recordatorios/{{crearRecordatorioPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Archivar registro de gastos personales
+PATCH {{base}}/personal/gastos/{{crearGastoPersonal.response.body.$.id}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar registro de gastos personales
+PATCH {{base}}/personal/gastos/{{crearGastoPersonal.response.body.$.id}}/restaurar
+Authorization: Bearer {{token}}
+
+### Baja lógica en gastos personales
+DELETE {{base}}/personal/gastos/{{crearGastoPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Archivar registro de ingresos personales
+PATCH {{base}}/personal/ingresos/{{crearIngresoPersonal.response.body.$.id}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar registro de ingresos personales
+PATCH {{base}}/personal/ingresos/{{crearIngresoPersonal.response.body.$.id}}/restaurar
+Authorization: Bearer {{token}}
+
+### Baja lógica en ingresos personales
+DELETE {{base}}/personal/ingresos/{{crearIngresoPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Archivar registro de categorías personales
+PATCH {{base}}/personal/categorias/{{crearCategoriaPersonal.response.body.$.id}}/archivar
+Authorization: Bearer {{token}}
+
+### Restaurar registro de categorías personales
+PATCH {{base}}/personal/categorias/{{crearCategoriaPersonal.response.body.$.id}}/restaurar
+Authorization: Bearer {{token}}
+
+### Baja lógica en categorías personales
+DELETE {{base}}/personal/categorias/{{crearCategoriaPersonal.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Copia de seguridad · 15 hojas con el historial del administrador
+GET {{base}}/perfil/backup
+Authorization: Bearer {{token}}
+
+### Exporta en conjunto resultados, márgenes, ventas, rendimiento y recomendaciones. · XLSX
+GET {{base}}/reportes/financiero/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta movimientos de caja · XLSX
+GET {{base}}/caja/movimientos/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta resumen de caja · XLSX
+GET {{base}}/caja/resumen/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta cierres de caja · XLSX
+GET {{base}}/caja/cierres/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta categorías · XLSX
+GET {{base}}/categorias/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta categorías financieras · XLSX
+GET {{base}}/finanzas/categorias/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta categorías personales · XLSX
+GET {{base}}/personal/categorias/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta clientes · CSV
+GET {{base}}/clientes/exportar?formato=csv
+Authorization: Bearer {{token}}
+
+### Exporta cuentas por cobrar · XLSX
+GET {{base}}/cuentas-por-cobrar/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta compras · XLSX
+GET {{base}}/compras/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta cuentas · XLSX
+GET {{base}}/cuentas/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta patrimonio · XLSX
+GET {{base}}/cuentas/resumen/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta movimientos de cuenta · XLSX
+GET {{base}}/cuentas/{{idPersonal}}/movimientos/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta cuentas por pagar · XLSX
+GET {{base}}/cuentas-por-pagar/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta devoluciones · XLSX
+GET {{base}}/devoluciones/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta resumen de espacios · XLSX
+GET {{base}}/espacios/resumen/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta gastos hormiga · XLSX
+GET {{base}}/personal/gastos-hormiga/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta análisis de gastos hormiga · XLSX
+GET {{base}}/personal/gastos-hormiga/analisis/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta gastos personales · XLSX
+GET {{base}}/personal/gastos/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta imágenes de producto · XLSX
+GET {{base}}/productos/{{producto}}/imagenes/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta ingresos personales · XLSX
+GET {{base}}/personal/ingresos/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta existencias · XLSX
+GET {{base}}/inventario/existencias/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta movimientos de inventario · XLSX
+GET {{base}}/inventario/movimientos/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta lotes · XLSX
+GET {{base}}/lotes/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta materias primas · XLSX
+GET {{base}}/materias-primas/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta metas · XLSX
+GET {{base}}/personal/metas/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta dashboard negocio · XLSX
+GET {{base}}/negocio/dashboard/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta notificaciones · XLSX
+GET {{base}}/notificaciones/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta pedidos · XLSX
+GET {{base}}/pedidos/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta kanban de pedidos · XLSX
+GET {{base}}/pedidos/kanban/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta dashboard personal · XLSX
+GET {{base}}/personal/dashboard/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta calendario personal · XLSX
+GET {{base}}/personal/calendario/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta reporte personal · XLSX
+GET {{base}}/personal/reportes/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta productos pos · XLSX
+GET {{base}}/pos/productos/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta presupuestos · XLSX
+GET {{base}}/personal/presupuestos/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta productos · XLSX
+GET {{base}}/productos/exportar?formato=xlsx&estado=Activo&sortBy=nombre
+Authorization: Bearer {{token}}
+
+### Exporta proveedores · XLSX
+GET {{base}}/proveedores/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta recetas · XLSX
+GET {{base}}/recetas/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta costeo · XLSX
+GET {{base}}/recetas/{{idReceta}}/costeo/exportar?formato=xlsx
+Authorization: Bearer {{token}}
+
+### Exporta simulación de precio · XLSX
+GET {{base}}/recetas/{{idReceta}}/simular-precio/exportar?formato=xlsx&precio=69.90
+Authorization: Bearer {{token}}
+
+### Exporta disponibilidad · XLSX
+GET {{base}}/recetas/{{idReceta}}/disponibilidad/exportar?formato=xlsx&lotes=2
+Authorization: Bearer {{token}}
+
+### Exporta recordatorios · XLSX
+GET {{base}}/personal/recordatorios/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta estado de resultados · PDF
+GET {{base}}/reportes/estado-resultados/exportar?formato=pdf&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta comparativo mensual · XLSX
+GET {{base}}/reportes/comparativo-mensual/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta ventas por método · XLSX
+GET {{base}}/reportes/ventas-por-metodo/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta margen mensual · XLSX
+GET {{base}}/reportes/margen-mensual/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta rendimiento de productos · XLSX
+GET {{base}}/reportes/rendimiento-productos/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta recomendaciones · XLSX
+GET {{base}}/reportes/recomendaciones/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta transferencias · XLSX
+GET {{base}}/transferencias/exportar?formato=xlsx&periodo=ultimos-6-meses
+Authorization: Bearer {{token}}
+
+### Exporta ventas · XLSX
+GET {{base}}/ventas/exportar?formato=xlsx&periodo=ultimos-6-meses&estado=Pagada&sortBy=total&sortDir=desc
+Authorization: Bearer {{token}}

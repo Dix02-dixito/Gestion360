@@ -1,0 +1,89 @@
+name: gestion360
+
+x-backend: &backend
+  image: gestion360-api:local
+  build:
+    context: .
+    args:
+      CONFIGURATION: ${CONFIGURATION:-Debug}
+
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Configura MSSQL_SA_PASSWORD}
+    volumes:
+      - datos:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SELECT 1' > /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 25s
+
+  migrar:
+    <<: *backend
+    depends_on:
+      sql:
+        condition: service_healthy
+    command: ["${INICIALIZAR:---migrar}"]
+    environment:
+      DOTNET_ENVIRONMENT: Development
+      ConnectionStrings__Gestion360: "Server=sql;Database=Gestion360;User Id=sa;Password=${MSSQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True"
+      Logs__Archivo: "false"
+
+  permisos:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+    environment:
+      SQLCMDPASSWORD: ${MSSQL_SA_PASSWORD}
+      APP_DB_KEY: ${APP_DB_KEY:?Configura APP_DB_KEY}
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        [[ "$$APP_DB_KEY" =~ ^[0-9a-fA-F]{48,96}$$ ]] || exit 2
+        /opt/mssql-tools18/bin/sqlcmd -S sql -U sa -C -b -d Gestion360 -Q "
+          IF SUSER_ID(N'gestion360_app') IS NULL
+            CREATE LOGIN gestion360_app WITH PASSWORD = 'G360!$$APP_DB_KEY';
+          IF USER_ID(N'gestion360_app') IS NULL
+            CREATE USER gestion360_app FOR LOGIN gestion360_app;
+          IF SCHEMA_ID(N'HangFire') IS NULL EXEC(N'CREATE SCHEMA HangFire');
+          GRANT SELECT, INSERT, UPDATE, DELETE ON SCHEMA::dbo TO gestion360_app;
+          GRANT CONTROL ON SCHEMA::HangFire TO gestion360_app;
+          GRANT CREATE TABLE, CREATE PROCEDURE, CREATE TYPE TO gestion360_app;"
+
+  api:
+    <<: *backend
+    depends_on:
+      permisos:
+        condition: service_completed_successfully
+    environment:
+      DOTNET_ENVIRONMENT: Development
+      ConnectionStrings__Gestion360: "Server=sql;Database=Gestion360;User Id=gestion360_app;Password=G360!${APP_DB_KEY};Encrypt=True;TrustServerCertificate=True"
+      Jwt__Clave: ${JWT_KEY:?Configura JWT_KEY}
+      Hangfire__Activo: ${HANGFIRE_ACTIVO:-true}
+      Cors__OrigenProduccion: ${CORS_ORIGEN:-http://localhost:4200}
+      Smtp__Host: ${SMTP_HOST:-}
+      Smtp__Puerto: ${SMTP_PORT:-587}
+      Smtp__Usuario: ${SMTP_USER:-}
+      Smtp__Password: ${SMTP_PASSWORD:-}
+      Smtp__Remitente: ${SMTP_REMITENTE:-}
+    ports:
+      - "127.0.0.1:${API_PORT:-5260}:8080"
+    volumes:
+      - archivos:/app/wwwroot/uploads
+      - logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  datos:
+  archivos:
+  logs:

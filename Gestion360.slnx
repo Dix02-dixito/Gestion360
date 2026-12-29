@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Gestion360.Api/Gestion360.Api.csproj" />
+  <Project Path="Gestion360.Application/Gestion360.Application.csproj" />
+  <Project Path="Gestion360.Domain/Gestion360.Domain.csproj" />
+  <Project Path="Gestion360.Infrastructure/Gestion360.Infrastructure.csproj" />
+  <Project Path="Gestion360.Tests/Gestion360.Tests.csproj" />
+</Solution>

@@ -1,0 +1,3928 @@
+{
+  "Auth_Renovar": {
+    "solicitud": {
+      "refreshToken": "token-de-ejemplo"
+    },
+    "respuesta": {
+      "accessToken": "nuevo-jwt-de-ejemplo",
+      "expiraEn": "2026-12-29T12:15:00Z",
+      "refreshToken": "nuevo-token-de-ejemplo",
+      "refreshExpiraEn": "2027-01-05T12:00:00Z"
+    }
+  },
+  "Auth_Salir": {
+    "solicitud": {
+      "refreshToken": "token-de-ejemplo"
+    }
+  },
+  "Auth_SolicitarCodigo": {
+    "solicitud": {
+      "correo": "jesus.rivera@neogear.pe"
+    }
+  },
+  "Auth_VerificarCodigo": {
+    "solicitud": {
+      "correo": "jesus.rivera@neogear.pe",
+      "codigo": "042139"
+    },
+    "respuesta": {
+      "tokenRestablecimiento": "permiso-de-ejemplo",
+      "expiraEn": "2026-12-29T12:10:00Z"
+    }
+  },
+  "Auth_RestablecerPassword": {
+    "solicitud": {
+      "correo": "jesus.rivera@neogear.pe",
+      "tokenRestablecimiento": "permiso-de-ejemplo",
+      "nuevaPassword": "Prueba2026!"
+    }
+  },
+  "Caja_Movimientos": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "bd3456bf-1e93-463e-b5ed-76045d203912",
+          "fecha": "2026-12-27T02:26:35.0640487Z",
+          "cuentaId": "86556d1e-4354-46b4-9581-79dd30665cff",
+          "cuenta": "Yape Negocio",
+          "espacio": "Negocio",
+          "tipo": "Ingreso",
+          "origen": "Cobro",
+          "descripcion": "Anticipo P-0007",
+          "monto": 30,
+          "saldoResultante": 3655.5,
+          "categoriaId": "f1d29e32-bb38-4ecc-be29-f454fe403425",
+          "categoria": "Ventas y anticipos",
+          "comprobanteId": null,
+          "recurrente": false,
+          "proximaEjecucion": null,
+          "estado": "Vigente",
+          "anuladoEn": null,
+          "referenciaId": "98baf9c2-fa75-4443-a53f-6b43d7e25422",
+          "tipoTransferencia": null,
+          "rowVersion": "FY7SO2mHuUahNiG6JxSaYw=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 78,
+      "totalPages": 78
+    }
+  },
+  "Caja_Resumen": {
+    "respuesta": {
+      "desde": "2026-12-01T05:00:00Z",
+      "hastaExclusivo": "2027-01-01T05:00:00Z",
+      "saldoInicial": 15396.85,
+      "ingresos": 1966.7,
+      "egresos": 1262,
+      "transferenciasRecibidas": 0,
+      "transferenciasEnviadas": 400,
+      "ajustesAnulacion": 0,
+      "flujoNeto": 304.7,
+      "saldoFinal": 15701.55,
+      "cuentas": [
+        {
+          "cuentaId": "0262eef0-333f-439f-9452-fee31cbbfba5",
+          "nombre": "BCP Negocio",
+          "saldoInicial": 9805.0,
+          "saldoFinal": 8824.5,
+          "saldoActual": 8824.5
+        },
+        {
+          "cuentaId": "14dd53ff-f985-42e5-92d6-087d71b26211",
+          "nombre": "Caja tienda",
+          "saldoInicial": 2755.15,
+          "saldoFinal": 3221.55,
+          "saldoActual": 3221.55
+        },
+        {
+          "cuentaId": "86556d1e-4354-46b4-9581-79dd30665cff",
+          "nombre": "Yape Negocio",
+          "saldoInicial": 2836.7,
+          "saldoFinal": 3655.5,
+          "saldoActual": 3655.5
+        }
+      ],
+      "flujoDiario": [
+        {
+          "fecha": "2026-12-01",
+          "ingresos": 0,
+          "egresos": 1145,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": -1145.0,
+          "saldoFinal": 14251.85
+        },
+        {
+          "fecha": "2026-12-02",
+          "ingresos": 25,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 25,
+          "saldoFinal": 14276.85
+        },
+        {
+          "fecha": "2026-12-05",
+          "ingresos": 79,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 79,
+          "saldoFinal": 14355.85
+        },
+        {
+          "fecha": "2026-12-08",
+          "ingresos": 119.8,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 119.8,
+          "saldoFinal": 14475.65
+        },
+        {
+          "fecha": "2026-12-11",
+          "ingresos": 249,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 249,
+          "saldoFinal": 14724.65
+        },
+        {
+          "fecha": "2026-12-14",
+          "ingresos": 209,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 209,
+          "saldoFinal": 14933.65
+        },
+        {
+          "fecha": "2026-12-17",
+          "ingresos": 269,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 269,
+          "saldoFinal": 15202.65
+        },
+        {
+          "fecha": "2026-12-20",
+          "ingresos": 99.5,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 99.5,
+          "saldoFinal": 15302.15
+        },
+        {
+          "fecha": "2026-12-21",
+          "ingresos": 30,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 400,
+          "ajustesAnulacion": 0,
+          "flujoNeto": -370.0,
+          "saldoFinal": 14932.15
+        },
+        {
+          "fecha": "2026-12-22",
+          "ingresos": 30,
+          "egresos": 117,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": -87.0,
+          "saldoFinal": 14845.15
+        },
+        {
+          "fecha": "2026-12-23",
+          "ingresos": 549,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 549,
+          "saldoFinal": 15394.15
+        },
+        {
+          "fecha": "2026-12-24",
+          "ingresos": 60,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 60,
+          "saldoFinal": 15454.15
+        },
+        {
+          "fecha": "2026-12-26",
+          "ingresos": 247.4,
+          "egresos": 0,
+          "transferenciasRecibidas": 0,
+          "transferenciasEnviadas": 0,
+          "ajustesAnulacion": 0,
+          "flujoNeto": 247.4,
+          "saldoFinal": 15701.55
+        }
+      ]
+    }
+  },
+  "Caja_Anular": {
+    "respuesta": {
+      "id": "6acce874-227e-42c2-a9e0-4ce23256ee39",
+      "fecha": "2026-12-29T02:27:36.2645758Z",
+      "cuentaId": "cf3a7767-cdd8-41de-8efe-5477cf50c57a",
+      "cuenta": "Caja ferias",
+      "espacio": "Negocio",
+      "tipo": "Ingreso",
+      "origen": "Manual",
+      "descripcion": "Montaje de equipos",
+      "monto": 250,
+      "saldoResultante": 250,
+      "categoriaId": "ff7d902b-0488-43a7-822e-1c14f258b8aa",
+      "categoria": "Servicio de montaje",
+      "comprobanteId": null,
+      "recurrente": false,
+      "proximaEjecucion": null,
+      "estado": "Anulado",
+      "anuladoEn": "2026-12-29T02:27:36.6845013Z",
+      "referenciaId": null,
+      "tipoTransferencia": null,
+      "rowVersion": "1//O99P+VEeubD1L95JzpQ=="
+    }
+  },
+  "Caja_Cierres": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "ae073320-2873-4f8a-8cb1-7b80e3f8da33",
+          "cuentaId": "14dd53ff-f985-42e5-92d6-087d71b26211",
+          "cuenta": "Caja tienda",
+          "fecha": "2026-12-29T02:26:35.0640487Z",
+          "esperado": 3221.55,
+          "contado": 3221.55,
+          "diferencia": 0.0,
+          "observacion": null,
+          "rowVersion": "LgFVnKgi50K9+NpXRhKfaw=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 1,
+      "totalPages": 1
+    }
+  },
+  "Categorias_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "efffe7b6-2063-465e-af32-fbc9ee6b32b1",
+          "nombre": "Accesorios",
+          "descripcion": null,
+          "color": "#B45309",
+          "estado": "Activo",
+          "productos": 1,
+          "ventasMes": 25.0,
+          "rowVersion": "b+S//U/CnEaxYgnCEaLxZA=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 8,
+      "totalPages": 8
+    }
+  },
+  "Categorias_Crear": {
+    "solicitud": {
+      "nombre": "Estampados especiales",
+      "color": "#0D9488"
+    },
+    "respuesta": {
+      "id": "64e251ba-77fe-4d14-a9dc-c8f782efd1d5",
+      "nombre": "Estampados especiales",
+      "descripcion": null,
+      "color": "#0D9488",
+      "estado": "Activo",
+      "productos": 0,
+      "ventasMes": 0.0,
+      "rowVersion": "+f1WrFbt+0GLFKnqOPN1zw=="
+    }
+  },
+  "Categorias_Obtener": {
+    "respuesta": {
+      "id": "efffe7b6-2063-465e-af32-fbc9ee6b32b1",
+      "nombre": "Accesorios",
+      "descripcion": null,
+      "color": "#B45309",
+      "estado": "Activo",
+      "productos": 1,
+      "ventasMes": 25.0,
+      "rowVersion": "b+S//U/CnEaxYgnCEaLxZA=="
+    }
+  },
+  "Categorias_Actualizar": {
+    "solicitud": {
+      "nombre": "Estampados especiales",
+      "color": "#0D9488",
+      "descripcion": "Prendas de edición limitada",
+      "rowVersion": "+f1WrFbt+0GLFKnqOPN1zw=="
+    },
+    "respuesta": {
+      "id": "64e251ba-77fe-4d14-a9dc-c8f782efd1d5",
+      "nombre": "Estampados especiales",
+      "descripcion": "Prendas de edición limitada",
+      "color": "#0D9488",
+      "estado": "Activo",
+      "productos": 0,
+      "ventasMes": 0.0,
+      "rowVersion": "wPCKSQJ97U6uG93SfpDX4g=="
+    }
+  },
+  "CategoriasFinancieras_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "4d4bb703-84a7-4884-adc3-f3aa6d3757a2",
+          "nombre": "Alquiler del local",
+          "tipo": "Egreso",
+          "estado": "Activo",
+          "acumuladoMes": 1050.0,
+          "participacionPorcentaje": 83.2,
+          "rowVersion": "C0I27ZKKcEathBWt7efpNw=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 5,
+      "totalPages": 5
+    }
+  },
+  "CategoriasFinancieras_Obtener": {
+    "respuesta": {
+      "id": "4d4bb703-84a7-4884-adc3-f3aa6d3757a2",
+      "nombre": "Alquiler del local",
+      "tipo": "Egreso",
+      "estado": "Activo",
+      "acumuladoMes": 1050.0,
+      "participacionPorcentaje": 83.2,
+      "rowVersion": "C0I27ZKKcEathBWt7efpNw=="
+    }
+  },
+  "CategoriasFinancieras_Actualizar": {
+    "solicitud": {
+      "nombre": "Servicio de montaje",
+      "tipo": "Ingreso",
+      "rowVersion": "2m08mQVQJUm+w94loRAOog=="
+    },
+    "respuesta": {
+      "id": "ff7d902b-0488-43a7-822e-1c14f258b8aa",
+      "nombre": "Servicio de montaje",
+      "tipo": "Ingreso",
+      "estado": "Activo",
+      "acumuladoMes": 0,
+      "participacionPorcentaje": 0,
+      "rowVersion": "6jXTgC5D00KRmkLvh6FF+A=="
+    }
+  },
+  "Clientes_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "18bcc50f-517e-4629-89e0-f29d45516fe9",
+          "nombre": "Alonso Silva",
+          "tipo": "Persona",
+          "telefono": "900360011",
+          "correo": "cliente12@example.com",
+          "distrito": "Barranco",
+          "estado": "Activo",
+          "numeroCompras": 3,
+          "totalComprado": 468.0,
+          "deuda": 25.0,
+          "rowVersion": "nFZQS6/bREWTkj4QHZzgHA=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 12,
+      "totalPages": 12
+    }
+  },
+  "Clientes_Crear": {
+    "solicitud": {
+      "nombre": "María Ruiz",
+      "tipo": "Persona",
+      "correo": "maria@example.com"
+    },
+    "respuesta": {
+      "id": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "nombre": "María Ruiz",
+      "tipo": "Persona",
+      "telefono": null,
+      "correo": "maria@example.com",
+      "distrito": null,
+      "estado": "Activo",
+      "numeroCompras": 0,
+      "totalComprado": 0.0,
+      "deuda": 0.0,
+      "rowVersion": "QPZC5kJnQkKP5hQU1BdavQ=="
+    }
+  },
+  "Clientes_Obtener": {
+    "respuesta": {
+      "id": "18bcc50f-517e-4629-89e0-f29d45516fe9",
+      "nombre": "Alonso Silva",
+      "tipo": "Persona",
+      "telefono": "900360011",
+      "correo": "cliente12@example.com",
+      "distrito": "Barranco",
+      "estado": "Activo",
+      "numeroCompras": 3,
+      "totalComprado": 468.0,
+      "deuda": 25.0,
+      "rowVersion": "nFZQS6/bREWTkj4QHZzgHA=="
+    }
+  },
+  "Clientes_Actualizar": {
+    "solicitud": {
+      "nombre": "María Ruiz",
+      "tipo": "Persona",
+      "correo": "maria@example.com",
+      "distrito": "Lince",
+      "rowVersion": "QPZC5kJnQkKP5hQU1BdavQ=="
+    },
+    "respuesta": {
+      "id": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "nombre": "María Ruiz",
+      "tipo": "Persona",
+      "telefono": null,
+      "correo": "maria@example.com",
+      "distrito": "Lince",
+      "estado": "Activo",
+      "numeroCompras": 0,
+      "totalComprado": 0.0,
+      "deuda": 0.0,
+      "rowVersion": "TTbYNcCWh0GWtBVL42B97Q=="
+    }
+  },
+  "Cobros_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "documento": "Venta",
+          "documentoId": "d578d827-ed26-4ca5-967c-f2fe76923fad",
+          "numero": "B001-000030",
+          "clienteId": "e9482c0f-dc09-458a-9a14-7dd0af0b9468",
+          "cliente": "Valeria Ramos",
+          "fecha": "2026-10-28T02:26:35.0640487Z",
+          "vencimiento": "2026-11-12T02:26:35.0640487Z",
+          "total": 249,
+          "saldo": 124.5,
+          "estado": "Vencida",
+          "rowVersion": "yzG6U7T6nUWcEJ8nOTKGeA=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 13,
+      "totalPages": 13,
+      "kpis": {
+        "total": 2120.65,
+        "vencido": 672.85,
+        "anticipos": 120.0,
+        "cobradoMes": 1966.7
+      },
+      "ranking": [
+        {
+          "clienteId": "5781e6c6-bfcb-41b6-bdf9-5994b240d27d",
+          "cliente": "Cóndor eSports",
+          "deuda": 519
+        },
+        {
+          "clienteId": "86be28a1-61e2-4614-8936-18da8a39f73d",
+          "cliente": "Arena Lima LAN Center",
+          "deuda": 437.3
+        },
+        {
+          "clienteId": "91e69580-df66-43ed-bc03-c9d146a314ad",
+          "cliente": "Pixel Norte Gaming",
+          "deuda": 268.5
+        },
+        {
+          "clienteId": "ec5f542e-a8e3-4fa5-8a23-a855bca2cac9",
+          "cliente": "Luis Salazar",
+          "deuda": 249
+        },
+        {
+          "clienteId": "e87711e0-6a47-4342-9bdf-a3375e3af6cf",
+          "cliente": "Lucía Paredes",
+          "deuda": 139
+        },
+        {
+          "clienteId": "4223e44a-4cd4-4e01-b971-9e338dea9ba7",
+          "cliente": "Mateo Huamán",
+          "deuda": 134.5
+        },
+        {
+          "clienteId": "e9482c0f-dc09-458a-9a14-7dd0af0b9468",
+          "cliente": "Valeria Ramos",
+          "deuda": 124.5
+        },
+        {
+          "clienteId": "eb12aaeb-655e-4eed-ab5b-69e5b5abea74",
+          "cliente": "Club Inka GG",
+          "deuda": 109.95
+        },
+        {
+          "clienteId": "2067c1fc-35e1-4935-afe0-9ee2c16bd0a7",
+          "cliente": "Diego Flores",
+          "deuda": 84
+        },
+        {
+          "clienteId": "b84095ad-9ba2-4d8c-bb63-c599b8e61176",
+          "cliente": "Andrea Quispe",
+          "deuda": 29.9
+        }
+      ]
+    }
+  },
+  "Cobros_Registrar": {
+    "solicitud": {
+      "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+      "metodo": "Efectivo",
+      "documento": "Venta",
+      "documentoId": "482d9921-6380-4975-9b46-fe002bdc14b0",
+      "monto": 48
+    },
+    "respuesta": {
+      "id": "b8d573a5-1c8d-4dd2-9413-5d723a0e3d48",
+      "ventaId": "482d9921-6380-4975-9b46-fe002bdc14b0",
+      "pedidoId": null,
+      "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+      "monto": 48,
+      "metodo": "Efectivo",
+      "fecha": "2026-12-29T02:27:34.9554756Z",
+      "esAnticipo": false,
+      "anuladoEn": null
+    }
+  },
+  "Compras_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "5778e0ba-d8af-4fd2-90b3-563edb304522",
+          "proveedorId": "81bde304-c19a-4da9-b5bf-34057e044fb5",
+          "proveedor": "Pacific Gaming Imports",
+          "comprobante": "F001-000009",
+          "fecha": "2026-12-25T02:26:35.0640487Z",
+          "condicion": "Credito30",
+          "total": 48,
+          "estado": "Registrada",
+          "adjuntoId": null,
+          "rowVersion": "2ibri5mrU0GAYa8Ec3CdgA=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 10,
+      "totalPages": 10
+    }
+  },
+  "Compras_Obtener": {
+    "respuesta": {
+      "id": "5778e0ba-d8af-4fd2-90b3-563edb304522",
+      "proveedorId": "81bde304-c19a-4da9-b5bf-34057e044fb5",
+      "proveedor": "Pacific Gaming Imports",
+      "comprobante": "F001-000009",
+      "fecha": "2026-12-25T02:26:35.0640487Z",
+      "condicion": "Credito30",
+      "total": 48,
+      "estado": "Registrada",
+      "cuentaId": null,
+      "adjuntoId": null,
+      "anuladaEn": null,
+      "cuentaPorPagarId": "026c1e36-7282-4c6f-beed-436743f1c40d",
+      "vencimiento": "2027-01-24T02:26:35.0640487Z",
+      "saldoPendiente": 48,
+      "items": [
+        {
+          "tipo": "Producto",
+          "productoId": "16d75657-70df-46b7-869a-7d97d08d5165",
+          "materiaPrimaId": null,
+          "nombre": "Grips antideslizantes Superlight",
+          "cantidad": 6,
+          "costoUnitario": 8,
+          "total": 48
+        }
+      ],
+      "pagos": [],
+      "rowVersion": "2ibri5mrU0GAYa8Ec3CdgA=="
+    }
+  },
+  "Compras_Anular": {
+    "respuesta": {
+      "id": "0c551128-190b-474c-9b56-06136e659afa",
+      "proveedorId": "fd132d02-3086-4090-980d-8b69d07e8308",
+      "proveedor": "Estampados Industriales SAC",
+      "comprobante": "F002-45123",
+      "fecha": "2026-12-29T02:27:35.5425735Z",
+      "condicion": "Credito15",
+      "total": 81.25,
+      "estado": "Anulada",
+      "cuentaId": null,
+      "adjuntoId": null,
+      "anuladaEn": "2026-12-29T02:27:35.7617006Z",
+      "cuentaPorPagarId": "1e1eb154-4600-4381-81b1-21f181cd5e01",
+      "vencimiento": "2027-01-13T02:27:35.5425735Z",
+      "saldoPendiente": 0,
+      "items": [
+        {
+          "tipo": "MateriaPrima",
+          "productoId": null,
+          "materiaPrimaId": "2caa5496-58c4-4964-ad74-254789ffb2df",
+          "nombre": "Film mate",
+          "cantidad": 2.5,
+          "costoUnitario": 8.5,
+          "total": 21.25
+        },
+        {
+          "tipo": "Producto",
+          "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+          "materiaPrimaId": null,
+          "nombre": "Polo Neo",
+          "cantidad": 3,
+          "costoUnitario": 20,
+          "total": 60
+        }
+      ],
+      "pagos": [
+        {
+          "id": "445f0f97-347b-4ef7-9340-2fc3cacff039",
+          "cuentaPorPagarId": "1e1eb154-4600-4381-81b1-21f181cd5e01",
+          "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+          "fecha": "2026-12-29T02:27:35.7260411Z",
+          "monto": 25,
+          "anuladoEn": "2026-12-29T02:27:35.7617006Z"
+        }
+      ],
+      "rowVersion": "V4s8hgVF6kKC3W0VB3qp/w=="
+    }
+  },
+  "Compras_Adjuntar": {
+    "respuesta": {
+      "id": "b57ec9ea-0ae1-45aa-ad3f-872be7df7738",
+      "url": "/api/v1/archivos/b57ec9ea-0ae1-45aa-ad3f-872be7df7738",
+      "contentType": "application/pdf",
+      "bytes": 18208
+    }
+  },
+  "Cuentas_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+          "nombre": "BBVA Sueldo",
+          "espacio": "Personal",
+          "tipo": "Sueldo",
+          "banco": "BBVA",
+          "referencia": null,
+          "saldoInicial": 1600,
+          "saldo": 8020.6,
+          "estado": "Activo",
+          "rowVersion": "UE0jSApQ8kie1Adcaz28jg=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 6,
+      "totalPages": 6
+    }
+  },
+  "Cuentas_Obtener": {
+    "respuesta": {
+      "id": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+      "nombre": "BBVA Sueldo",
+      "espacio": "Personal",
+      "tipo": "Sueldo",
+      "banco": "BBVA",
+      "referencia": null,
+      "saldoInicial": 1600,
+      "saldo": 8020.6,
+      "estado": "Activo",
+      "rowVersion": "UE0jSApQ8kie1Adcaz28jg=="
+    }
+  },
+  "Cuentas_Actualizar": {
+    "solicitud": {
+      "nombre": "Caja ferias",
+      "tipo": "Efectivo",
+      "espacio": "Negocio",
+      "saldoInicial": 0,
+      "referencia": "Puesto 4",
+      "rowVersion": "lBVt2OvVcUyD3K1OQRHGbA=="
+    },
+    "respuesta": {
+      "id": "cf3a7767-cdd8-41de-8efe-5477cf50c57a",
+      "nombre": "Caja ferias",
+      "espacio": "Negocio",
+      "tipo": "Efectivo",
+      "banco": null,
+      "referencia": "Puesto 4",
+      "saldoInicial": 0,
+      "saldo": 0,
+      "estado": "Activo",
+      "rowVersion": "px40WFe72Em5kjS9IHu9dg=="
+    }
+  },
+  "Cuentas_Movimientos": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "3e12ab8d-1059-428d-b5dc-e397da8fb86d",
+          "fecha": "2026-12-20T05:00:00Z",
+          "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+          "cuenta": "BBVA Sueldo",
+          "espacio": "Personal",
+          "tipo": "Egreso",
+          "origen": "GastoPersonal",
+          "descripcion": "Compras personales",
+          "monto": 255,
+          "saldoResultante": 8020.6,
+          "categoriaId": "7bd58c58-aead-4227-b70b-1ce727367ab8",
+          "categoria": "Compras personales",
+          "comprobanteId": null,
+          "recurrente": false,
+          "proximaEjecucion": null,
+          "estado": "Vigente",
+          "anuladoEn": null,
+          "referenciaId": "3761091e-33ff-486f-9f48-f17179d6b22b",
+          "tipoTransferencia": null,
+          "rowVersion": "7Gxlq2tZQEu7DNZ7f3y2bw=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 48,
+      "totalPages": 48
+    }
+  },
+  "CuentasPorPagar_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "471ed11c-e256-40aa-a748-0a36bc3cf029",
+          "compraId": "43eb40a8-ba4c-45db-b5ea-034f96f97af5",
+          "comprobante": "F001-000002",
+          "proveedorId": "f48f3e29-453e-41d7-b9c0-0a0d1c45f59b",
+          "proveedor": "Logitech Distribución Perú",
+          "vencimiento": "2026-08-18T02:26:35.0640487Z",
+          "total": 2388,
+          "saldoPendiente": 0,
+          "estado": "Pagado",
+          "pagadaEn": "2026-08-06T02:26:35.0640487Z",
+          "rowVersion": "sOf/FHoi5EKlAJRjK+zvHg=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 4,
+      "totalPages": 4,
+      "kpis": {
+        "porPagar": 309.0,
+        "vencido": 144.0,
+        "proximosSieteDias": 117.0,
+        "pagadoMes": 117.0
+      }
+    }
+  },
+  "Devoluciones_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "bf1883fa-741d-4d03-b3f8-ed00565d8a8c",
+          "ventaId": null,
+          "pedidoId": "12ab66ce-8b08-4495-86b5-b25798da6dbc",
+          "productoId": null,
+          "cantidad": 0,
+          "motivo": "Cancelación del pedido",
+          "solucion": "Reembolso",
+          "reingresarStock": false,
+          "monto": 30,
+          "estado": "Pendiente",
+          "fecha": "2026-12-25T14:26:35.0640487Z",
+          "resueltaEn": null,
+          "creditoAplicado": 0,
+          "creditoDisponible": 0,
+          "rowVersion": "CiSgtN7ABkq0Z9K3kUHw2Q=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 4,
+      "totalPages": 4
+    }
+  },
+  "Devoluciones_Crear": {
+    "solicitud": {
+      "ventaId": "482d9921-6380-4975-9b46-fe002bdc14b0",
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "cantidad": 1,
+      "motivo": "Empaque intacto",
+      "solucion": "Reembolso",
+      "reingresarStock": true
+    },
+    "respuesta": {
+      "id": "4062fbe1-132b-41b0-93e3-7193036789e3",
+      "ventaId": "482d9921-6380-4975-9b46-fe002bdc14b0",
+      "pedidoId": null,
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "cantidad": 1,
+      "motivo": "Empaque intacto",
+      "solucion": "Reembolso",
+      "reingresarStock": true,
+      "monto": 59,
+      "estado": "Pendiente",
+      "fecha": "2026-12-29T02:27:35.2389512Z",
+      "resueltaEn": null,
+      "creditoAplicado": 0,
+      "creditoDisponible": 0,
+      "rowVersion": "w7w2ZT+NIUCABdmbws2+wA=="
+    }
+  },
+  "Devoluciones_Obtener": {
+    "respuesta": {
+      "id": "bf1883fa-741d-4d03-b3f8-ed00565d8a8c",
+      "ventaId": null,
+      "pedidoId": "12ab66ce-8b08-4495-86b5-b25798da6dbc",
+      "productoId": null,
+      "cantidad": 0,
+      "motivo": "Cancelación del pedido",
+      "solucion": "Reembolso",
+      "reingresarStock": false,
+      "monto": 30,
+      "estado": "Pendiente",
+      "fecha": "2026-12-25T14:26:35.0640487Z",
+      "resueltaEn": null,
+      "creditoAplicado": 0,
+      "creditoDisponible": 0,
+      "rowVersion": "CiSgtN7ABkq0Z9K3kUHw2Q=="
+    }
+  },
+  "Devoluciones_Actualizar": {
+    "solicitud": {
+      "ventaId": "482d9921-6380-4975-9b46-fe002bdc14b0",
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "cantidad": 1,
+      "motivo": "Empaque intacto",
+      "solucion": "Reembolso",
+      "reingresarStock": true,
+      "enRevision": true,
+      "rowVersion": "w7w2ZT+NIUCABdmbws2+wA=="
+    },
+    "respuesta": {
+      "id": "4062fbe1-132b-41b0-93e3-7193036789e3",
+      "ventaId": "482d9921-6380-4975-9b46-fe002bdc14b0",
+      "pedidoId": null,
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "cantidad": 1,
+      "motivo": "Empaque intacto",
+      "solucion": "Reembolso",
+      "reingresarStock": true,
+      "monto": 59,
+      "estado": "EnRevision",
+      "fecha": "2026-12-29T02:27:35.2389512Z",
+      "resueltaEn": null,
+      "creditoAplicado": 0,
+      "creditoDisponible": 0,
+      "rowVersion": "tg55WCqoskylzV9kn1yNtA=="
+    }
+  },
+  "Devoluciones_Aprobar": {
+    "solicitud": {
+      "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f"
+    },
+    "respuesta": {
+      "id": "4062fbe1-132b-41b0-93e3-7193036789e3",
+      "ventaId": "482d9921-6380-4975-9b46-fe002bdc14b0",
+      "pedidoId": null,
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "cantidad": 1,
+      "motivo": "Empaque intacto",
+      "solucion": "Reembolso",
+      "reingresarStock": true,
+      "monto": 59,
+      "estado": "Aprobada",
+      "fecha": "2026-12-29T02:27:35.2389512Z",
+      "resueltaEn": "2026-12-29T02:27:35.3221184Z",
+      "creditoAplicado": 0,
+      "creditoDisponible": 0,
+      "rowVersion": "d9V8sUwo1kKi4LK+OmmCIw=="
+    }
+  },
+  "Devoluciones_Rechazar": {
+    "respuesta": {
+      "id": "4062fbe1-132b-41b0-93e3-7193036789e3",
+      "ventaId": "482d9921-6380-4975-9b46-fe002bdc14b0",
+      "pedidoId": null,
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "cantidad": 1,
+      "motivo": "Empaque intacto",
+      "solucion": "Reembolso",
+      "reingresarStock": true,
+      "monto": 59,
+      "estado": "Rechazada",
+      "fecha": "2026-12-29T02:27:35.2389512Z",
+      "resueltaEn": "2026-12-29T12:10:00Z",
+      "creditoAplicado": 0,
+      "creditoDisponible": 0,
+      "rowVersion": "w7w2ZT+NIUCABdmbws2+wA=="
+    }
+  },
+  "Espacios_Resumen": {
+    "respuesta": {
+      "negocio": {
+        "saldo": 15701.55,
+        "ventasMes": 2133.6,
+        "pedidosPendientes": 8,
+        "stockBajo": 2
+      },
+      "personal": {
+        "saldo": 11220.6,
+        "ingresosMes": 3600.0,
+        "gastosMes": 2569.9,
+        "balanceMes": 1030.1
+      }
+    }
+  },
+  "Finanzas_DetenerRecurrencia": {
+    "respuesta": {
+      "id": "6acce874-227e-42c2-a9e0-4ce23256ee39",
+      "fecha": "2026-12-29T02:27:36.2645758Z",
+      "cuentaId": "cf3a7767-cdd8-41de-8efe-5477cf50c57a",
+      "cuenta": "Caja ferias",
+      "espacio": "Negocio",
+      "tipo": "Ingreso",
+      "origen": "Manual",
+      "descripcion": "Montaje de equipos",
+      "monto": 250,
+      "saldoResultante": 250,
+      "categoriaId": "ff7d902b-0488-43a7-822e-1c14f258b8aa",
+      "categoria": "Servicio de montaje",
+      "comprobanteId": null,
+      "recurrente": false,
+      "proximaEjecucion": null,
+      "estado": "Vigente",
+      "anuladoEn": null,
+      "referenciaId": null,
+      "tipoTransferencia": null,
+      "rowVersion": "zmUJlVCbtkafF0MUgfmdPg=="
+    }
+  },
+  "Finanzas_SubirComprobante": {
+    "respuesta": {
+      "id": "4520c358-f75d-4ac8-ada5-6942398b514d",
+      "url": "/api/v1/archivos/4520c358-f75d-4ac8-ada5-6942398b514d",
+      "contentType": "application/pdf",
+      "bytes": 18208
+    }
+  },
+  "Imagenes_Listar": {
+    "respuesta": {
+      "items": [],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 0,
+      "totalPages": 0
+    }
+  },
+  "Imagenes_Agregar": {
+    "respuesta": {
+      "id": "c8123643-520b-4398-a895-9d66da282c92",
+      "original": {
+        "id": "1161b4e8-d173-4ba8-98b8-d9989428ddc4",
+        "url": "/api/v1/archivos/1161b4e8-d173-4ba8-98b8-d9989428ddc4",
+        "ancho": 1600,
+        "alto": 1600,
+        "bytes": 84800
+      },
+      "mediana": {
+        "id": "d296a306-5c59-4a7a-8aad-35435a44257c",
+        "url": "/api/v1/archivos/d296a306-5c59-4a7a-8aad-35435a44257c",
+        "ancho": 600,
+        "alto": 600,
+        "bytes": 31800
+      },
+      "miniatura": {
+        "id": "56df4e7a-dd5c-40ad-9868-31dc48723e97",
+        "url": "/api/v1/archivos/56df4e7a-dd5c-40ad-9868-31dc48723e97",
+        "ancho": 150,
+        "alto": 150,
+        "bytes": 7950
+      },
+      "principal": true
+    }
+  },
+  "Inventario_Existencias": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "edbae9f7-b81c-4bfd-bd5c-f94afe834c81",
+          "sku": "PAD-8BIT-2C",
+          "nombre": "8BitDo Ultimate 2C",
+          "categoriaId": "1016bdde-ed23-4407-99c6-d493381ee115",
+          "categoria": "Controles",
+          "proveedorId": "81bde304-c19a-4da9-b5bf-34057e044fb5",
+          "ubicacion": "Estante 3-1",
+          "descripcion": null,
+          "costo": 76,
+          "precio": 139,
+          "stockInicial": 3,
+          "stock": 0,
+          "stockMinimo": 5,
+          "situacion": "Agotado",
+          "valorInventario": 0.0,
+          "estado": "Activo",
+          "miniaturaId": null,
+          "rowVersion": "v/mfM8267EmK2CdI5Trgwg=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 15,
+      "totalPages": 15,
+      "valorTotal": 14308.0,
+      "unidadesTotales": 162
+    }
+  },
+  "Inventario_Movimientos": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "84b99ea3-30c8-49ad-952d-ab2f6b871464",
+          "fecha": "2026-12-27T02:26:35.0640487Z",
+          "productoId": "8dce2652-da43-4e1b-877d-4cf545dfd8f5",
+          "materiaPrimaId": null,
+          "nombre": "ATK Phantom",
+          "tipo": "SalidaVenta",
+          "cantidad": -2,
+          "stockResultante": 12,
+          "costoUnitario": 145,
+          "referenciaId": "07f0de48-1484-462c-a6b6-01a50efcfbcd",
+          "motivo": null,
+          "observacion": null
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 85,
+      "totalPages": 85
+    }
+  },
+  "Inventario_Ajustar": {
+    "solicitud": {
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "aumentar": false,
+      "cantidad": 1,
+      "motivo": "MermaODano",
+      "observacion": "Costura dañada"
+    },
+    "respuesta": {
+      "id": "f68760b7-684c-4ca9-bd6e-01e87d1eec2f",
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "stock": 19,
+      "rowVersion": "oB+gx4FYtEubGm+VfcJkyw=="
+    }
+  },
+  "Lotes_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "44f1b63d-7f18-48c6-af34-037038ed5d2c",
+          "recetaId": "1531342d-bec4-490f-9693-c0fdf0fdb2c4",
+          "receta": "Estampado Polera DTF Arcade L",
+          "productoId": "ee7afa61-0bc9-4741-8fab-69c0c10dd9f2",
+          "producto": "Polera DTF Arcade L",
+          "responsable": "Jesús Rivera",
+          "fecha": "2026-10-15T02:26:35.0640487Z",
+          "numeroLotes": 1,
+          "unidadesPlanificadas": 10,
+          "unidadesObtenidas": 10,
+          "desperdicio": 0,
+          "rendimientoPorcentaje": 100,
+          "costoTotal": 520,
+          "estado": "Terminado",
+          "rowVersion": "14gUDdxtK0KBaBZeDebTsQ=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 4,
+      "totalPages": 4
+    }
+  },
+  "Lotes_Obtener": {
+    "respuesta": {
+      "id": "44f1b63d-7f18-48c6-af34-037038ed5d2c",
+      "recetaId": "1531342d-bec4-490f-9693-c0fdf0fdb2c4",
+      "receta": "Estampado Polera DTF Arcade L",
+      "productoId": "ee7afa61-0bc9-4741-8fab-69c0c10dd9f2",
+      "producto": "Polera DTF Arcade L",
+      "responsable": "Jesús Rivera",
+      "fecha": "2026-10-15T02:26:35.0640487Z",
+      "numeroLotes": 1,
+      "unidadesPlanificadas": 10,
+      "unidadesObtenidas": 10,
+      "desperdicio": 0,
+      "rendimientoPorcentaje": 100,
+      "costoTotal": 520,
+      "estado": "Terminado",
+      "rowVersion": "14gUDdxtK0KBaBZeDebTsQ==",
+      "motivo": null,
+      "terminadoEn": "2026-10-15T05:26:35.0640487Z",
+      "costoMateriales": 465,
+      "manoObra": 40,
+      "costosIndirectos": 15,
+      "costoUnitarioReal": 52,
+      "consumos": [
+        {
+          "materiaPrimaId": "fe1e45d4-ec33-4cb7-ad9a-949a7fb80a2f",
+          "nombre": "Film DTF",
+          "unidad": "m",
+          "cantidad": 3.0,
+          "costoUnitario": 10
+        },
+        {
+          "materiaPrimaId": "6d479d8c-f553-42e7-ad82-55cbd88fae79",
+          "nombre": "Polera franela",
+          "unidad": "und",
+          "cantidad": 10.0,
+          "costoUnitario": 42
+        },
+        {
+          "materiaPrimaId": "222d773b-14fb-4cd2-8021-ca5dfe85dc24",
+          "nombre": "Polvo termoadhesivo",
+          "unidad": "g",
+          "cantidad": 100.0,
+          "costoUnitario": 0.05
+        },
+        {
+          "materiaPrimaId": "4c6cee9b-3384-4214-a9e9-c03d32209f60",
+          "nombre": "Tinta DTF CMYK",
+          "unidad": "g",
+          "cantidad": 100.0,
+          "costoUnitario": 0.1
+        }
+      ]
+    }
+  },
+  "MateriasPrimas_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "fe1e45d4-ec33-4cb7-ad9a-949a7fb80a2f",
+          "nombre": "Film DTF",
+          "unidad": "m",
+          "costo": 10,
+          "stock": 18,
+          "stockMinimo": 4,
+          "proveedorId": "b14ce0a6-49c1-4365-8d85-2d192df365d1",
+          "proveedor": "Color DTF Lima",
+          "estado": "Activo",
+          "rowVersion": "qlj+RS+o+USAl1PxxEIf4A=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 5,
+      "totalPages": 5
+    }
+  },
+  "MateriasPrimas_Obtener": {
+    "respuesta": {
+      "id": "fe1e45d4-ec33-4cb7-ad9a-949a7fb80a2f",
+      "nombre": "Film DTF",
+      "unidad": "m",
+      "costo": 10,
+      "stock": 18,
+      "stockMinimo": 4,
+      "proveedorId": "b14ce0a6-49c1-4365-8d85-2d192df365d1",
+      "proveedor": "Color DTF Lima",
+      "estado": "Activo",
+      "rowVersion": "qlj+RS+o+USAl1PxxEIf4A=="
+    }
+  },
+  "MateriasPrimas_Actualizar": {
+    "solicitud": {
+      "nombre": "Film mate",
+      "unidad": "m",
+      "costo": 8.5,
+      "stock": 20,
+      "stockMinimo": 4,
+      "proveedorId": "fd132d02-3086-4090-980d-8b69d07e8308",
+      "rowVersion": "AKz59ydeEEuySC4pmwKx5g=="
+    },
+    "respuesta": {
+      "id": "2caa5496-58c4-4964-ad74-254789ffb2df",
+      "nombre": "Film mate",
+      "unidad": "m",
+      "costo": 8.5,
+      "stock": 20,
+      "stockMinimo": 4,
+      "proveedorId": "fd132d02-3086-4090-980d-8b69d07e8308",
+      "proveedor": "Estampados Industriales SAC",
+      "estado": "Activo",
+      "rowVersion": "AKz59ydeEEuySC4pmwKx5g=="
+    }
+  },
+  "Negocio_Dashboard": {
+    "respuesta": {
+      "desde": "2026-12-01T05:00:00Z",
+      "hastaExclusivo": "2027-01-01T05:00:00Z",
+      "kpis": {
+        "ventasTotales": {
+          "valor": 2133.6,
+          "anterior": 2309.9,
+          "variacionPorcentaje": -7.63
+        },
+        "dineroCobrado": {
+          "valor": 1966.7,
+          "anterior": 2065.45,
+          "variacionPorcentaje": -4.78
+        },
+        "gastos": {
+          "valor": 1145,
+          "anterior": 1145,
+          "variacionPorcentaje": 0
+        },
+        "ganancias": {
+          "valor": -398.4,
+          "anterior": -325.1,
+          "variacionPorcentaje": -22.55
+        },
+        "margenRentabilidad": {
+          "valor": -18.67,
+          "anterior": -14.44,
+          "variacionPorcentaje": -29.29
+        },
+        "inversionInventario": {
+          "valor": 14308,
+          "anterior": 11582,
+          "variacionPorcentaje": 23.54
+        },
+        "pedidosPendientes": {
+          "valor": 8,
+          "anterior": 1,
+          "variacionPorcentaje": 700
+        },
+        "productosStockBajo": {
+          "valor": 2,
+          "anterior": 2,
+          "variacionPorcentaje": 0
+        }
+      },
+      "ventasMensuales": [
+        {
+          "periodo": "2026-12",
+          "monto": 2133.6
+        }
+      ],
+      "ventasSemanales": [
+        {
+          "periodo": "2026-11-30",
+          "monto": 104
+        },
+        {
+          "periodo": "2026-12-07",
+          "monto": 368.8
+        },
+        {
+          "periodo": "2026-12-14",
+          "monto": 677
+        },
+        {
+          "periodo": "2026-12-21",
+          "monto": 983.8
+        },
+        {
+          "periodo": "2026-12-28",
+          "monto": 0
+        }
+      ],
+      "ingresosVsEgresos": [
+        {
+          "mes": "2026-12",
+          "ingresos": 1966.7,
+          "egresos": 1262
+        }
+      ],
+      "gananciasMensuales": [
+        {
+          "periodo": "2026-12",
+          "monto": -398.4
+        }
+      ],
+      "masVendidos": [
+        {
+          "productoId": "f998f9fe-5e1c-4175-bb8a-e018304912fa",
+          "nombre": "Mousepad Neo XL 90 × 40",
+          "unidades": 2,
+          "ventas": 119.8,
+          "ganancia": 71.8,
+          "diasParaAgotar": 300
+        },
+        {
+          "productoId": "8dce2652-da43-4e1b-877d-4cf545dfd8f5",
+          "nombre": "ATK Phantom",
+          "unidades": 2,
+          "ventas": 434.8,
+          "ganancia": 144.8,
+          "diasParaAgotar": 180
+        },
+        {
+          "productoId": "16d75657-70df-46b7-869a-7d97d08d5165",
+          "nombre": "Grips antideslizantes Superlight",
+          "unidades": 1,
+          "ventas": 25,
+          "ganancia": 17.0,
+          "diasParaAgotar": 510
+        },
+        {
+          "productoId": "60d50b72-95ea-46ec-a2aa-c4829f689856",
+          "nombre": "Mousepad ATK Sky Pro",
+          "unidades": 1,
+          "ventas": 79,
+          "ganancia": 40.0,
+          "diasParaAgotar": 540
+        },
+        {
+          "productoId": "ba63000d-13dd-45d0-998c-da7fa439e7e5",
+          "nombre": "ATK 68 HE",
+          "unidades": 1,
+          "ventas": 249,
+          "ganancia": 87.0,
+          "diasParaAgotar": 240
+        },
+        {
+          "productoId": "41c88e76-3f82-4df4-9e18-8f459dcf6c05",
+          "nombre": "Ajazz AK680 Max",
+          "unidades": 1,
+          "ventas": 209,
+          "ganancia": 71.0,
+          "diasParaAgotar": 240
+        },
+        {
+          "productoId": "3ad856a6-e81c-4e8f-8c7d-1ee350d6ad7d",
+          "nombre": "Ajazz AK820 Max HE",
+          "unidades": 1,
+          "ventas": 269,
+          "ganancia": 94.0,
+          "diasParaAgotar": 270
+        },
+        {
+          "productoId": "1ca9bd48-2406-4c35-9886-8f539c34c86d",
+          "nombre": "Attack Shark R5 Ultra",
+          "unidades": 1,
+          "ventas": 199,
+          "ganancia": 70.0,
+          "diasParaAgotar": 300
+        },
+        {
+          "productoId": "42902b2f-f840-4645-abdf-5668028acff3",
+          "nombre": "Logitech G Pro X Superlight 2",
+          "unidades": 1,
+          "ventas": 549,
+          "ganancia": 151.0,
+          "diasParaAgotar": 270
+        }
+      ],
+      "masRentables": [
+        {
+          "productoId": "42902b2f-f840-4645-abdf-5668028acff3",
+          "nombre": "Logitech G Pro X Superlight 2",
+          "unidades": 1,
+          "ventas": 549,
+          "ganancia": 151.0,
+          "diasParaAgotar": 270
+        },
+        {
+          "productoId": "8dce2652-da43-4e1b-877d-4cf545dfd8f5",
+          "nombre": "ATK Phantom",
+          "unidades": 2,
+          "ventas": 434.8,
+          "ganancia": 144.8,
+          "diasParaAgotar": 180
+        },
+        {
+          "productoId": "3ad856a6-e81c-4e8f-8c7d-1ee350d6ad7d",
+          "nombre": "Ajazz AK820 Max HE",
+          "unidades": 1,
+          "ventas": 269,
+          "ganancia": 94.0,
+          "diasParaAgotar": 270
+        },
+        {
+          "productoId": "ba63000d-13dd-45d0-998c-da7fa439e7e5",
+          "nombre": "ATK 68 HE",
+          "unidades": 1,
+          "ventas": 249,
+          "ganancia": 87.0,
+          "diasParaAgotar": 240
+        },
+        {
+          "productoId": "f998f9fe-5e1c-4175-bb8a-e018304912fa",
+          "nombre": "Mousepad Neo XL 90 × 40",
+          "unidades": 2,
+          "ventas": 119.8,
+          "ganancia": 71.8,
+          "diasParaAgotar": 300
+        },
+        {
+          "productoId": "41c88e76-3f82-4df4-9e18-8f459dcf6c05",
+          "nombre": "Ajazz AK680 Max",
+          "unidades": 1,
+          "ventas": 209,
+          "ganancia": 71.0,
+          "diasParaAgotar": 240
+        },
+        {
+          "productoId": "1ca9bd48-2406-4c35-9886-8f539c34c86d",
+          "nombre": "Attack Shark R5 Ultra",
+          "unidades": 1,
+          "ventas": 199,
+          "ganancia": 70.0,
+          "diasParaAgotar": 300
+        },
+        {
+          "productoId": "60d50b72-95ea-46ec-a2aa-c4829f689856",
+          "nombre": "Mousepad ATK Sky Pro",
+          "unidades": 1,
+          "ventas": 79,
+          "ganancia": 40.0,
+          "diasParaAgotar": 540
+        },
+        {
+          "productoId": "16d75657-70df-46b7-869a-7d97d08d5165",
+          "nombre": "Grips antideslizantes Superlight",
+          "unidades": 1,
+          "ventas": 25,
+          "ganancia": 17.0,
+          "diasParaAgotar": 510
+        }
+      ],
+      "mayorRotacion": [
+        {
+          "productoId": "8dce2652-da43-4e1b-877d-4cf545dfd8f5",
+          "nombre": "ATK Phantom",
+          "unidades": 2,
+          "ventas": 434.8,
+          "ganancia": 144.8,
+          "diasParaAgotar": 180
+        },
+        {
+          "productoId": "ba63000d-13dd-45d0-998c-da7fa439e7e5",
+          "nombre": "ATK 68 HE",
+          "unidades": 1,
+          "ventas": 249,
+          "ganancia": 87.0,
+          "diasParaAgotar": 240
+        },
+        {
+          "productoId": "41c88e76-3f82-4df4-9e18-8f459dcf6c05",
+          "nombre": "Ajazz AK680 Max",
+          "unidades": 1,
+          "ventas": 209,
+          "ganancia": 71.0,
+          "diasParaAgotar": 240
+        },
+        {
+          "productoId": "3ad856a6-e81c-4e8f-8c7d-1ee350d6ad7d",
+          "nombre": "Ajazz AK820 Max HE",
+          "unidades": 1,
+          "ventas": 269,
+          "ganancia": 94.0,
+          "diasParaAgotar": 270
+        },
+        {
+          "productoId": "42902b2f-f840-4645-abdf-5668028acff3",
+          "nombre": "Logitech G Pro X Superlight 2",
+          "unidades": 1,
+          "ventas": 549,
+          "ganancia": 151.0,
+          "diasParaAgotar": 270
+        },
+        {
+          "productoId": "f998f9fe-5e1c-4175-bb8a-e018304912fa",
+          "nombre": "Mousepad Neo XL 90 × 40",
+          "unidades": 2,
+          "ventas": 119.8,
+          "ganancia": 71.8,
+          "diasParaAgotar": 300
+        },
+        {
+          "productoId": "1ca9bd48-2406-4c35-9886-8f539c34c86d",
+          "nombre": "Attack Shark R5 Ultra",
+          "unidades": 1,
+          "ventas": 199,
+          "ganancia": 70.0,
+          "diasParaAgotar": 300
+        },
+        {
+          "productoId": "16d75657-70df-46b7-869a-7d97d08d5165",
+          "nombre": "Grips antideslizantes Superlight",
+          "unidades": 1,
+          "ventas": 25,
+          "ganancia": 17.0,
+          "diasParaAgotar": 510
+        },
+        {
+          "productoId": "60d50b72-95ea-46ec-a2aa-c4829f689856",
+          "nombre": "Mousepad ATK Sky Pro",
+          "unidades": 1,
+          "ventas": 79,
+          "ganancia": 40.0,
+          "diasParaAgotar": 540
+        }
+      ],
+      "categoriasConMasIngresos": [
+        {
+          "nombre": "Mouses",
+          "monto": 1182.8
+        },
+        {
+          "nombre": "Teclados",
+          "monto": 727
+        },
+        {
+          "nombre": "Mousepads",
+          "monto": 198.8
+        },
+        {
+          "nombre": "Accesorios",
+          "monto": 25
+        }
+      ],
+      "gastosPorCategoria": [
+        {
+          "nombre": "Alquiler del local",
+          "monto": 1050
+        },
+        {
+          "nombre": "Publicidad",
+          "monto": 95
+        }
+      ],
+      "sinMovimiento": [
+        {
+          "productoId": "42902b2f-f840-4645-abdf-5668028acff3",
+          "nombre": "Logitech G Pro X Superlight 2",
+          "ventas30Dias": 1,
+          "stock": 9,
+          "montoInmovilizado": 3582
+        },
+        {
+          "productoId": "8dce2652-da43-4e1b-877d-4cf545dfd8f5",
+          "nombre": "ATK Phantom",
+          "ventas30Dias": 1,
+          "stock": 12,
+          "montoInmovilizado": 1740
+        },
+        {
+          "productoId": "3ad856a6-e81c-4e8f-8c7d-1ee350d6ad7d",
+          "nombre": "Ajazz AK820 Max HE",
+          "ventas30Dias": 1,
+          "stock": 9,
+          "montoInmovilizado": 1575
+        },
+        {
+          "productoId": "ba63000d-13dd-45d0-998c-da7fa439e7e5",
+          "nombre": "ATK 68 HE",
+          "ventas30Dias": 1,
+          "stock": 8,
+          "montoInmovilizado": 1296
+        },
+        {
+          "productoId": "1ca9bd48-2406-4c35-9886-8f539c34c86d",
+          "nombre": "Attack Shark R5 Ultra",
+          "ventas30Dias": 1,
+          "stock": 10,
+          "montoInmovilizado": 1290
+        },
+        {
+          "productoId": "41c88e76-3f82-4df4-9e18-8f459dcf6c05",
+          "nombre": "Ajazz AK680 Max",
+          "ventas30Dias": 1,
+          "stock": 8,
+          "montoInmovilizado": 1104
+        },
+        {
+          "productoId": "60d50b72-95ea-46ec-a2aa-c4829f689856",
+          "nombre": "Mousepad ATK Sky Pro",
+          "ventas30Dias": 1,
+          "stock": 18,
+          "montoInmovilizado": 702
+        },
+        {
+          "productoId": "ee7afa61-0bc9-4741-8fab-69c0c10dd9f2",
+          "nombre": "Polera DTF Arcade L",
+          "ventas30Dias": 0,
+          "stock": 12,
+          "montoInmovilizado": 624
+        },
+        {
+          "productoId": "414d3a6e-f4ec-46b0-8c49-9833820cd42e",
+          "nombre": "Polera DTF Pixel M",
+          "ventas30Dias": 0,
+          "stock": 12,
+          "montoInmovilizado": 624
+        },
+        {
+          "productoId": "3dce1e75-3772-4b9a-8c2f-b71f1294f6a8",
+          "nombre": "HyperX Cloud II",
+          "ventas30Dias": 1,
+          "stock": 3,
+          "montoInmovilizado": 531
+        },
+        {
+          "productoId": "f998f9fe-5e1c-4175-bb8a-e018304912fa",
+          "nombre": "Mousepad Neo XL 90 × 40",
+          "ventas30Dias": 1,
+          "stock": 20,
+          "montoInmovilizado": 480
+        },
+        {
+          "productoId": "e2f44e43-2f11-4558-a679-ec6b5e30d3f6",
+          "nombre": "Polo DTF Dragón M",
+          "ventas30Dias": 0,
+          "stock": 13,
+          "montoInmovilizado": 338
+        },
+        {
+          "productoId": "a3b7ddd0-a998-4cdb-b721-a6bc973cefdc",
+          "nombre": "Polo DTF Neon L",
+          "ventas30Dias": 0,
+          "stock": 11,
+          "montoInmovilizado": 286
+        },
+        {
+          "productoId": "16d75657-70df-46b7-869a-7d97d08d5165",
+          "nombre": "Grips antideslizantes Superlight",
+          "ventas30Dias": 1,
+          "stock": 17,
+          "montoInmovilizado": 136
+        }
+      ],
+      "pedidosMasFrecuentes": [
+        {
+          "productoId": "3ad856a6-e81c-4e8f-8c7d-1ee350d6ad7d",
+          "nombre": "Ajazz AK820 Max HE",
+          "pedidos": 1,
+          "unidades": 1
+        },
+        {
+          "productoId": "60d50b72-95ea-46ec-a2aa-c4829f689856",
+          "nombre": "Mousepad ATK Sky Pro",
+          "pedidos": 1,
+          "unidades": 1
+        },
+        {
+          "productoId": "8dce2652-da43-4e1b-877d-4cf545dfd8f5",
+          "nombre": "ATK Phantom",
+          "pedidos": 1,
+          "unidades": 1
+        },
+        {
+          "productoId": "42902b2f-f840-4645-abdf-5668028acff3",
+          "nombre": "Logitech G Pro X Superlight 2",
+          "pedidos": 1,
+          "unidades": 1
+        },
+        {
+          "productoId": "1ca9bd48-2406-4c35-9886-8f539c34c86d",
+          "nombre": "Attack Shark R5 Ultra",
+          "pedidos": 1,
+          "unidades": 1
+        },
+        {
+          "productoId": "edbae9f7-b81c-4bfd-bd5c-f94afe834c81",
+          "nombre": "8BitDo Ultimate 2C",
+          "pedidos": 1,
+          "unidades": 1
+        },
+        {
+          "productoId": "e2f44e43-2f11-4558-a679-ec6b5e30d3f6",
+          "nombre": "Polo DTF Dragón M",
+          "pedidos": 1,
+          "unidades": 1
+        },
+        {
+          "productoId": "ba63000d-13dd-45d0-998c-da7fa439e7e5",
+          "nombre": "ATK 68 HE",
+          "pedidos": 1,
+          "unidades": 1
+        },
+        {
+          "productoId": "f998f9fe-5e1c-4175-bb8a-e018304912fa",
+          "nombre": "Mousepad Neo XL 90 × 40",
+          "pedidos": 1,
+          "unidades": 1
+        }
+      ]
+    }
+  },
+  "Negocio_Obtener": {
+    "respuesta": {
+      "id": "d1b1b7a3-b9b9-4b25-a2e9-38f3f9d2d258",
+      "nombre": "NeoGear Perú",
+      "ruc": "20601234565",
+      "rubro": "Periféricos gamer y moda DTF",
+      "telefono": "999000360",
+      "direccion": "C.C. Compuplaza, Av. Garcilaso de la Vega 1348, Lima",
+      "correo": "jesus.rivera@neogear.pe",
+      "moneda": "PEN",
+      "stockMinimoPorDefecto": 5,
+      "preciosConIgv": true,
+      "alertas": true,
+      "ventasAlCredito": true,
+      "logoId": null,
+      "pasoCompletado": 3,
+      "rowVersion": "FX+UvmPrDECltwA5lxQVIg=="
+    }
+  },
+  "Negocio_Guardar": {
+    "solicitud": {
+      "nombre": "NeoGear Perú",
+      "ruc": "20601234565",
+      "rubro": "Periféricos gamer y moda DTF",
+      "telefono": "999000360",
+      "direccion": "C.C. Compuplaza, Av. Garcilaso de la Vega 1348, Lima",
+      "correo": "jesus.rivera@neogear.pe",
+      "moneda": "PEN",
+      "stockMinimoPorDefecto": 5,
+      "preciosConIgv": true,
+      "alertas": true,
+      "ventasAlCredito": true,
+      "pasoCompletado": 3,
+      "rowVersion": "dGt4YQtmqU6jCJW1ea4PVQ=="
+    },
+    "respuesta": {
+      "id": "872b5d42-9ec1-4739-bd60-58f640da4abb",
+      "nombre": "NeoGear Perú",
+      "ruc": "20601234565",
+      "rubro": "Periféricos gamer y moda DTF",
+      "telefono": "999000360",
+      "direccion": "C.C. Compuplaza, Av. Garcilaso de la Vega 1348, Lima",
+      "correo": "jesus.rivera@neogear.pe",
+      "moneda": "PEN",
+      "stockMinimoPorDefecto": 5,
+      "preciosConIgv": true,
+      "alertas": true,
+      "ventasAlCredito": true,
+      "logoId": null,
+      "pasoCompletado": 3,
+      "rowVersion": "dGt4YQtmqU6jCJW1ea4PVQ=="
+    }
+  },
+  "Negocio_Avance": {
+    "respuesta": {
+      "pasoCompletado": 3,
+      "siguientePaso": null,
+      "completo": true,
+      "rowVersion": "FX+UvmPrDECltwA5lxQVIg=="
+    }
+  },
+  "Negocio_Logo": {
+    "respuesta": {
+      "id": "5880a71d-3e2a-4da8-8116-92963c35a915",
+      "original": {
+        "id": "5880a71d-3e2a-4da8-8116-92963c35a915",
+        "url": "/api/v1/archivos/5880a71d-3e2a-4da8-8116-92963c35a915",
+        "ancho": 600,
+        "alto": 600,
+        "bytes": 31800
+      },
+      "mediana": null,
+      "miniatura": null,
+      "principal": true
+    }
+  },
+  "Notificaciones_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "5f484c0c-807b-4257-a22e-bb46303093bb",
+          "tipo": "Agotado",
+          "titulo": "Reponer existencias",
+          "detalle": "8BitDo Ultimate 2C: 0 unidades",
+          "espacio": "Negocio",
+          "ruta": "/negocio/productos/edbae9f7-b81c-4bfd-bd5c-f94afe834c81",
+          "createdAt": "2026-12-29T02:26:35.6356759Z",
+          "leidaEn": null,
+          "rowVersion": "ehIF5UVV4UeKnIsmUIgmxg=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 2,
+      "totalPages": 2
+    }
+  },
+  "Notificaciones_Preferencias": {
+    "respuesta": {
+      "notificaciones": true,
+      "stock": true,
+      "pedidos": true,
+      "vencimientos": true,
+      "presupuestos": true,
+      "pagos": true,
+      "rowVersion": "dcGvqN2cukSRD/5ahNT9Yg=="
+    }
+  },
+  "Notificaciones_GuardarPreferencias": {
+    "solicitud": {
+      "notificaciones": true,
+      "stock": true,
+      "pedidos": true,
+      "vencimientos": true,
+      "presupuestos": true,
+      "pagos": true,
+      "rowVersion": "rZy9bomGDkKsGTYvKsxT4Q=="
+    },
+    "respuesta": {
+      "notificaciones": true,
+      "stock": true,
+      "pedidos": true,
+      "vencimientos": true,
+      "presupuestos": true,
+      "pagos": true,
+      "rowVersion": "rZy9bomGDkKsGTYvKsxT4Q=="
+    }
+  },
+  "Pedidos_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "a7d67ed6-5ee3-4c39-898f-c71b65fbc824",
+          "numero": "P-0009",
+          "clienteId": "e9482c0f-dc09-458a-9a14-7dd0af0b9468",
+          "cliente": "Valeria Ramos",
+          "canal": "WhatsApp",
+          "fecha": "2026-11-25T02:26:35.0640487Z",
+          "fechaEntrega": "2026-12-03T02:26:35.0640487Z",
+          "estado": "Entregado",
+          "total": 25,
+          "anticipo": 0,
+          "saldoPendiente": 0,
+          "notas": "Recojo en Compuplaza",
+          "rowVersion": "Wgl6XENNbE6gsrtUYmu6vQ=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 12,
+      "totalPages": 12
+    }
+  },
+  "Pedidos_Crear": {
+    "solicitud": {
+      "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+      "metodo": "Efectivo",
+      "clienteId": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "canal": "WhatsApp",
+      "fechaEntrega": "2027-01-03T02:27:35.0592033Z",
+      "items": [
+        {
+          "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+          "cantidad": 2
+        }
+      ],
+      "anticipo": 30
+    },
+    "respuesta": {
+      "id": "e06f0ca1-58e6-49fa-a14c-8fe9ef0a511a",
+      "numero": "P-20261229-44AF5F5DC9F",
+      "clienteId": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "cliente": "María Ruiz",
+      "canal": "WhatsApp",
+      "fecha": "2026-12-29T02:27:34.9783283Z",
+      "fechaEntrega": "2027-01-03T02:27:34.9631561Z",
+      "estado": "Pendiente",
+      "total": 120,
+      "anticipo": 30,
+      "saldoPendiente": 90,
+      "notas": null,
+      "items": [
+        {
+          "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+          "producto": "Polo Neo",
+          "cantidad": 2,
+          "precioUnitario": 60,
+          "total": 120
+        }
+      ],
+      "historial": [
+        {
+          "estado": "Pendiente",
+          "fecha": "2026-12-29T02:27:34.9783283Z",
+          "observacion": null
+        }
+      ],
+      "cobros": [
+        {
+          "id": "e2ce4366-afff-41af-b5d6-cc0bc8a70154",
+          "ventaId": null,
+          "pedidoId": "e06f0ca1-58e6-49fa-a14c-8fe9ef0a511a",
+          "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+          "monto": 30,
+          "metodo": "Efectivo",
+          "fecha": "2026-12-29T02:27:34.9783283Z",
+          "esAnticipo": true,
+          "anuladoEn": null
+        }
+      ],
+      "ventaId": null,
+      "rowVersion": "k7DkRS/WkE6LrQagURMs5A=="
+    }
+  },
+  "Pedidos_Kanban": {
+    "respuesta": [
+      {
+        "estado": "Pendiente",
+        "conteo": 3,
+        "monto": 607.9,
+        "pedidos": {
+          "items": [
+            {
+              "id": "7e193d10-7667-41af-aa45-4e2e3224a785",
+              "numero": "P-0001",
+              "clienteId": "86be28a1-61e2-4614-8936-18da8a39f73d",
+              "cliente": "Arena Lima LAN Center",
+              "canal": "WhatsApp",
+              "fecha": "2026-12-21T02:26:35.0640487Z",
+              "fechaEntrega": "2026-12-29T02:26:35.0640487Z",
+              "estado": "Pendiente",
+              "total": 219.9,
+              "anticipo": 0,
+              "saldoPendiente": 219.9,
+              "notas": "Recojo en Compuplaza",
+              "rowVersion": "GyU9co8fvUyLXBcKn1TEVg=="
+            }
+          ],
+          "page": 1,
+          "pageSize": 1,
+          "totalItems": 3,
+          "totalPages": 3
+        }
+      },
+      {
+        "estado": "EnPreparacion",
+        "conteo": 3,
+        "monto": 663.9,
+        "pedidos": {
+          "items": [
+            {
+              "id": "3f55bc0c-9083-438a-aad4-5216df17eb81",
+              "numero": "P-0002",
+              "clienteId": "5781e6c6-bfcb-41b6-bdf9-5994b240d27d",
+              "cliente": "Cóndor eSports",
+              "canal": "Tienda",
+              "fecha": "2026-12-22T02:26:35.0640487Z",
+              "fechaEntrega": "2026-12-30T02:26:35.0640487Z",
+              "estado": "EnPreparacion",
+              "total": 549,
+              "anticipo": 30,
+              "saldoPendiente": 519,
+              "notas": "Recojo en Compuplaza",
+              "rowVersion": "2yGFV82Sc0qtU8KmEVroZA=="
+            }
+          ],
+          "page": 1,
+          "pageSize": 1,
+          "totalItems": 3,
+          "totalPages": 3
+        }
+      },
+      {
+        "estado": "Listo",
+        "conteo": 2,
+        "monto": 283.0,
+        "pedidos": {
+          "items": [
+            {
+              "id": "3108a154-2218-4283-b8e7-5f20d2e1e1e3",
+              "numero": "P-0008",
+              "clienteId": "2067c1fc-35e1-4935-afe0-9ee2c16bd0a7",
+              "cliente": "Diego Flores",
+              "canal": "Telefono",
+              "fecha": "2026-12-21T02:26:35.0640487Z",
+              "fechaEntrega": "2026-12-29T02:26:35.0640487Z",
+              "estado": "Listo",
+              "total": 84,
+              "anticipo": 0,
+              "saldoPendiente": 84,
+              "notas": "Recojo en Compuplaza",
+              "rowVersion": "6Equ3b4mDUSH8TydpWcGMg=="
+            }
+          ],
+          "page": 1,
+          "pageSize": 1,
+          "totalItems": 2,
+          "totalPages": 2
+        }
+      },
+      {
+        "estado": "Entregado",
+        "conteo": 2,
+        "monto": 294.0,
+        "pedidos": {
+          "items": [
+            {
+              "id": "a7d67ed6-5ee3-4c39-898f-c71b65fbc824",
+              "numero": "P-0009",
+              "clienteId": "e9482c0f-dc09-458a-9a14-7dd0af0b9468",
+              "cliente": "Valeria Ramos",
+              "canal": "WhatsApp",
+              "fecha": "2026-11-25T02:26:35.0640487Z",
+              "fechaEntrega": "2026-12-03T02:26:35.0640487Z",
+              "estado": "Entregado",
+              "total": 25,
+              "anticipo": 0,
+              "saldoPendiente": 0,
+              "notas": "Recojo en Compuplaza",
+              "rowVersion": "Wgl6XENNbE6gsrtUYmu6vQ=="
+            }
+          ],
+          "page": 1,
+          "pageSize": 1,
+          "totalItems": 2,
+          "totalPages": 2
+        }
+      },
+      {
+        "estado": "Cancelado",
+        "conteo": 2,
+        "monto": 478.0,
+        "pedidos": {
+          "items": [
+            {
+              "id": "9894dfb5-a3e1-4af6-ae39-30cd2aeaf3f7",
+              "numero": "P-0010",
+              "clienteId": "4223e44a-4cd4-4e01-b971-9e338dea9ba7",
+              "cliente": "Mateo Huamán",
+              "canal": "Tienda",
+              "fecha": "2026-12-23T02:26:35.0640487Z",
+              "fechaEntrega": "2026-12-31T02:26:35.0640487Z",
+              "estado": "Cancelado",
+              "total": 269,
+              "anticipo": 0,
+              "saldoPendiente": 0,
+              "notas": "Recojo en Compuplaza",
+              "rowVersion": "7zzEJt1mCEa9F4z8ceVBVQ=="
+            }
+          ],
+          "page": 1,
+          "pageSize": 1,
+          "totalItems": 2,
+          "totalPages": 2
+        }
+      }
+    ]
+  },
+  "Pedidos_Obtener": {
+    "respuesta": {
+      "id": "a7d67ed6-5ee3-4c39-898f-c71b65fbc824",
+      "numero": "P-0009",
+      "clienteId": "e9482c0f-dc09-458a-9a14-7dd0af0b9468",
+      "cliente": "Valeria Ramos",
+      "canal": "WhatsApp",
+      "fecha": "2026-11-25T02:26:35.0640487Z",
+      "fechaEntrega": "2026-12-03T02:26:35.0640487Z",
+      "estado": "Entregado",
+      "total": 25,
+      "anticipo": 0,
+      "saldoPendiente": 0,
+      "notas": "Recojo en Compuplaza",
+      "items": [
+        {
+          "productoId": "16d75657-70df-46b7-869a-7d97d08d5165",
+          "producto": "Grips antideslizantes Superlight",
+          "cantidad": 1,
+          "precioUnitario": 25,
+          "total": 25
+        }
+      ],
+      "historial": [
+        {
+          "estado": "Pendiente",
+          "fecha": "2026-11-25T02:26:35.0640487Z",
+          "observacion": null
+        },
+        {
+          "estado": "EnPreparacion",
+          "fecha": "2026-11-25T05:26:35.0640487Z",
+          "observacion": null
+        },
+        {
+          "estado": "Listo",
+          "fecha": "2026-11-25T08:26:35.0640487Z",
+          "observacion": null
+        },
+        {
+          "estado": "Entregado",
+          "fecha": "2026-12-03T02:26:35.0640487Z",
+          "observacion": null
+        }
+      ],
+      "cobros": [],
+      "ventaId": "2befd858-2797-4318-8a67-3e5b3f25251e",
+      "rowVersion": "Wgl6XENNbE6gsrtUYmu6vQ=="
+    }
+  },
+  "Pedidos_Actualizar": {
+    "solicitud": {
+      "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+      "metodo": "Efectivo",
+      "clienteId": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "canal": "WhatsApp",
+      "fechaEntrega": "2027-01-03T02:27:35.1301447Z",
+      "items": [
+        {
+          "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+          "cantidad": 2
+        }
+      ],
+      "anticipo": 30,
+      "notas": "Recojo en tienda",
+      "rowVersion": "k7DkRS/WkE6LrQagURMs5A=="
+    },
+    "respuesta": {
+      "id": "e06f0ca1-58e6-49fa-a14c-8fe9ef0a511a",
+      "numero": "P-20261229-44AF5F5DC9F",
+      "clienteId": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "cliente": "María Ruiz",
+      "canal": "WhatsApp",
+      "fecha": "2026-12-29T02:27:34.9783283Z",
+      "fechaEntrega": "2027-01-03T02:27:35.1090944Z",
+      "estado": "Pendiente",
+      "total": 120,
+      "anticipo": 30,
+      "saldoPendiente": 90,
+      "notas": "Recojo en tienda",
+      "items": [
+        {
+          "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+          "producto": "Polo Neo",
+          "cantidad": 2,
+          "precioUnitario": 60,
+          "total": 120
+        }
+      ],
+      "historial": [
+        {
+          "estado": "Pendiente",
+          "fecha": "2026-12-29T02:27:34.9783283Z",
+          "observacion": null
+        }
+      ],
+      "cobros": [
+        {
+          "id": "e2ce4366-afff-41af-b5d6-cc0bc8a70154",
+          "ventaId": null,
+          "pedidoId": "e06f0ca1-58e6-49fa-a14c-8fe9ef0a511a",
+          "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+          "monto": 30,
+          "metodo": "Efectivo",
+          "fecha": "2026-12-29T02:27:34.9783283Z",
+          "esAnticipo": true,
+          "anuladoEn": null
+        }
+      ],
+      "ventaId": null,
+      "rowVersion": "26yimULC80KAl0UFy1jrUg=="
+    }
+  },
+  "Pedidos_CambiarEstado": {
+    "solicitud": {
+      "estado": "EnPreparacion"
+    },
+    "respuesta": {
+      "id": "e06f0ca1-58e6-49fa-a14c-8fe9ef0a511a",
+      "numero": "P-20261229-44AF5F5DC9F",
+      "clienteId": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "cliente": "María Ruiz",
+      "canal": "WhatsApp",
+      "fecha": "2026-12-29T02:27:34.9783283Z",
+      "fechaEntrega": "2027-01-03T02:27:35.1090944Z",
+      "estado": "EnPreparacion",
+      "total": 120,
+      "anticipo": 30,
+      "saldoPendiente": 90,
+      "notas": "Recojo en tienda",
+      "items": [
+        {
+          "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+          "producto": "Polo Neo",
+          "cantidad": 2,
+          "precioUnitario": 60,
+          "total": 120
+        }
+      ],
+      "historial": [
+        {
+          "estado": "Pendiente",
+          "fecha": "2026-12-29T02:27:34.9783283Z",
+          "observacion": null
+        },
+        {
+          "estado": "EnPreparacion",
+          "fecha": "2026-12-29T02:27:35.1467903Z",
+          "observacion": null
+        }
+      ],
+      "cobros": [
+        {
+          "id": "e2ce4366-afff-41af-b5d6-cc0bc8a70154",
+          "ventaId": null,
+          "pedidoId": "e06f0ca1-58e6-49fa-a14c-8fe9ef0a511a",
+          "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+          "monto": 30,
+          "metodo": "Efectivo",
+          "fecha": "2026-12-29T02:27:34.9783283Z",
+          "esAnticipo": true,
+          "anuladoEn": null
+        }
+      ],
+      "ventaId": null,
+      "rowVersion": "q5UaP+IL4EGstR9AgJSISw=="
+    }
+  },
+  "Pedidos_Cancelar": {
+    "respuesta": {
+      "id": "e06f0ca1-58e6-49fa-a14c-8fe9ef0a511a",
+      "numero": "P-20261229-44AF5F5DC9F",
+      "clienteId": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "cliente": "María Ruiz",
+      "canal": "WhatsApp",
+      "fecha": "2026-12-29T02:27:34.9783283Z",
+      "fechaEntrega": "2027-01-03T02:27:35.1090944Z",
+      "estado": "Cancelado",
+      "total": 120,
+      "anticipo": 30,
+      "saldoPendiente": 0,
+      "notas": "Recojo en tienda",
+      "items": [
+        {
+          "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+          "producto": "Polo Neo",
+          "cantidad": 2,
+          "precioUnitario": 60,
+          "total": 120
+        }
+      ],
+      "historial": [
+        {
+          "estado": "Pendiente",
+          "fecha": "2026-12-29T02:27:34.9783283Z",
+          "observacion": null
+        },
+        {
+          "estado": "EnPreparacion",
+          "fecha": "2026-12-29T02:27:35.1467903Z",
+          "observacion": null
+        },
+        {
+          "estado": "Cancelado",
+          "fecha": "2026-12-29T02:27:35.1581379Z",
+          "observacion": null
+        }
+      ],
+      "cobros": [
+        {
+          "id": "e2ce4366-afff-41af-b5d6-cc0bc8a70154",
+          "ventaId": null,
+          "pedidoId": "e06f0ca1-58e6-49fa-a14c-8fe9ef0a511a",
+          "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+          "monto": 30,
+          "metodo": "Efectivo",
+          "fecha": "2026-12-29T02:27:34.9783283Z",
+          "esAnticipo": true,
+          "anuladoEn": null
+        }
+      ],
+      "ventaId": null,
+      "rowVersion": "Bup2Dh2KXEqIW6P32Q1EEg=="
+    }
+  },
+  "Perfil_Obtener": {
+    "respuesta": {
+      "id": "30cd8d95-4280-400b-9913-5e528515e360",
+      "nombre": "Jesús Rivera",
+      "correo": "jesus.rivera@neogear.pe",
+      "telefono": "999000360",
+      "rol": "Administrador",
+      "avatarId": null,
+      "rowVersion": "nI1aH27vB0qqPWwt1RCdhA==",
+      "preferencias": {
+        "espacioInicial": "Negocio",
+        "idioma": "es-PE",
+        "zonaHoraria": "America/Lima",
+        "notificaciones": true,
+        "rowVersion": "dcGvqN2cukSRD/5ahNT9Yg=="
+      }
+    }
+  },
+  "Perfil_Actualizar": {
+    "solicitud": {
+      "nombre": "Jesús Rivera",
+      "correo": "jesus.rivera@neogear.pe",
+      "telefono": "999000360",
+      "rowVersion": "HA5RsUqbT0uKwHWI86ERTQ=="
+    },
+    "respuesta": {
+      "id": "30cd8d95-4280-400b-9913-5e528515e360",
+      "nombre": "Jesús Rivera",
+      "correo": "jesus.rivera@neogear.pe",
+      "telefono": "999000360",
+      "rol": "Administrador",
+      "avatarId": null,
+      "rowVersion": "HA5RsUqbT0uKwHWI86ERTQ==",
+      "preferencias": {
+        "espacioInicial": "Negocio",
+        "idioma": "es-PE",
+        "zonaHoraria": "America/Lima",
+        "notificaciones": true,
+        "rowVersion": "bGKo5IiJiU2C33QimiC/OQ=="
+      }
+    }
+  },
+  "Perfil_Preferencias": {
+    "solicitud": {
+      "espacioInicial": "Personal",
+      "idioma": "es-PE",
+      "zonaHoraria": "America/Lima",
+      "notificaciones": true,
+      "rowVersion": "bGKo5IiJiU2C33QimiC/OQ=="
+    },
+    "respuesta": {
+      "espacioInicial": "Personal",
+      "idioma": "es-PE",
+      "zonaHoraria": "America/Lima",
+      "notificaciones": true,
+      "rowVersion": "rZy9bomGDkKsGTYvKsxT4Q=="
+    }
+  },
+  "Perfil_Password": {
+    "solicitud": {
+      "passwordActual": "Demo2026!",
+      "nuevaPassword": "Prueba2026!"
+    }
+  },
+  "Perfil_Avatar": {
+    "respuesta": {
+      "id": "24619ddb-11d0-458a-b316-5f8e03bfdb0c",
+      "original": {
+        "id": "24619ddb-11d0-458a-b316-5f8e03bfdb0c",
+        "url": "/api/v1/archivos/24619ddb-11d0-458a-b316-5f8e03bfdb0c",
+        "ancho": 600,
+        "alto": 600,
+        "bytes": 31800
+      },
+      "mediana": null,
+      "miniatura": null,
+      "principal": true
+    }
+  },
+  "Personal_Dashboard": {
+    "respuesta": {
+      "desde": "2026-12-01T05:00:00Z",
+      "hastaExclusivo": "2027-01-01T05:00:00Z",
+      "ingresos": 3600,
+      "gastos": 2569.9,
+      "balance": 1030.1,
+      "tasaAhorro": 28.61,
+      "meta": {
+        "id": "dbadcce9-1611-45a7-b241-a058d9e2e903",
+        "nombre": "Fondo de emergencia",
+        "monto": 6000,
+        "horizonteMeses": 12,
+        "ahorroMensualObjetivo": 500,
+        "fecha": "2026-09-29T02:26:35.0640487Z",
+        "estado": "Activo",
+        "rowVersion": "DwptkvSDlkSKBxYx9Z3BDQ=="
+      },
+      "porcentajeAhorroMeta": 206.02,
+      "gastosFijos": 1379.9,
+      "gastosVariables": 1190.0,
+      "gastosHormiga": 239.0,
+      "saldoCuentasPersonales": 11220.6,
+      "presupuesto": 2790.0,
+      "presupuestoDisponible": 220.1,
+      "proximosPagos": [
+        {
+          "id": "142b9d6d-dd6d-41b5-b50e-e379a3e3b670",
+          "tipo": "Recordatorio",
+          "titulo": "Pagar internet",
+          "fecha": "2027-01-01T02:26:35.0640487Z",
+          "monto": 99,
+          "cuentaId": null,
+          "estado": "Previsto"
+        },
+        {
+          "id": "1e935d59-8bac-40f7-8089-4a32f100bb70",
+          "tipo": "Gasto",
+          "titulo": "Vivienda",
+          "fecha": "2027-01-08T05:00:00Z",
+          "monto": 1100,
+          "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+          "estado": "Previsto"
+        },
+        {
+          "id": "28456222-7369-40a1-95f5-927b0e5a6969",
+          "tipo": "Gasto",
+          "titulo": "Servicios",
+          "fecha": "2027-01-14T05:00:00Z",
+          "monto": 210,
+          "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+          "estado": "Previsto"
+        },
+        {
+          "id": "badfeff5-49c0-4c03-8c11-de341b0013b8",
+          "tipo": "Gasto",
+          "titulo": "Suscripciones",
+          "fecha": "2027-01-17T05:00:00Z",
+          "monto": 69.9,
+          "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+          "estado": "Previsto"
+        }
+      ],
+      "distribucionPorCategoria": [
+        {
+          "categoriaId": "14f6457c-329a-4be8-8887-361b90f22ac3",
+          "nombre": "Vivienda",
+          "monto": 1100,
+          "porcentaje": 42.8
+        },
+        {
+          "categoriaId": "a874ab7a-09bf-46f8-8f36-e2e9b131d8d2",
+          "nombre": "Comida",
+          "monto": 580,
+          "porcentaje": 22.57
+        },
+        {
+          "categoriaId": "7bd58c58-aead-4227-b70b-1ce727367ab8",
+          "nombre": "Compras personales",
+          "monto": 255,
+          "porcentaje": 9.92
+        },
+        {
+          "categoriaId": "a56cfed2-f2d4-45ec-b45b-6a3b61f8188e",
+          "nombre": "Servicios",
+          "monto": 210,
+          "porcentaje": 8.17
+        },
+        {
+          "categoriaId": "5b3ede26-88e3-483b-9475-5d54091e57fb",
+          "nombre": "Transporte",
+          "monto": 185,
+          "porcentaje": 7.2
+        },
+        {
+          "categoriaId": "bb2627f0-a0e2-4649-a392-b4543ced8e79",
+          "nombre": "Entretenimiento",
+          "monto": 170,
+          "porcentaje": 6.62
+        },
+        {
+          "categoriaId": "28d3651d-5599-4591-86cb-b00ad9631419",
+          "nombre": "Suscripciones",
+          "monto": 69.9,
+          "porcentaje": 2.72
+        }
+      ],
+      "fuentesIngreso": [
+        {
+          "categoriaId": "37da9757-9c79-4c44-81b0-65f58d5898aa",
+          "nombre": "Sueldo",
+          "monto": 3600,
+          "porcentaje": 100
+        }
+      ],
+      "comparativoSeisMeses": [
+        {
+          "mes": "2026-07",
+          "ingresos": 3600,
+          "gastos": 2489.9,
+          "ahorro": 1110.1,
+          "ahorroAcumulado": 1110.1,
+          "tasaAhorro": 30.84
+        },
+        {
+          "mes": "2026-08",
+          "ingresos": 3600,
+          "gastos": 2505.9,
+          "ahorro": 1094.1,
+          "ahorroAcumulado": 2204.2,
+          "tasaAhorro": 30.39
+        },
+        {
+          "mes": "2026-09",
+          "ingresos": 3600,
+          "gastos": 2521.9,
+          "ahorro": 1078.1,
+          "ahorroAcumulado": 3282.3,
+          "tasaAhorro": 29.95
+        },
+        {
+          "mes": "2026-10",
+          "ingresos": 3600,
+          "gastos": 2537.9,
+          "ahorro": 1062.1,
+          "ahorroAcumulado": 4344.4,
+          "tasaAhorro": 29.5
+        },
+        {
+          "mes": "2026-11",
+          "ingresos": 3600,
+          "gastos": 2553.9,
+          "ahorro": 1046.1,
+          "ahorroAcumulado": 5390.5,
+          "tasaAhorro": 29.06
+        },
+        {
+          "mes": "2026-12",
+          "ingresos": 3600,
+          "gastos": 2569.9,
+          "ahorro": 1030.1,
+          "ahorroAcumulado": 6420.6,
+          "tasaAhorro": 28.61
+        }
+      ],
+      "recomendaciones": [
+        {
+          "detalle": "Reduce un 25 % el gasto en Café para llevar.",
+          "ahorroPotencial": 28.0
+        },
+        {
+          "detalle": "Revisa Compras personales y prueba reducir un 10 % su importe.",
+          "ahorroPotencial": 25.5
+        },
+        {
+          "detalle": "Revisa Entretenimiento y prueba reducir un 10 % su importe.",
+          "ahorroPotencial": 17.0
+        },
+        {
+          "detalle": "Revisa Suscripciones y prueba reducir un 10 % su importe.",
+          "ahorroPotencial": 6.99
+        }
+      ]
+    }
+  },
+  "Personal_Calendario": {
+    "respuesta": {
+      "anio": 2026,
+      "mes": 12,
+      "dias": [
+        {
+          "dia": "2026-12-01",
+          "eventos": [
+            {
+              "id": "f94d2e3e-009e-47cb-a518-6997bd64dacc",
+              "tipo": "Ingreso",
+              "titulo": "Sueldo por soporte técnico",
+              "fecha": "2026-12-01T05:00:00Z",
+              "monto": 3600,
+              "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+              "estado": "Registrado"
+            }
+          ],
+          "ingresos": 3600,
+          "gastos": 0
+        },
+        {
+          "dia": "2026-12-02",
+          "eventos": [
+            {
+              "id": "7ab3924f-ff1f-48b9-af56-a98603f827d2",
+              "tipo": "Gasto",
+              "titulo": "Comida",
+              "fecha": "2026-12-02T05:00:00Z",
+              "monto": 580,
+              "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+              "estado": "Registrado"
+            }
+          ],
+          "ingresos": 0,
+          "gastos": 580
+        },
+        {
+          "dia": "2026-12-05",
+          "eventos": [
+            {
+              "id": "f53316cd-81b3-4f35-99c6-0a4242e64a61",
+              "tipo": "Gasto",
+              "titulo": "Transporte",
+              "fecha": "2026-12-05T05:00:00Z",
+              "monto": 185,
+              "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+              "estado": "Registrado"
+            }
+          ],
+          "ingresos": 0,
+          "gastos": 185
+        },
+        {
+          "dia": "2026-12-08",
+          "eventos": [
+            {
+              "id": "1e935d59-8bac-40f7-8089-4a32f100bb70",
+              "tipo": "Gasto",
+              "titulo": "Vivienda",
+              "fecha": "2026-12-08T05:00:00Z",
+              "monto": 1100,
+              "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+              "estado": "Registrado"
+            }
+          ],
+          "ingresos": 0,
+          "gastos": 1100
+        },
+        {
+          "dia": "2026-12-11",
+          "eventos": [
+            {
+              "id": "5fce02d0-8c3a-4dbc-921c-cb78ab2860ff",
+              "tipo": "Gasto",
+              "titulo": "Entretenimiento",
+              "fecha": "2026-12-11T05:00:00Z",
+              "monto": 170,
+              "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+              "estado": "Registrado"
+            }
+          ],
+          "ingresos": 0,
+          "gastos": 170
+        },
+        {
+          "dia": "2026-12-14",
+          "eventos": [
+            {
+              "id": "28456222-7369-40a1-95f5-927b0e5a6969",
+              "tipo": "Gasto",
+              "titulo": "Servicios",
+              "fecha": "2026-12-14T05:00:00Z",
+              "monto": 210,
+              "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+              "estado": "Registrado"
+            }
+          ],
+          "ingresos": 0,
+          "gastos": 210
+        },
+        {
+          "dia": "2026-12-17",
+          "eventos": [
+            {
+              "id": "badfeff5-49c0-4c03-8c11-de341b0013b8",
+              "tipo": "Gasto",
+              "titulo": "Suscripciones",
+              "fecha": "2026-12-17T05:00:00Z",
+              "monto": 69.9,
+              "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+              "estado": "Registrado"
+            }
+          ],
+          "ingresos": 0,
+          "gastos": 69.9
+        },
+        {
+          "dia": "2026-12-20",
+          "eventos": [
+            {
+              "id": "3761091e-33ff-486f-9f48-f17179d6b22b",
+              "tipo": "Gasto",
+              "titulo": "Compras personales",
+              "fecha": "2026-12-20T05:00:00Z",
+              "monto": 255,
+              "cuentaId": "b0639a98-b5ea-46b6-8159-f157d71cbc63",
+              "estado": "Registrado"
+            }
+          ],
+          "ingresos": 0,
+          "gastos": 255
+        },
+        {
+          "dia": "2026-12-31",
+          "eventos": [
+            {
+              "id": "142b9d6d-dd6d-41b5-b50e-e379a3e3b670",
+              "tipo": "Recordatorio",
+              "titulo": "Pagar internet",
+              "fecha": "2027-01-01T02:26:35.0640487Z",
+              "monto": 99,
+              "cuentaId": null,
+              "estado": "Previsto"
+            }
+          ],
+          "ingresos": 0,
+          "gastos": 0
+        }
+      ],
+      "ingresos": 3600,
+      "gastos": 2569.9,
+      "balance": 1030.1,
+      "ingresosPrevistos": 0,
+      "gastosPrevistos": 0
+    }
+  },
+  "Personal_Reportes": {
+    "respuesta": {
+      "desde": "2026-07-01T05:00:00Z",
+      "hastaExclusivo": "2027-01-01T05:00:00Z",
+      "ahorroAcumulado": 6420.6,
+      "mejorMes": {
+        "mes": "2026-07",
+        "ingresos": 3600,
+        "gastos": 2489.9,
+        "ahorro": 1110.1,
+        "ahorroAcumulado": 1110.1,
+        "tasaAhorro": 30.84
+      },
+      "gastoPromedio": 2529.9,
+      "mensual": [
+        {
+          "mes": "2026-07",
+          "ingresos": 3600,
+          "gastos": 2489.9,
+          "ahorro": 1110.1,
+          "ahorroAcumulado": 1110.1,
+          "tasaAhorro": 30.84
+        },
+        {
+          "mes": "2026-08",
+          "ingresos": 3600,
+          "gastos": 2505.9,
+          "ahorro": 1094.1,
+          "ahorroAcumulado": 2204.2,
+          "tasaAhorro": 30.39
+        },
+        {
+          "mes": "2026-09",
+          "ingresos": 3600,
+          "gastos": 2521.9,
+          "ahorro": 1078.1,
+          "ahorroAcumulado": 3282.3,
+          "tasaAhorro": 29.95
+        },
+        {
+          "mes": "2026-10",
+          "ingresos": 3600,
+          "gastos": 2537.9,
+          "ahorro": 1062.1,
+          "ahorroAcumulado": 4344.4,
+          "tasaAhorro": 29.5
+        },
+        {
+          "mes": "2026-11",
+          "ingresos": 3600,
+          "gastos": 2553.9,
+          "ahorro": 1046.1,
+          "ahorroAcumulado": 5390.5,
+          "tasaAhorro": 29.06
+        },
+        {
+          "mes": "2026-12",
+          "ingresos": 3600,
+          "gastos": 2569.9,
+          "ahorro": 1030.1,
+          "ahorroAcumulado": 6420.6,
+          "tasaAhorro": 28.61
+        }
+      ],
+      "comparativoPorCategoria": [
+        {
+          "categoriaId": "a874ab7a-09bf-46f8-8f36-e2e9b131d8d2",
+          "categoria": "Comida",
+          "meses": [
+            {
+              "periodo": "2026-07",
+              "monto": 560
+            },
+            {
+              "periodo": "2026-08",
+              "monto": 564
+            },
+            {
+              "periodo": "2026-09",
+              "monto": 568
+            },
+            {
+              "periodo": "2026-10",
+              "monto": 572
+            },
+            {
+              "periodo": "2026-11",
+              "monto": 576
+            },
+            {
+              "periodo": "2026-12",
+              "monto": 580
+            }
+          ]
+        },
+        {
+          "categoriaId": "7bd58c58-aead-4227-b70b-1ce727367ab8",
+          "categoria": "Compras personales",
+          "meses": [
+            {
+              "periodo": "2026-07",
+              "monto": 235
+            },
+            {
+              "periodo": "2026-08",
+              "monto": 239
+            },
+            {
+              "periodo": "2026-09",
+              "monto": 243
+            },
+            {
+              "periodo": "2026-10",
+              "monto": 247
+            },
+            {
+              "periodo": "2026-11",
+              "monto": 251
+            },
+            {
+              "periodo": "2026-12",
+              "monto": 255
+            }
+          ]
+        },
+        {
+          "categoriaId": "bb2627f0-a0e2-4649-a392-b4543ced8e79",
+          "categoria": "Entretenimiento",
+          "meses": [
+            {
+              "periodo": "2026-07",
+              "monto": 150
+            },
+            {
+              "periodo": "2026-08",
+              "monto": 154
+            },
+            {
+              "periodo": "2026-09",
+              "monto": 158
+            },
+            {
+              "periodo": "2026-10",
+              "monto": 162
+            },
+            {
+              "periodo": "2026-11",
+              "monto": 166
+            },
+            {
+              "periodo": "2026-12",
+              "monto": 170
+            }
+          ]
+        },
+        {
+          "categoriaId": "a56cfed2-f2d4-45ec-b45b-6a3b61f8188e",
+          "categoria": "Servicios",
+          "meses": [
+            {
+              "periodo": "2026-07",
+              "monto": 210
+            },
+            {
+              "periodo": "2026-08",
+              "monto": 210
+            },
+            {
+              "periodo": "2026-09",
+              "monto": 210
+            },
+            {
+              "periodo": "2026-10",
+              "monto": 210
+            },
+            {
+              "periodo": "2026-11",
+              "monto": 210
+            },
+            {
+              "periodo": "2026-12",
+              "monto": 210
+            }
+          ]
+        },
+        {
+          "categoriaId": "28d3651d-5599-4591-86cb-b00ad9631419",
+          "categoria": "Suscripciones",
+          "meses": [
+            {
+              "periodo": "2026-07",
+              "monto": 69.9
+            },
+            {
+              "periodo": "2026-08",
+              "monto": 69.9
+            },
+            {
+              "periodo": "2026-09",
+              "monto": 69.9
+            },
+            {
+              "periodo": "2026-10",
+              "monto": 69.9
+            },
+            {
+              "periodo": "2026-11",
+              "monto": 69.9
+            },
+            {
+              "periodo": "2026-12",
+              "monto": 69.9
+            }
+          ]
+        },
+        {
+          "categoriaId": "5b3ede26-88e3-483b-9475-5d54091e57fb",
+          "categoria": "Transporte",
+          "meses": [
+            {
+              "periodo": "2026-07",
+              "monto": 165
+            },
+            {
+              "periodo": "2026-08",
+              "monto": 169
+            },
+            {
+              "periodo": "2026-09",
+              "monto": 173
+            },
+            {
+              "periodo": "2026-10",
+              "monto": 177
+            },
+            {
+              "periodo": "2026-11",
+              "monto": 181
+            },
+            {
+              "periodo": "2026-12",
+              "monto": 185
+            }
+          ]
+        },
+        {
+          "categoriaId": "14f6457c-329a-4be8-8887-361b90f22ac3",
+          "categoria": "Vivienda",
+          "meses": [
+            {
+              "periodo": "2026-07",
+              "monto": 1100
+            },
+            {
+              "periodo": "2026-08",
+              "monto": 1100
+            },
+            {
+              "periodo": "2026-09",
+              "monto": 1100
+            },
+            {
+              "periodo": "2026-10",
+              "monto": 1100
+            },
+            {
+              "periodo": "2026-11",
+              "monto": 1100
+            },
+            {
+              "periodo": "2026-12",
+              "monto": 1100
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Pos_Productos": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "ba63000d-13dd-45d0-998c-da7fa439e7e5",
+          "sku": "TEC-ATK-68",
+          "nombre": "ATK 68 HE",
+          "categoriaId": "cfac9d27-6426-41c2-badb-d1a1b758b662",
+          "categoria": "Teclados",
+          "proveedorId": "1433256c-c15a-4423-97d0-347cc3767cf6",
+          "ubicacion": "Estante 2-1",
+          "descripcion": null,
+          "costo": 162,
+          "precio": 249,
+          "stockInicial": 5,
+          "stock": 8,
+          "stockMinimo": 5,
+          "situacion": "Normal",
+          "valorInventario": 1296.0,
+          "estado": "Activo",
+          "miniaturaId": null,
+          "rowVersion": "b5maTvVITEmYHdt8ZA7Yrw=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 14,
+      "totalPages": 14
+    }
+  },
+  "Productos_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "edbae9f7-b81c-4bfd-bd5c-f94afe834c81",
+          "sku": "PAD-8BIT-2C",
+          "nombre": "8BitDo Ultimate 2C",
+          "categoriaId": "1016bdde-ed23-4407-99c6-d493381ee115",
+          "categoria": "Controles",
+          "proveedorId": "81bde304-c19a-4da9-b5bf-34057e044fb5",
+          "ubicacion": "Estante 3-1",
+          "descripcion": null,
+          "costo": 76,
+          "precio": 139,
+          "stockInicial": 3,
+          "stock": 0,
+          "stockMinimo": 5,
+          "situacion": "Agotado",
+          "valorInventario": 0.0,
+          "estado": "Activo",
+          "miniaturaId": null,
+          "rowVersion": "v/mfM8267EmK2CdI5Trgwg=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 15,
+      "totalPages": 15
+    }
+  },
+  "Productos_Crear": {
+    "solicitud": {
+      "nombre": "Polo Neo",
+      "sku": "NG-POL-XL",
+      "categoriaId": "64e251ba-77fe-4d14-a9dc-c8f782efd1d5",
+      "costo": 25,
+      "precio": 60,
+      "stockInicial": 20,
+      "stockMinimo": 4
+    },
+    "respuesta": {
+      "id": "0e99e623-8531-47b2-904d-236c8b138287",
+      "sku": "NG-POL-XL",
+      "nombre": "Polo Neo",
+      "categoriaId": "64e251ba-77fe-4d14-a9dc-c8f782efd1d5",
+      "categoria": "Estampados especiales",
+      "proveedorId": null,
+      "ubicacion": null,
+      "descripcion": null,
+      "costo": 25,
+      "precio": 60,
+      "stockInicial": 20,
+      "stock": 20,
+      "stockMinimo": 4,
+      "situacion": "Normal",
+      "valorInventario": 500.0,
+      "estado": "Activo",
+      "miniaturaId": null,
+      "rowVersion": "NJEFBsJ6LES/lxw6L/9xuA=="
+    }
+  },
+  "Productos_Obtener": {
+    "respuesta": {
+      "producto": {
+        "id": "edbae9f7-b81c-4bfd-bd5c-f94afe834c81",
+        "sku": "PAD-8BIT-2C",
+        "nombre": "8BitDo Ultimate 2C",
+        "categoriaId": "1016bdde-ed23-4407-99c6-d493381ee115",
+        "categoria": "Controles",
+        "proveedorId": "81bde304-c19a-4da9-b5bf-34057e044fb5",
+        "ubicacion": "Estante 3-1",
+        "descripcion": null,
+        "costo": 76,
+        "precio": 139,
+        "stockInicial": 3,
+        "stock": 0,
+        "stockMinimo": 5,
+        "situacion": "Agotado",
+        "valorInventario": 0.0,
+        "estado": "Activo",
+        "miniaturaId": null,
+        "rowVersion": "v/mfM8267EmK2CdI5Trgwg=="
+      },
+      "vendidos30Dias": 0,
+      "margenUnitario": 63,
+      "valorInventario": 0.0,
+      "ventasSeisMeses": [
+        {
+          "mes": "2026-07",
+          "unidades": 0,
+          "ventas": 0
+        },
+        {
+          "mes": "2026-08",
+          "unidades": 1,
+          "ventas": 139
+        },
+        {
+          "mes": "2026-09",
+          "unidades": 0,
+          "ventas": 0
+        },
+        {
+          "mes": "2026-10",
+          "unidades": 1,
+          "ventas": 139
+        },
+        {
+          "mes": "2026-11",
+          "unidades": 1,
+          "ventas": 139
+        },
+        {
+          "mes": "2026-12",
+          "unidades": 0,
+          "ventas": 0
+        }
+      ],
+      "movimientos": {
+        "items": [
+          {
+            "id": "5457f980-32d0-4bae-ad34-3b40326f182f",
+            "fecha": "2026-11-27T02:26:35.0640487Z",
+            "productoId": "edbae9f7-b81c-4bfd-bd5c-f94afe834c81",
+            "materiaPrimaId": null,
+            "nombre": "8BitDo Ultimate 2C",
+            "tipo": "SalidaVenta",
+            "cantidad": -1,
+            "stockResultante": 0,
+            "costoUnitario": 76,
+            "referenciaId": "5d9f499b-301a-4766-855e-0dd64df5a30e",
+            "motivo": null,
+            "observacion": null
+          }
+        ],
+        "page": 1,
+        "pageSize": 1,
+        "totalItems": 3,
+        "totalPages": 3
+      }
+    }
+  },
+  "Productos_Actualizar": {
+    "solicitud": {
+      "nombre": "Polo Neo",
+      "sku": "NG-POL-XL",
+      "categoriaId": "64e251ba-77fe-4d14-a9dc-c8f782efd1d5",
+      "costo": 25,
+      "precio": 60,
+      "stockInicial": 20,
+      "stockMinimo": 4,
+      "ubicacion": "A-03",
+      "rowVersion": "NJEFBsJ6LES/lxw6L/9xuA=="
+    },
+    "respuesta": {
+      "id": "0e99e623-8531-47b2-904d-236c8b138287",
+      "sku": "NG-POL-XL",
+      "nombre": "Polo Neo",
+      "categoriaId": "64e251ba-77fe-4d14-a9dc-c8f782efd1d5",
+      "categoria": "Estampados especiales",
+      "proveedorId": null,
+      "ubicacion": "A-03",
+      "descripcion": null,
+      "costo": 25,
+      "precio": 60,
+      "stockInicial": 20,
+      "stock": 20,
+      "stockMinimo": 4,
+      "situacion": "Normal",
+      "valorInventario": 500.0,
+      "estado": "Activo",
+      "miniaturaId": null,
+      "rowVersion": "F9lpxkIm9E+yPLVjrIV4rA=="
+    }
+  },
+  "Productos_Importar": {
+    "respuesta": {
+      "importados": 15
+    }
+  },
+  "Proveedores_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "8de4c905-f16d-4797-a511-bfd9c03b7655",
+          "razonSocial": "Ajazz Perú Mayorista",
+          "ruc": "20603501021",
+          "rubro": "Teclados",
+          "contacto": "Renato Peña",
+          "telefono": "901360002",
+          "deuda": 0.0,
+          "estado": "Activo",
+          "rowVersion": "1O6pFucj00yMF3XWfjx4Dw=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 6,
+      "totalPages": 6
+    }
+  },
+  "Proveedores_Obtener": {
+    "respuesta": {
+      "id": "8de4c905-f16d-4797-a511-bfd9c03b7655",
+      "razonSocial": "Ajazz Perú Mayorista",
+      "ruc": "20603501021",
+      "rubro": "Teclados",
+      "contacto": "Renato Peña",
+      "telefono": "901360002",
+      "deuda": 0.0,
+      "estado": "Activo",
+      "rowVersion": "1O6pFucj00yMF3XWfjx4Dw=="
+    }
+  },
+  "Proveedores_Actualizar": {
+    "solicitud": {
+      "razonSocial": "Estampados Industriales SAC",
+      "ruc": "20607891236",
+      "rubro": "Textil",
+      "contacto": "José Nieto",
+      "telefono": "900221310",
+      "rowVersion": "xdGTMV9jukeMPtuT+rRCBw=="
+    },
+    "respuesta": {
+      "id": "fd132d02-3086-4090-980d-8b69d07e8308",
+      "razonSocial": "Estampados Industriales SAC",
+      "ruc": "20607891236",
+      "rubro": "Textil",
+      "contacto": "José Nieto",
+      "telefono": "900221310",
+      "deuda": 0.0,
+      "estado": "Activo",
+      "rowVersion": "xdGTMV9jukeMPtuT+rRCBw=="
+    }
+  },
+  "Recetas_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "1531342d-bec4-490f-9693-c0fdf0fdb2c4",
+          "nombre": "Estampado Polera DTF Arcade L",
+          "productoId": "ee7afa61-0bc9-4741-8fab-69c0c10dd9f2",
+          "producto": "Polera DTF Arcade L",
+          "rendimiento": 10,
+          "numeroInsumos": 4,
+          "estado": "Activo",
+          "rowVersion": "mprt4JIAOkarsIIW0InI5A=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 4,
+      "totalPages": 4
+    }
+  },
+  "Recetas_Obtener": {
+    "respuesta": {
+      "id": "1531342d-bec4-490f-9693-c0fdf0fdb2c4",
+      "nombre": "Estampado Polera DTF Arcade L",
+      "productoId": "ee7afa61-0bc9-4741-8fab-69c0c10dd9f2",
+      "producto": "Polera DTF Arcade L",
+      "rendimiento": 10,
+      "manoObra": 40,
+      "costosIndirectos": 15,
+      "insumos": [
+        {
+          "materiaPrimaId": "fe1e45d4-ec33-4cb7-ad9a-949a7fb80a2f",
+          "nombre": "Film DTF",
+          "unidad": "m",
+          "cantidad": 3,
+          "costoUnitario": 10,
+          "importe": 30
+        },
+        {
+          "materiaPrimaId": "6d479d8c-f553-42e7-ad82-55cbd88fae79",
+          "nombre": "Polera franela",
+          "unidad": "und",
+          "cantidad": 10,
+          "costoUnitario": 42,
+          "importe": 420
+        },
+        {
+          "materiaPrimaId": "222d773b-14fb-4cd2-8021-ca5dfe85dc24",
+          "nombre": "Polvo termoadhesivo",
+          "unidad": "g",
+          "cantidad": 100,
+          "costoUnitario": 0.05,
+          "importe": 5.0
+        },
+        {
+          "materiaPrimaId": "4c6cee9b-3384-4214-a9e9-c03d32209f60",
+          "nombre": "Tinta DTF CMYK",
+          "unidad": "g",
+          "cantidad": 100,
+          "costoUnitario": 0.1,
+          "importe": 10.0
+        }
+      ],
+      "estado": "Activo",
+      "rowVersion": "mprt4JIAOkarsIIW0InI5A=="
+    }
+  },
+  "Recetas_Actualizar": {
+    "solicitud": {
+      "nombre": "Impresión mate",
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "rendimiento": 10,
+      "insumos": [
+        {
+          "materiaPrimaId": "2caa5496-58c4-4964-ad74-254789ffb2df",
+          "cantidad": 2.5
+        }
+      ],
+      "manoObra": 20,
+      "costosIndirectos": 4,
+      "rowVersion": "MK2n+/YkN0GIi0WYUk/IPg=="
+    },
+    "respuesta": {
+      "id": "7575530f-2398-4ae7-8f82-07ae346ad93f",
+      "nombre": "Impresión mate",
+      "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+      "producto": "Polo Neo",
+      "rendimiento": 10,
+      "manoObra": 20,
+      "costosIndirectos": 4,
+      "insumos": [
+        {
+          "materiaPrimaId": "2caa5496-58c4-4964-ad74-254789ffb2df",
+          "nombre": "Film mate",
+          "unidad": "m",
+          "cantidad": 2.5,
+          "costoUnitario": 8.5,
+          "importe": 21.25
+        }
+      ],
+      "estado": "Activo",
+      "rowVersion": "tC0lNyuBc0CbFxG41NTR9Q=="
+    }
+  },
+  "Recetas_Costeo": {
+    "respuesta": {
+      "costoMateriales": 465.0,
+      "manoObra": 40,
+      "costosIndirectos": 15,
+      "totalLote": 520.0,
+      "costoUnitario": 52.0,
+      "precio": 119,
+      "margen": 56.3,
+      "distribucion": {
+        "materialesPorcentaje": 89.42,
+        "manoObraPorcentaje": 7.69,
+        "indirectosPorcentaje": 2.88
+      },
+      "insumos": [
+        {
+          "materiaPrimaId": "fe1e45d4-ec33-4cb7-ad9a-949a7fb80a2f",
+          "nombre": "Film DTF",
+          "unidad": "m",
+          "cantidad": 3,
+          "costoUnitario": 10,
+          "importe": 30
+        },
+        {
+          "materiaPrimaId": "6d479d8c-f553-42e7-ad82-55cbd88fae79",
+          "nombre": "Polera franela",
+          "unidad": "und",
+          "cantidad": 10,
+          "costoUnitario": 42,
+          "importe": 420
+        },
+        {
+          "materiaPrimaId": "222d773b-14fb-4cd2-8021-ca5dfe85dc24",
+          "nombre": "Polvo termoadhesivo",
+          "unidad": "g",
+          "cantidad": 100,
+          "costoUnitario": 0.05,
+          "importe": 5.0
+        },
+        {
+          "materiaPrimaId": "4c6cee9b-3384-4214-a9e9-c03d32209f60",
+          "nombre": "Tinta DTF CMYK",
+          "unidad": "g",
+          "cantidad": 100,
+          "costoUnitario": 0.1,
+          "importe": 10.0
+        }
+      ]
+    }
+  },
+  "Recetas_Disponibilidad": {
+    "respuesta": {
+      "lotes": 1,
+      "disponible": true,
+      "maximoLotes": 1,
+      "insumos": [
+        {
+          "materiaPrimaId": "fe1e45d4-ec33-4cb7-ad9a-949a7fb80a2f",
+          "nombre": "Film DTF",
+          "unidad": "m",
+          "necesario": 3,
+          "stock": 18,
+          "faltante": 0,
+          "activo": true
+        },
+        {
+          "materiaPrimaId": "6d479d8c-f553-42e7-ad82-55cbd88fae79",
+          "nombre": "Polera franela",
+          "unidad": "und",
+          "necesario": 10,
+          "stock": 30,
+          "faltante": 0,
+          "activo": true
+        },
+        {
+          "materiaPrimaId": "222d773b-14fb-4cd2-8021-ca5dfe85dc24",
+          "nombre": "Polvo termoadhesivo",
+          "unidad": "g",
+          "necesario": 100,
+          "stock": 100,
+          "faltante": 0,
+          "activo": true
+        },
+        {
+          "materiaPrimaId": "4c6cee9b-3384-4214-a9e9-c03d32209f60",
+          "nombre": "Tinta DTF CMYK",
+          "unidad": "g",
+          "necesario": 100,
+          "stock": 350,
+          "faltante": 0,
+          "activo": true
+        }
+      ]
+    }
+  },
+  "Reportes_ComparativoMensual": {
+    "respuesta": {
+      "items": [
+        {
+          "mes": "2026-07",
+          "ventasNetas": 0,
+          "otrosIngresos": 0,
+          "ingresos": 0,
+          "costoVentas": 0,
+          "gastos": 1145,
+          "egresos": 1145,
+          "gananciaNeta": -1145
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 6,
+      "totalPages": 6
+    }
+  },
+  "Reportes_VentasPorMetodo": {
+    "respuesta": {
+      "items": [
+        {
+          "metodo": "Efectivo",
+          "cantidad": 2,
+          "ventas": 683.8,
+          "participacionPorcentaje": 32.05,
+          "cobros": 466.4
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 5,
+      "totalPages": 5
+    }
+  },
+  "Reportes_MargenMensual": {
+    "respuesta": {
+      "items": [
+        {
+          "mes": "2026-07",
+          "ventasNetas": 0,
+          "gananciaBruta": 0,
+          "gananciaNeta": -1145,
+          "margenBrutoPorcentaje": 0,
+          "margenNetoPorcentaje": 0
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 6,
+      "totalPages": 6
+    }
+  },
+  "Reportes_RendimientoProductos": {
+    "respuesta": {
+      "items": [
+        {
+          "productoId": "42902b2f-f840-4645-abdf-5668028acff3",
+          "sku": "MOU-LOG-GPX2",
+          "nombre": "Logitech G Pro X Superlight 2",
+          "categoriaId": "39441d5b-1954-4dce-adcf-9c8fabf493c7",
+          "unidades": 1,
+          "ventas": 549,
+          "costo": 398,
+          "ganancia": 151,
+          "margen": 27.5,
+          "rotacion": 0.11,
+          "clasificacion": "A",
+          "stock": 9,
+          "stockMinimo": 5,
+          "ventas30Dias": 1,
+          "unidades30Dias": 1,
+          "diasParaAgotar": 270,
+          "montoInmovilizado": 3582
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 15,
+      "totalPages": 15,
+      "margenVsUnidades": [
+        {
+          "productoId": "42902b2f-f840-4645-abdf-5668028acff3",
+          "nombre": "Logitech G Pro X Superlight 2",
+          "unidades": 1,
+          "margen": 27.5,
+          "clasificacion": "A"
+        },
+        {
+          "productoId": "8dce2652-da43-4e1b-877d-4cf545dfd8f5",
+          "nombre": "ATK Phantom",
+          "unidades": 2,
+          "margen": 33.3,
+          "clasificacion": "A"
+        },
+        {
+          "productoId": "3ad856a6-e81c-4e8f-8c7d-1ee350d6ad7d",
+          "nombre": "Ajazz AK820 Max HE",
+          "unidades": 1,
+          "margen": 34.94,
+          "clasificacion": "A"
+        },
+        {
+          "productoId": "ba63000d-13dd-45d0-998c-da7fa439e7e5",
+          "nombre": "ATK 68 HE",
+          "unidades": 1,
+          "margen": 34.94,
+          "clasificacion": "A"
+        },
+        {
+          "productoId": "41c88e76-3f82-4df4-9e18-8f459dcf6c05",
+          "nombre": "Ajazz AK680 Max",
+          "unidades": 1,
+          "margen": 33.97,
+          "clasificacion": "B"
+        },
+        {
+          "productoId": "1ca9bd48-2406-4c35-9886-8f539c34c86d",
+          "nombre": "Attack Shark R5 Ultra",
+          "unidades": 1,
+          "margen": 35.18,
+          "clasificacion": "B"
+        },
+        {
+          "productoId": "f998f9fe-5e1c-4175-bb8a-e018304912fa",
+          "nombre": "Mousepad Neo XL 90 × 40",
+          "unidades": 2,
+          "margen": 59.93,
+          "clasificacion": "B"
+        },
+        {
+          "productoId": "60d50b72-95ea-46ec-a2aa-c4829f689856",
+          "nombre": "Mousepad ATK Sky Pro",
+          "unidades": 1,
+          "margen": 50.63,
+          "clasificacion": "C"
+        },
+        {
+          "productoId": "16d75657-70df-46b7-869a-7d97d08d5165",
+          "nombre": "Grips antideslizantes Superlight",
+          "unidades": 1,
+          "margen": 68.0,
+          "clasificacion": "C"
+        },
+        {
+          "productoId": "3dce1e75-3772-4b9a-8c2f-b71f1294f6a8",
+          "nombre": "HyperX Cloud II",
+          "unidades": 0,
+          "margen": 0,
+          "clasificacion": "C"
+        },
+        {
+          "productoId": "ee7afa61-0bc9-4741-8fab-69c0c10dd9f2",
+          "nombre": "Polera DTF Arcade L",
+          "unidades": 0,
+          "margen": 0,
+          "clasificacion": "C"
+        },
+        {
+          "productoId": "414d3a6e-f4ec-46b0-8c49-9833820cd42e",
+          "nombre": "Polera DTF Pixel M",
+          "unidades": 0,
+          "margen": 0,
+          "clasificacion": "C"
+        },
+        {
+          "productoId": "edbae9f7-b81c-4bfd-bd5c-f94afe834c81",
+          "nombre": "8BitDo Ultimate 2C",
+          "unidades": 0,
+          "margen": 0,
+          "clasificacion": "C"
+        },
+        {
+          "productoId": "e2f44e43-2f11-4558-a679-ec6b5e30d3f6",
+          "nombre": "Polo DTF Dragón M",
+          "unidades": 0,
+          "margen": 0,
+          "clasificacion": "C"
+        },
+        {
+          "productoId": "a3b7ddd0-a998-4cdb-b721-a6bc973cefdc",
+          "nombre": "Polo DTF Neon L",
+          "unidades": 0,
+          "margen": 0,
+          "clasificacion": "C"
+        }
+      ]
+    }
+  },
+  "Reportes_Recomendaciones": {
+    "respuesta": {
+      "items": [
+        {
+          "productoId": "3dce1e75-3772-4b9a-8c2f-b71f1294f6a8",
+          "sku": "AUD-HYP-C2",
+          "nombre": "HyperX Cloud II",
+          "accion": "Reponer",
+          "motivo": "Stock bajo el mínimo o con cobertura de hasta siete días.",
+          "stock": 3,
+          "diasParaAgotar": 90,
+          "unidadesSugeridas": 2,
+          "montoInmovilizado": 531
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 14,
+      "totalPages": 14
+    }
+  },
+  "Transferencias_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "760edf4d-6d0a-4217-8671-3dc1d279cac3",
+          "cuentaOrigenId": "0262eef0-333f-439f-9452-fee31cbbfba5",
+          "cuentaOrigen": "BCP Negocio",
+          "espacioOrigen": "Negocio",
+          "cuentaDestinoId": "09a96ded-0642-4d9f-b877-c1da786348e3",
+          "cuentaDestino": "Interbank Ahorro",
+          "espacioDestino": "Personal",
+          "monto": 400,
+          "concepto": "Retiro para ahorro",
+          "fecha": "2026-12-22T02:26:35.0640487Z",
+          "tipo": "RetiroPropietario",
+          "anuladaEn": null,
+          "rowVersion": "eDJjzz5OgEuQt2NVtUZ9RA=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 1,
+      "totalPages": 1
+    }
+  },
+  "Transferencias_Obtener": {
+    "respuesta": {
+      "id": "760edf4d-6d0a-4217-8671-3dc1d279cac3",
+      "cuentaOrigenId": "0262eef0-333f-439f-9452-fee31cbbfba5",
+      "cuentaOrigen": "BCP Negocio",
+      "espacioOrigen": "Negocio",
+      "cuentaDestinoId": "09a96ded-0642-4d9f-b877-c1da786348e3",
+      "cuentaDestino": "Interbank Ahorro",
+      "espacioDestino": "Personal",
+      "monto": 400,
+      "concepto": "Retiro para ahorro",
+      "fecha": "2026-12-22T02:26:35.0640487Z",
+      "tipo": "RetiroPropietario",
+      "anuladaEn": null,
+      "rowVersion": "eDJjzz5OgEuQt2NVtUZ9RA=="
+    }
+  },
+  "Ventas_Listar": {
+    "respuesta": {
+      "items": [
+        {
+          "id": "07f0de48-1484-462c-a6b6-01a50efcfbcd",
+          "numero": "B001-000050",
+          "clienteId": "86be28a1-61e2-4614-8936-18da8a39f73d",
+          "cliente": "Arena Lima LAN Center",
+          "fecha": "2026-12-27T02:26:35.0640487Z",
+          "metodo": "Efectivo",
+          "total": 434.8,
+          "saldoPendiente": 217.4,
+          "estado": "Parcial",
+          "vencimiento": "2027-01-11T02:26:35.0640487Z",
+          "rowVersion": "5fscQv2TpUCHs7BNXzmlQQ=="
+        }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalItems": 50,
+      "totalPages": 50,
+      "kpis": {
+        "cantidad": 50,
+        "monto": 10731.9,
+        "ticketPromedio": 214.64,
+        "porCobrar": 685.85
+      }
+    }
+  },
+  "Ventas_Crear": {
+    "solicitud": {
+      "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+      "metodo": "Efectivo",
+      "clienteId": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "items": [
+        {
+          "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+          "cantidad": 2
+        }
+      ],
+      "descuento": 2,
+      "montoRecibido": 70
+    },
+    "respuesta": {
+      "id": "482d9921-6380-4975-9b46-fe002bdc14b0",
+      "numero": "V-20261229-2B6F19FA3F0",
+      "clienteId": "331bb9be-83dc-4681-b6c4-83d8053f6b20",
+      "cliente": "María Ruiz",
+      "fecha": "2026-12-29T02:27:34.6889542Z",
+      "metodo": "Efectivo",
+      "subtotal": 120,
+      "descuento": 2,
+      "baseImponible": 100,
+      "igv": 18,
+      "total": 118,
+      "montoRecibido": 70,
+      "vuelto": 0,
+      "saldoPendiente": 48,
+      "estado": "Parcial",
+      "vencimiento": "2027-01-28T02:27:34.6889542Z",
+      "anuladaEn": null,
+      "pedidoId": null,
+      "preciosConIgv": true,
+      "items": [
+        {
+          "productoId": "0e99e623-8531-47b2-904d-236c8b138287",
+          "producto": "Polo Neo",
+          "cantidad": 2,
+          "precioUnitario": 60,
+          "costoUnitario": 25,
+          "descuento": 2,
+          "total": 118
+        }
+      ],
+      "cobros": [
+        {
+          "id": "91dce043-5329-4900-b272-291bf031e601",
+          "ventaId": "482d9921-6380-4975-9b46-fe002bdc14b0",
+          "pedidoId": null,
+          "cuentaId": "f3d6df09-96a6-4e82-b1d6-99382be55e4f",
+          "monto": 70,
+          "metodo": "Efectivo",
+          "fecha": "2026-12-29T02:27:34.6889542Z",
+          "esAnticipo": false,
+          "anuladoEn": null
+        }
+      ],
+      "rowVersion": "bWwNexFb7UCfJX89E98Y8w=="
+    }
+  },
+  "Ventas_Obtener": {
+    "respuesta": {
+      "id": "07f0de48-1484-462c-a6b6-01a50efcfbcd",
+      "numero": "B001-000050",
+      "clienteId": "86be28a1-61e2-4614-8936-18da8a39f73d",
+      "cliente": "Arena Lima LAN Center",
+      "fecha": "2026-12-27T02:26:35.0640487Z",
+      "metodo": "Efectivo",
+      "subtotal": 439.8,
+      "descuento": 5,
+      "baseImponible": 368.47,
+      "igv": 66.33,
+      "total": 434.8,
+      "montoRecibido": 217.4,
+      "vuelto": 0,
+      "saldoPendiente": 217.4,
+      "estado": "Parcial",
+      "vencimiento": "2027-01-11T02:26:35.0640487Z",
+      "anuladaEn": null,
+      "pedidoId": null,
+      "preciosConIgv": true,
+      "items": [
+        {
+          "productoId": "8dce2652-da43-4e1b-877d-4cf545dfd8f5",
+          "producto": "ATK Phantom",
+          "cantidad": 2,
+          "precioUnitario": 219.9,
+          "costoUnitario": 145,
+          "descuento": 5,
+          "total": 434.8
+        }
+      ],
+      "cobros": [
+        {
+          "id": "17936778-d872-4272-bf7b-9c3be7102426",
+          "ventaId": "07f0de48-1484-462c-a6b6-01a50efcfbcd",
+          "pedidoId": null,
+          "cuentaId": "14dd53ff-f985-42e5-92d6-087d71b26211",
+          "monto": 217.4,
+          "metodo": "Efectivo",
+          "fecha": "2026-12-27T02:26:35.0640487Z",
+          "esAnticipo": false,
+          "anuladoEn": null
+        }
+      ],
+      "rowVersion": "5fscQv2TpUCHs7BNXzmlQQ=="
+    }
+  },
+  "Ventas_Anular": {
+    "respuesta": {
+      "id": "07f0de48-1484-462c-a6b6-01a50efcfbcd",
+      "numero": "B001-000050",
+      "clienteId": "86be28a1-61e2-4614-8936-18da8a39f73d",
+      "cliente": "Arena Lima LAN Center",
+      "fecha": "2026-12-27T02:26:35.0640487Z",
+      "metodo": "Efectivo",
+      "subtotal": 439.8,
+      "descuento": 5,
+      "baseImponible": 368.47,
+      "igv": 66.33,
+      "total": 434.8,
+      "montoRecibido": 217.4,
+      "vuelto": 0,
+      "saldoPendiente": 0,
+      "estado": "Anulada",
+      "vencimiento": "2027-01-11T02:26:35.0640487Z",
+      "anuladaEn": "2026-12-29T12:10:00Z",
+      "pedidoId": null,
+      "preciosConIgv": true,
+      "items": [
+        {
+          "productoId": "8dce2652-da43-4e1b-877d-4cf545dfd8f5",
+          "producto": "ATK Phantom",
+          "cantidad": 2,
+          "precioUnitario": 219.9,
+          "costoUnitario": 145,
+          "descuento": 5,
+          "total": 434.8
+        }
+      ],
+      "cobros": [
+        {
+          "id": "17936778-d872-4272-bf7b-9c3be7102426",
+          "ventaId": "07f0de48-1484-462c-a6b6-01a50efcfbcd",
+          "pedidoId": null,
+          "cuentaId": "14dd53ff-f985-42e5-92d6-087d71b26211",
+          "monto": 217.4,
+          "metodo": "Efectivo",
+          "fecha": "2026-12-27T02:26:35.0640487Z",
+          "esAnticipo": false,
+          "anuladoEn": "2026-12-29T12:10:00Z"
+        }
+      ],
+      "rowVersion": "5fscQv2TpUCHs7BNXzmlQQ=="
+    }
+  }
+}
