@@ -1,0 +1,25 @@
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.saldo {
+  background: var(--acento-suave);
+  color: var(--acento);
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  strong {
+    display: block;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+}
+.nombre {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}

@@ -1,0 +1,110 @@
+<g-encabezado-pagina
+  titulo="Reportes financieros"
+  [subtitulo]="'Resultados del negocio · ' + periodo().nombre"
+>
+  <g-boton
+    acciones
+    [icono]="descargar"
+    [deshabilitado]="!consulta.datos()"
+    (click)="exportar('completo')"
+    >Exportar reporte</g-boton
+  >
+</g-encabezado-pagina>
+@if (consulta.datos()) {
+  <div class="pila">
+    <g-indicadores [datos]="indicadores()" />
+    <div class="rejilla-inversa">
+      <g-tarjeta titulo="Estado de resultados">
+        <g-boton-icono
+          accionesTarjeta
+          [icono]="descargar"
+          etiqueta="Exportar estado de resultados"
+          (click)="exportar('estado')"
+        />
+        <dl>
+          @for (r of resultados(); track r.nombre) {
+            <div [class.total]="r.total" [class.perdida]="r.perdida">
+              <dt>{{ r.nombre }}</dt>
+              <dd class="monto">{{ r.valor }}</dd>
+            </div>
+          }
+        </dl>
+        <p class="detalle">IGV facturado · {{ igv() }}</p>
+      </g-tarjeta>
+      <g-tarjeta
+        titulo="Comparativo mensual"
+        subtitulo="Los egresos incluyen el costo de ventas y los gastos operativos."
+      >
+        <g-boton-icono
+          accionesTarjeta
+          [icono]="descargar"
+          etiqueta="Exportar comparativo mensual"
+          (click)="exportar('comparativo')"
+        />
+        <g-grafico
+          [configuracion]="comparativo()"
+          etiqueta="Comparación de ingresos, egresos y ganancia neta"
+          tamano="lg"
+        />
+      </g-tarjeta>
+    </div>
+    <div class="rejilla-doble">
+      <g-tarjeta titulo="Margen mensual" subtitulo="Ganancia como porcentaje de las ventas netas">
+        <g-boton-icono
+          accionesTarjeta
+          [icono]="descargar"
+          etiqueta="Exportar margen mensual"
+          (click)="exportar('margen')"
+        />
+        <g-grafico [configuracion]="margen()" etiqueta="Margen bruto y neto por mes" />
+      </g-tarjeta>
+      <g-tarjeta titulo="Gastos por categoría">
+        @for (g of gastos(); track g.titulo) {
+          <g-elemento-lista [titulo]="g.titulo" [valor]="g.valor" />
+        } @empty {
+          <g-estado-vacio
+            titulo="Sin gastos operativos"
+            texto="No se registraron gastos en el período."
+          />
+        }
+      </g-tarjeta>
+    </div>
+    <g-tarjeta titulo="Ventas por método de pago" subtitulo="Distribución de ventas y cobros recibidos">
+      <g-boton-icono
+        accionesTarjeta
+        [icono]="descargar"
+        etiqueta="Exportar ventas por método"
+        (click)="exportar('metodos')"
+      />
+      <div class="rejilla-inversa">
+        <g-grafico [configuracion]="metodos()" etiqueta="Participación de cada método en las ventas" />
+        <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Detalle por método de pago">
+          <table>
+            <thead>
+              <tr>
+                <th>Método</th>
+                <th>Operaciones</th>
+                <th>Ventas</th>
+                <th>Participación</th>
+                <th>Cobros</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (m of desglose(); track m.nombre) {
+                <tr>
+                  <td>{{ m.nombre }}</td>
+                  <td>{{ m.cantidad }}</td>
+                  <td class="monto">{{ m.ventas }}</td>
+                  <td class="monto">{{ m.cuota }}</td>
+                  <td class="monto">{{ m.cobros }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </g-tarjeta>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

@@ -33,6 +33,7 @@ export class CampoFormularioComponent {
     if (control.hasError('max')) return 'El máximo es ' + control.getError('max').max + '.';
     if (control.hasError('maxlength'))
       return 'Usa hasta ' + control.getError('maxlength').requiredLength + ' caracteres.';
+    if (control.hasError('futura')) return 'La fecha no puede ser futura.';
     if (control.hasError('saldo')) return 'Saldo insuficiente en la cuenta de origen.';
     if (control.hasError('contrasena')) return 'Usa al menos 8 caracteres con letras y números.';
     return 'Revisa el valor ingresado.';

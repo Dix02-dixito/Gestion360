@@ -1,0 +1,15 @@
+<ng-template #acciones let-m>
+  <g-boton-icono [icono]="verIcono" etiqueta="Ver movimiento" (click)="ver(m)" />
+</ng-template>
+<g-tabla-datos
+  [clave]="clave()"
+  titulo="Movimientos de caja"
+  buscar="Buscar descripción o cuenta…"
+  [columnas]="columnas"
+  [filtros]="filtros()"
+  [fuente]="fuente"
+  [acciones]="acciones"
+  [tamano]="8"
+  [exportar]="exportar"
+  (seleccionar)="ver($event)"
+/>

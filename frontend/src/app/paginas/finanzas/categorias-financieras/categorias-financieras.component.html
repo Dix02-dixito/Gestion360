@@ -1,0 +1,7 @@
+<ng-template #participacion let-c>
+  <div class="cuota mono">
+    <g-barra-progreso [valor]="c.participacionPorcentaje" [etiqueta]="c.nombre" />
+    <span>{{ formatear(c.participacionPorcentaje) }}</span>
+  </div>
+</ng-template>
+<g-pagina-mantenimiento [configuracion]="config()" />

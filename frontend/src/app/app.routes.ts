@@ -1,3 +1,4 @@
+import { rutasFinanzas } from './paginas/finanzas/finanzas.routes';
 import { rutasCompras } from './paginas/compras/compras.routes';
 import { rutasProduccion } from './paginas/produccion/produccion.routes';
 import { rutasVentas } from './paginas/ventas/ventas.routes';
@@ -105,12 +106,17 @@ export const rutas: Routes = [
       ...rutasVentas,
       ...rutasCompras,
       ...rutasProduccion,
+      ...rutasFinanzas,
       ...pantallas
         .filter(
           (p) =>
-            ![...rutasInventario, ...rutasVentas, ...rutasCompras, ...rutasProduccion].some(
-              (r) => '/' + r.path === p.ruta,
-            ),
+            ![
+              ...rutasInventario,
+              ...rutasVentas,
+              ...rutasCompras,
+              ...rutasProduccion,
+              ...rutasFinanzas,
+            ].some((r) => '/' + r.path === p.ruta),
         )
         .filter(
           (p) =>

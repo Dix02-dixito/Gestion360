@@ -1,0 +1,44 @@
+<g-panel-lateral [titulo]="movimiento.tipo + ' de caja'" [subtitulo]="movimiento.descripcion">
+  <div class="pila">
+    <g-insignia-estado [estado]="movimiento.estado" />
+    <g-lista-detalle [datos]="datos" />
+    @if (movimiento.comprobanteId; as id) {
+      <g-boton
+        [icono]="iconos.archivo"
+        variante="secundario"
+        (click)="descargar(id)"
+        [deshabilitado]="accion.ocupada()"
+        >Descargar comprobante</g-boton
+      >
+    }
+    @if (movimiento.recurrente) {
+      <g-boton
+        [icono]="iconos.detener"
+        variante="secundario"
+        (click)="detener()"
+        [deshabilitado]="accion.ocupada()"
+        >Detener recurrencia</g-boton
+      >
+    }
+    @if (!advertencia && movimiento.estado === 'Vigente') {
+      <g-alerta>Para corregir este movimiento, abre el documento de origen.</g-alerta>
+    }
+    @if (accion.error()) {
+      <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+    }
+  </div>
+  <ng-container pie>
+    <g-boton variante="secundario" (click)="capa.cancelar()" [deshabilitado]="accion.ocupada()"
+      >Cerrar</g-boton
+    >
+    @if (advertencia) {
+      <g-boton
+        variante="peligro"
+        [icono]="iconos.anular"
+        (click)="anular()"
+        [deshabilitado]="accion.ocupada()"
+        >Anular movimiento</g-boton
+      >
+    }
+  </ng-container>
+</g-panel-lateral>

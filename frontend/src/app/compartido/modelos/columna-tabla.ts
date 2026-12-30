@@ -8,6 +8,7 @@ export interface ColumnaTabla<T> {
   titulo: string;
   tipo?: 'texto' | 'moneda' | 'porcentaje' | 'estado' | 'plantilla' | 'fecha';
   alineacion?: 'izquierda' | 'centro' | 'derecha';
+  anchoMinimo?: number;
   ordenable?: boolean | string;
   plantilla?: TemplateRef<Celda<T>>;
   texto?: (fila: T) => string;

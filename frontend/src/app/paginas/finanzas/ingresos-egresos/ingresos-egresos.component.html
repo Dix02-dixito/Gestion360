@@ -1,0 +1,115 @@
+<g-encabezado-pagina
+  titulo="Ingresos y egresos"
+  subtitulo="Registra los movimientos de dinero de tu negocio."
+>
+  <a acciones class="boton secundario" routerLink="/negocio/categorias-financieras"
+    >Gestionar categorías</a
+  >
+</g-encabezado-pagina>
+@if (consulta.datos(); as opciones) {
+  <div class="pila">
+    <div class="rejilla-doble">
+      <g-tarjeta titulo="Nuevo movimiento">
+        <g-control-segmentado
+          accionesTarjeta
+          etiqueta="Tipo de movimiento"
+          [opciones]="tipos"
+          [valor]="tipo()"
+          (valorChange)="cambiar($event)"
+        />
+        @if (!opciones.cuentas.length) {
+          <g-estado-vacio
+            titulo="Sin cuentas activas"
+            texto="Activa una cuenta del negocio para registrar movimientos."
+          />
+        } @else if (!disponibles().length) {
+          <g-estado-vacio
+            titulo="No hay categorías activas"
+            texto="Crea una categoría para este tipo de movimiento."
+            ><a class="boton" routerLink="/negocio/categorias-financieras"
+              >Gestionar categorías</a
+            ></g-estado-vacio
+          >
+        } @else {
+          <form id="movimiento" [formGroup]="formulario" (ngSubmit)="guardar()">
+            <fieldset class="pila" [disabled]="accion.ocupada()">
+              <g-formulario-dinamico [campos]="campos()" [formulario]="formulario" />
+              <div class="acciones-ficha">
+                <input
+                  hidden
+                  #adjunto
+                  type="file"
+                  accept="application/pdf,image/jpeg,image/png,image/webp"
+                  (change)="adjuntar(adjunto)"
+                />
+                <g-boton variante="secundario" [icono]="iconos.adjuntar" (click)="adjunto.click()"
+                  >Adjuntar comprobante</g-boton
+                >
+                @if (archivo(); as f) {
+                  <span class="nombre">{{ f.name }}</span><g-boton-icono
+                    etiqueta="Quitar comprobante"
+                    [icono]="iconos.quitar"
+                    (click)="adjuntar()"
+                  />
+                } @else {
+                  <span class="detalle">PDF, JPG, PNG o WebP · Máx. 5 MB</span>
+                }
+              </div>
+              @if (progreso()) {
+                <g-barra-progreso etiqueta="Subiendo comprobante" [valor]="progreso()" />
+              }
+              @if (errorArchivo()) {
+                <g-alerta tono="peligro"
+                  >{{ errorArchivo() }}
+                  <button class="boton fantasma" type="button" (click)="adjuntar()">
+                    Omitir archivo
+                  </button></g-alerta
+                >
+              }
+            </fieldset>
+          </form>
+        }
+      </g-tarjeta>
+      <g-tarjeta titulo="Resumen del movimiento">
+        <div class="pila">
+          <g-lista-detalle [datos]="resumen().datos" />
+          <div class="saldo" aria-live="polite">
+            Saldo después del movimiento<strong class="mono">{{ resumen().previsto }}</strong>
+          </div>
+          @if (resumen().insuficiente) {
+            <g-alerta tono="peligro">Saldo insuficiente en la cuenta de origen.</g-alerta>
+          }
+          @if (accion.error()) {
+            <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+          }
+          @if (accion.conflicto()) {
+            <g-boton [bloque]="true" (click)="actualizar()">Actualizar datos</g-boton>
+          } @else if (opciones.cuentas.length && disponibles().length) {
+            <g-boton
+              tipo="submit"
+              formulario="movimiento"
+              [icono]="iconos.guardar"
+              [cargando]="accion.ocupada()"
+              [bloque]="true"
+              [deshabilitado]="resumen().insuficiente || !!errorArchivo()"
+              >{{ textoRegistro() }}</g-boton
+            >
+          }
+        </div>
+      </g-tarjeta>
+    </div>
+    <g-tarjeta
+      titulo="Movimientos de caja"
+      subtitulo="Selecciona un movimiento para ver su comprobante, anularlo o detener su recurrencia."
+    >
+      <g-movimientos-caja
+        clave="finanzas-movimientos"
+        [cuentas]="cuentas()"
+        [categorias]="opciones.categorias"
+        (cambio)="actualizar()"
+      />
+    </g-tarjeta>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="actualizar()" />
+}

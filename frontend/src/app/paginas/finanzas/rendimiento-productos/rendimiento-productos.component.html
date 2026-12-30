@@ -1,0 +1,79 @@
+<g-encabezado-pagina
+  titulo="Rendimiento de productos"
+  [subtitulo]="'Ventas, rentabilidad y rotación · ' + periodo().nombre"
+/>
+<div class="pila">
+  @if (productos.estado() === 'datos') {
+    <div class="rejilla-doble">
+      <g-tarjeta
+        titulo="Margen vs. unidades"
+        subtitulo="Cada burbuja representa un producto del listado filtrado. El color y tamaño indican su clase."
+      >
+        <g-grafico
+          [configuracion]="grafico()"
+          etiqueta="Margen porcentual y unidades vendidas por producto"
+        />
+      </g-tarjeta>
+      <g-tarjeta
+        titulo="Clasificación ABC"
+        subtitulo="Productos por clase según la venta acumulada del catálogo."
+      >
+        @for (d of distribucion(); track d.clase) {
+          <div class="clase">
+            <span [style.background-color]="d.color">{{ d.clase }}</span>
+            <div>
+              <strong>Clase {{ d.clase }}</strong>
+              <p class="detalle">{{ d.descripcion }}</p>
+            </div>
+            <b class="mono">{{ d.cantidad }}</b>
+          </div>
+        }
+      </g-tarjeta>
+    </div>
+  } @else if (productos.estado() === 'cargando') {
+    <g-esqueleto-carga tipo="tabla" />
+  }
+  @if (consulta.fallo()) {
+    <g-alerta tono="aviso"
+      >No se pudieron cargar las categorías.
+      <g-boton tamano="sm" variante="secundario" (click)="consulta.recargar()"
+        >Reintentar</g-boton
+      ></g-alerta
+    >
+  }
+  <g-tarjeta
+    titulo="Rendimiento por producto"
+    subtitulo="Selecciona una fila para ver la ficha del producto."
+  >
+    <g-tabla-datos
+      #productos
+      clave="rendimiento"
+      titulo="Rendimiento por producto"
+      buscar="Buscar producto o SKU…"
+      [columnas]="columnas"
+      [filtros]="filtros()"
+      [fuente]="fuente"
+      [identificar]="identificar"
+      [exportar]="exportar"
+      [tamano]="8"
+      (seleccionar)="ver($event)"
+    />
+  </g-tarjeta>
+  <g-tarjeta
+    titulo="Recomendaciones"
+    subtitulo="Sugerencias según el stock y la demanda de los últimos 30 días al cierre del período."
+  >
+    <g-tabla-datos
+      clave="recomendaciones"
+      titulo="Recomendaciones"
+      buscar="Buscar producto o SKU…"
+      [columnas]="recomendaciones"
+      [filtros]="filtrosSugerencias()"
+      [fuente]="sugerencias"
+      [identificar]="identificar"
+      [exportar]="exportarSugerencias"
+      [tamano]="5"
+      (seleccionar)="ver($event)"
+    />
+  </g-tarjeta>
+</div>

@@ -11,6 +11,9 @@ export class InsigniaEstadoComponent {
   readonly estado = input.required<string>();
   private readonly tonos: Record<string, string> = {
     Activo: 'ok',
+    Vigente: 'ok',
+    Anulado: 'peligro',
+    Reversion: 'aviso',
     Registrada: 'ok',
     Pagada: 'ok',
     Pagado: 'ok',
@@ -41,6 +44,7 @@ export class InsigniaEstadoComponent {
       .toLocaleLowerCase('es-PE')
       .replace('preparacion', 'preparación')
       .replace('revision', 'revisión')
+      .replace('reversion', 'reversión')
       .replace(/^./, (c) => c.toUpperCase()),
   );
   readonly tono = computed(

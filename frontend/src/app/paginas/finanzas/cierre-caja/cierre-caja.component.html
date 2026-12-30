@@ -1,0 +1,43 @@
+<g-modal titulo="Cierre de caja" [icono]="icono">
+  @if (consulta.datos(); as cuentas) {
+    @if (cuentas.length) {
+      <form id="cierre" [formGroup]="formulario" (ngSubmit)="guardar()" class="pila">
+        <p class="detalle">
+          Compara el saldo actual de la cuenta con el dinero contado. El cierre registra la diferencia
+          sin modificar el saldo.
+        </p>
+        <fieldset [disabled]="accion.ocupada()">
+          <g-formulario-dinamico [campos]="campos()" [formulario]="formulario" />
+        </fieldset>
+        @if (resumen(); as r) {
+          <div aria-live="polite">
+            <g-lista-detalle [datos]="r.datos" />
+            @if (r.resultado; as resultado) {
+              <g-alerta [tono]="resultado.tono">{{ resultado.concepto }}</g-alerta>
+            }
+          </div>
+        }
+        @if (accion.error()) {
+          <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+        }
+      </form>
+    } @else {
+      <g-estado-vacio
+        titulo="Sin cuentas activas"
+        texto="Activa una cuenta del negocio para hacer un cierre."
+      />
+    }
+  } @else {
+    <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="actualizar()" />
+  }
+  <ng-container pie>
+    <g-boton variante="secundario" (click)="capa.cancelar()" [deshabilitado]="accion.ocupada()"
+      >Cancelar</g-boton
+    >
+    @if (accion.conflicto()) {
+      <g-boton (click)="actualizar()">Actualizar saldo</g-boton>
+    } @else if (consulta.datos()?.length) {
+      <g-boton tipo="submit" formulario="cierre" [cargando]="accion.ocupada()">Registrar cierre</g-boton>
+    }
+  </ng-container>
+</g-modal>

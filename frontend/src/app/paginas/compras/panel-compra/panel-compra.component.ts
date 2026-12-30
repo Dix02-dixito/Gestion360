@@ -1,7 +1,11 @@
-import { HttpEventType } from '@angular/common/http';
+import {
+  comprobanteValido,
+  errorComprobante,
+  subirConProgreso,
+} from '@app/nucleo/utilidades/comprobantes';
 import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { LucideDownload, LucidePaperclip } from '@lucide/angular';
-import { filter, finalize, map, tap } from 'rxjs';
+import { map } from 'rxjs';
 import { AlertaComponent } from '@app/compartido/componentes/alerta/alerta.component';
 import { BarraProgresoComponent } from '@app/compartido/componentes/barra-progreso/barra-progreso.component';
 import { BotonComponent } from '@app/compartido/componentes/boton/boton.component';
@@ -116,12 +120,8 @@ export class PanelCompraComponent {
     control.value = '';
     this.aviso.set('');
     if (!archivo || this.accion.ocupada()) return;
-    if (
-      !['application/pdf', 'image/jpeg', 'image/png', 'image/webp'].includes(archivo.type) ||
-      !archivo.size ||
-      archivo.size > 5 * 1024 * 1024
-    ) {
-      this.aviso.set('Selecciona un PDF, JPG, PNG o WebP de hasta 5 MB.');
+    if (!comprobanteValido(archivo)) {
+      this.aviso.set(errorComprobante);
       return;
     }
     if (
@@ -133,14 +133,10 @@ export class PanelCompraComponent {
       }))
     )
       return;
-    this.progreso.set(1);
-    const envio = this.api.comprasAdjuntar({ id: c.id, archivo }, 'events', true).pipe(
-      tap((e) => {
-        if (e.type === HttpEventType.UploadProgress)
-          this.progreso.set(Math.min(99, Math.round((100 * e.loaded) / (e.total || archivo.size))));
-      }),
-      filter((e) => e.type === HttpEventType.Response),
-      finalize(() => this.progreso.set(0)),
+    const envio = subirConProgreso(
+      this.api.comprasAdjuntar({ id: c.id, archivo }, 'events', true),
+      archivo,
+      this.progreso,
     );
     this.accion.ejecutar(envio, this.consulta.recargar, 'Comprobante adjuntado.');
   }

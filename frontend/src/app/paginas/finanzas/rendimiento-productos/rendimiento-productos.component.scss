@@ -1,0 +1,22 @@
+.clase {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  & + .clase {
+    border-top: 1px solid var(--borde-2);
+  }
+  span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-weight: 600;
+    color: white;
+  }
+  b {
+    margin-left: auto;
+    font-size: 20px;
+  }
+}

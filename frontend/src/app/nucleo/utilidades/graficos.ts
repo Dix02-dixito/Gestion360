@@ -9,6 +9,7 @@ export const paletas = {
 export type Unidad = 'soles' | 'porcentaje' | 'numero';
 export type TipoGrafico = 'linea' | 'barras' | 'horizontales' | 'dona' | 'burbuja' | 'combinado';
 export interface Punto {
+  color?: string;
   x: number;
   y: number;
   r: number;
@@ -45,8 +46,8 @@ export function construirGrafico(c: ConfiguracionGrafico, espacio: EspacioActivo
       {
         type: 'bubble',
         data: c.puntos,
-        backgroundColor: c.puntos.map((_, i) => colores[i % colores.length] + '99'),
-        borderColor: c.puntos.map((_, i) => colores[i % colores.length]),
+        backgroundColor: c.puntos.map((p, i) => (p.color ?? colores[i % colores.length]) + '99'),
+        borderColor: c.puntos.map((p, i) => p.color ?? colores[i % colores.length]),
       },
     ];
   } else {
@@ -118,7 +119,9 @@ export function construirGrafico(c: ConfiguracionGrafico, espacio: EspacioActivo
               grid: { display: false },
               ticks: horizontal
                 ? { ...escala, maxTicksLimit: 4, ...(unidad === 'numero' ? { precision: 0 } : {}) }
-                : ticks,
+                : c.tipo === 'burbuja' && c.puntos.every((p) => Number.isInteger(p.x))
+                  ? { ...ticks, precision: 0 }
+                  : ticks,
               beginAtZero: true,
               stacked: apilado,
               title: { display: burbuja && !!c.ejeX, text: burbuja ? c.ejeX : '', font: fuente },

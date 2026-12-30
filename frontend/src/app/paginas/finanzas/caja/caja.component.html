@@ -1,0 +1,72 @@
+<g-encabezado-pagina
+  titulo="Caja"
+  [subtitulo]="'Saldos y movimientos del negocio · ' + periodo().nombre"
+>
+  <g-boton
+    acciones
+    variante="secundario"
+    [icono]="iconos.descargar"
+    (click)="resumen()"
+    [deshabilitado]="!consulta.datos()"
+    >Exportar resumen</g-boton
+  >
+  <a acciones class="boton secundario" routerLink="/negocio/finanzas">Nuevo movimiento</a>
+  <g-boton acciones [icono]="iconos.cerrar" (click)="cerrar()">Cerrar caja</g-boton>
+</g-encabezado-pagina>
+@if (consulta.datos(); as r) {
+  <div class="pila">
+    @if (ultimoCierre()) {
+      <g-alerta tono="ok">{{ ultimoCierre() }}</g-alerta>
+    }
+    <g-indicadores [datos]="indicadores()" />
+    <div class="rejilla-doble">
+      <g-tarjeta titulo="Flujo diario" subtitulo="Importes por día con movimientos">
+        @if (flujo(); as grafico) {
+          <g-grafico [configuracion]="grafico" etiqueta="Ingresos, egresos y ajustes por día" />
+        } @else {
+          <g-estado-vacio
+            titulo="Sin movimientos"
+            texto="Elige otro período o registra un movimiento."
+          />
+        }
+      </g-tarjeta>
+      <g-tarjeta titulo="Saldos por cuenta" subtitulo="Saldo actual y al final del período">
+        @for (c of cuentas(); track c.cuentaId) {
+          <g-elemento-lista
+            [icono]="iconos.cuenta"
+            [titulo]="c.nombre"
+            [subtitulo]="c.final"
+            [valor]="c.actual"
+          />
+        } @empty {
+          <g-estado-vacio titulo="Sin cuentas" texto="Aún no hay cuentas del negocio." />
+        }
+      </g-tarjeta>
+    </div>
+    <g-tarjeta [titulo]="periodo().nombre">
+      <g-control-segmentado
+        accionesTarjeta
+        etiqueta="Actividad de caja"
+        [opciones]="vistas"
+        [(valor)]="vista"
+      />
+      @if (vista() === 'movimientos') {
+        <g-movimientos-caja [cuentas]="r.cuentas" (cambio)="consulta.recargar()" />
+      } @else {
+        <g-tabla-datos
+          clave="cierres-caja"
+          titulo="Historial de cierres"
+          buscar="Buscar cuenta u observación…"
+          [columnas]="columnas"
+          [fuente]="cierres"
+          [filtros]="filtros()"
+          [exportar]="exportar"
+          [clicable]="false"
+          [tamano]="8"
+        />
+      }
+    </g-tarjeta>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

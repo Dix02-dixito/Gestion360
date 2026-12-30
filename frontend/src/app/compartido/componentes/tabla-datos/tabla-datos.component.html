@@ -42,6 +42,7 @@
                 <th
                   scope="col"
                   [class]="col.alinear"
+                  [style.min-width.px]="col.anchoMinimo"
                   [attr.aria-sort]="
                     !col.ordenable
                       ? null
