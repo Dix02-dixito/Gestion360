@@ -1,0 +1,12 @@
+<g-panel-lateral [titulo]="titulo" subtitulo="Movimientos y recordatorios">
+  @for (e of capa.datos.eventos; track e.tipo + e.id) {
+    <g-elemento-lista
+      [titulo]="e.titulo"
+      [subtitulo]="e.tipo + ' · ' + e.estado"
+      [valor]="e.monto === null || e.monto === undefined ? '' : dinero(e.monto)"
+    />
+  } @empty {
+    <p>Sin eventos para este día.</p>
+  }
+  <g-boton pie (click)="capa.cerrar(true)">Agregar recordatorio</g-boton></g-panel-lateral
+>

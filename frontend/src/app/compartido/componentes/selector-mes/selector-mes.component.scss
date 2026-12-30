@@ -1,0 +1,13 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+strong {
+  font-size: 13px;
+  text-transform: capitalize;
+  min-width: 135px;
+  text-align: center;
+}

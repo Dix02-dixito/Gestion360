@@ -1,3 +1,4 @@
+import { configuracionIconos } from '@app/nucleo/utilidades/iconos';
 import { EstadoNotificaciones } from '@app/nucleo/estado/estado-notificaciones';
 import { EstadoPerfil } from '@app/nucleo/estado/estado-perfil';
 import { CdkTrapFocus } from '@angular/cdk/a11y';
@@ -17,7 +18,7 @@ import { MenuLateralComponent } from '../menu-lateral/menu-lateral.component';
   templateUrl: './estructura-principal.component.html',
   styleUrl: './estructura-principal.component.scss',
   imports: [RouterOutlet, BarraSuperiorComponent, MenuLateralComponent, CdkTrapFocus],
-  providers: [EstadoNotificaciones, EstadoPerfil],
+  providers: [configuracionIconos, EstadoNotificaciones, EstadoPerfil],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.plegado]': 'plegado()',

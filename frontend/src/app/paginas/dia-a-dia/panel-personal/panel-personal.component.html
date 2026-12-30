@@ -1,0 +1,68 @@
+<g-encabezado-pagina titulo="Mi día a día" subtitulo="Resumen de tus finanzas personales"
+  ><g-boton acciones variante="secundario" [icono]="descargar" (click)="exportar()"
+    >Exportar</g-boton
+  ></g-encabezado-pagina
+>
+@if (consulta.datos(); as d) {
+  <div class="pila">
+    <section class="banda">
+      <div>
+        Ingresé<strong>{{ dinero(d.ingresos) }}</strong>
+      </div>
+      <div>
+        Gasté<strong>{{ dinero(d.gastos) }}</strong>
+      </div>
+      <div>
+        Puedo ahorrar<strong>{{ dinero(d.balance) }}</strong>
+      </div>
+    </section>
+    <g-indicadores [datos]="indicadores()" />
+    <div class="rejilla-doble">
+      <g-tarjeta titulo="Ingresos y gastos" subtitulo="Últimos seis meses"
+        ><g-grafico [configuracion]="mensual()" etiqueta="Ingresos, gastos y ahorro mensual"
+      /></g-tarjeta>
+      <g-tarjeta titulo="Gastos por categoría"
+        ><g-grafico [configuracion]="dona()" etiqueta="Distribución de gastos"
+      /></g-tarjeta>
+    </div>
+    <div class="rejilla-triple">
+      <g-tarjeta titulo="Próximos pagos"
+        ><a accionesTarjeta routerLink="/personal/calendario">Calendario</a>
+        @for (e of d.proximosPagos; track e.tipo + e.id + e.fecha) {
+          <g-elemento-lista
+            [titulo]="e.titulo"
+            [subtitulo]="fecha(e.fecha)"
+            [valor]="dinero(e.monto ?? 0)"
+          />
+        } @empty {
+          <p class="detalle">No hay pagos próximos.</p>
+        }
+      </g-tarjeta>
+      <g-tarjeta titulo="Fuentes de ingreso">
+        @for (f of d.fuentesIngreso; track f.categoriaId ?? f.nombre) {
+          <g-elemento-lista [titulo]="f.nombre" [valor]="dinero(f.monto)" />
+        } @empty {
+          <p class="detalle">Sin ingresos registrados.</p>
+        }
+      </g-tarjeta>
+      <g-tarjeta titulo="Simulador rápido"
+        ><div class="pila">
+          <g-rango-ahorro titulo="Reducir gastos hormiga" [(valor)]="reduccion" /><strong
+            >{{ ahorro() }} de ahorro adicional</strong
+          ><a class="boton" routerLink="/personal/simulador" [queryParams]="{ reduccion: reduccion() }"
+            >Simular mi ahorro</a
+          >
+        </div></g-tarjeta
+      >
+    </div>
+    <g-tarjeta titulo="Recomendaciones">
+      @for (r of d.recomendaciones; track r.detalle) {
+        <g-elemento-lista [titulo]="r.detalle" [valor]="dinero(r.ahorroPotencial)" />
+      } @empty {
+        <p class="detalle">Sin sugerencias para este periodo.</p>
+      }
+    </g-tarjeta>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

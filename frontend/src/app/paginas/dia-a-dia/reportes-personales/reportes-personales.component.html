@@ -1,0 +1,52 @@
+<g-encabezado-pagina
+  titulo="Reportes personales"
+  subtitulo="Evolución de tu ahorro y gastos por categoría."
+  ><g-boton acciones variante="secundario" [icono]="descargar" (click)="exportar()"
+    >Exportar</g-boton
+  ></g-encabezado-pagina
+>
+@if (consulta.datos(); as d) {
+  <div class="pila">
+    <g-indicadores [datos]="indicadores()" />
+    <div class="rejilla-doble">
+      <g-tarjeta titulo="Ahorro acumulado"
+        ><g-grafico [configuracion]="acumulado()" etiqueta="Ahorro acumulado por mes" /></g-tarjeta
+      ><g-tarjeta titulo="Tasa de ahorro mensual"
+        ><g-grafico [configuracion]="tasa()" etiqueta="Porcentaje de ingresos ahorrados"
+      /></g-tarjeta>
+    </div>
+    <g-tarjeta titulo="Gastos por categoría" subtitulo="Comparativo mensual">
+      @if (d.comparativoPorCategoria.length) {
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoría</th>
+                @for (m of meses(); track m.mes) {
+                  <th class="monto">{{ mes(m.mes) }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (f of filas(); track f.categoriaId ?? f.categoria) {
+                <tr>
+                  <td>{{ f.categoria }}</td>
+                  @for (i of f.importes; track i.mes) {
+                    <td class="monto">{{ dinero(i.monto) }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <g-estado-vacio
+          titulo="Sin gastos"
+          texto="Selecciona otro periodo o registra un gasto personal."
+        />
+      }
+    </g-tarjeta>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

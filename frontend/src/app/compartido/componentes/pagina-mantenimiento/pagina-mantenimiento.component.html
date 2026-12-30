@@ -2,8 +2,10 @@
 <g-encabezado-pagina [titulo]="config.titulo" [subtitulo]="config.subtitulo ?? ''"
   ><g-boton acciones [icono]="iconos.nuevo" (click)="abrir()">{{
     config.nuevo ?? 'Nuevo registro'
-  }}</g-boton></g-encabezado-pagina
->
+  }}</g-boton
+  ><ng-container acciones><ng-content select="[accionesPagina]" /></ng-container
+></g-encabezado-pagina>
+<ng-content />
 @if (indicadores().length) {
   <g-indicadores [datos]="indicadores()" />
 }

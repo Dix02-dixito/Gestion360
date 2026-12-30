@@ -1,7 +1,9 @@
+import { configuracionIconos } from '@app/nucleo/utilidades/iconos';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LucideDynamicIcon, LucideCircleCheck, LucideTriangleAlert, LucideX } from '@lucide/angular';
 import { ServicioNotificacionesToast } from '@app/nucleo/servicios/servicio-notificaciones-toast';
 @Component({
+  providers: [configuracionIconos],
   selector: 'g-notificacion-toast',
   templateUrl: './notificacion-toast.component.html',
   styleUrl: './notificacion-toast.component.scss',

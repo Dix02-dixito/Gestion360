@@ -1,0 +1,17 @@
+.normal {
+  color: var(--acento);
+}
+.aviso {
+  color: var(--aviso);
+}
+.peligro {
+  color: var(--peligro);
+}
+.mono {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.acciones-ficha {
+  justify-content: space-between;
+  font-size: 13px;
+}

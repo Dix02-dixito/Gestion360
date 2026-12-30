@@ -1,0 +1,29 @@
+.banda {
+  background: var(--acento);
+  color: white;
+  border-radius: var(--radio);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+strong {
+  display: block;
+  font-size: 25px;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.banda div + div {
+  border-left: 1px solid #ffffff50;
+  padding-left: 24px;
+}
+@media (max-width: 640px) {
+  .banda {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .banda div + div {
+    border: 0;
+    padding: 0;
+  }
+}

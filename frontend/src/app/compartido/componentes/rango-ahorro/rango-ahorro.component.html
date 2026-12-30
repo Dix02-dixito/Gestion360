@@ -1,0 +1,16 @@
+<label
+  ><span
+    >{{ titulo() }} <strong>{{ valor() }} %</strong></span
+  ><input
+    #control
+    type="range"
+    [attr.aria-label]="titulo()"
+    min="0"
+    max="100"
+    [value]="valor()"
+    (input)="valor.set(control.valueAsNumber)"
+  />
+  @if (detalle()) {
+    <small class="detalle">{{ detalle() }}</small>
+  }
+</label>

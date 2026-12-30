@@ -1,0 +1,5 @@
+@if (config(); as datos) {
+  <g-pagina-mantenimiento [configuracion]="datos" (cambio)="consulta.recargar()" />
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

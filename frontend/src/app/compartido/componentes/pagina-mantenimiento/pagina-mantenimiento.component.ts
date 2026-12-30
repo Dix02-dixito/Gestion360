@@ -2,6 +2,7 @@ import {
   Component,
   ChangeDetectionStrategy,
   input,
+  output,
   inject,
   computed,
   signal,
@@ -46,6 +47,7 @@ import { PanelRegistroComponent } from '../panel-registro/panel-registro.compone
 })
 export class PaginaMantenimientoComponent<T extends Registro> {
   readonly configuracion = input.required<Mantenimiento<T>>();
+  readonly cambio = output<void>();
   readonly indicadores = computed<IndicadorVista[]>(() => {
     const pagina = this.tabla()?.pagina();
     return pagina ? (this.configuracion().indicadores?.(pagina) ?? []) : [];
@@ -65,8 +67,7 @@ export class PaginaMantenimientoComponent<T extends Registro> {
   readonly pendiente = signal(false);
   readonly archivado = estaArchivado;
 
-  async abrir(fila?: T, editar = true) {
-    const configuracion = this.configuracion();
+  async abrir(fila?: T, editar = true, configuracion = this.configuracion()) {
     const resultado = await this.panel.abrir(PanelRegistroComponent<T>, { configuracion, fila, editar });
     if (resultado && !this.destruir.destroyed) {
       this.avisos.mostrar(
@@ -74,6 +75,7 @@ export class PaginaMantenimientoComponent<T extends Registro> {
           (fila ? ' se actualizó correctamente.' : ' se registró correctamente.'),
       );
       this.tabla()?.recargar();
+      this.cambio.emit();
     }
   }
   async cambiarEstado(fila: T) {
@@ -103,6 +105,7 @@ export class PaginaMantenimientoComponent<T extends Registro> {
       await firstValueFrom(accion(fila).pipe(takeUntilDestroyed(this.destruir)));
       this.avisos.mostrar(recuperar ? 'Registro restaurado.' : 'Registro archivado.');
       this.tabla()?.recargar();
+      this.cambio.emit();
     } catch {
       /* El interceptor muestra el error de la API. */
     } finally {

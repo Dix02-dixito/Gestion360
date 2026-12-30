@@ -1,0 +1,58 @@
+<g-encabezado-pagina titulo="Presupuestos" subtitulo="Controla cuánto puedes gastar en cada categoría.">
+  <g-selector-mes acciones [(mes)]="mes" />
+  <g-boton acciones variante="secundario" [icono]="iconos.descargar" (click)="exportar()"
+    >Exportar</g-boton
+  >
+  <g-boton
+    acciones
+    [icono]="iconos.copiar"
+    [cargando]="accion.ocupada()"
+    [deshabilitado]="!consulta.datos()"
+    (click)="copiar()"
+    >Copiar al siguiente mes</g-boton
+  >
+</g-encabezado-pagina>
+@if (consulta.datos(); as d) {
+  <div class="pila">
+    <g-indicadores [datos]="indicadores()" />
+    <div class="rejilla-triple">
+      @for (t of tarjetas(); track t.p.categoriaId) {
+        <g-tarjeta [titulo]="t.p.categoria">
+          <g-boton-icono
+            accionesTarjeta
+            [icono]="iconos.editar"
+            [etiqueta]="'Editar presupuesto de ' + t.p.categoria"
+            (click)="editar(t.p)"
+          />
+          <div class="pila">
+            <strong class="mono">{{ t.importe }}</strong>
+            <g-barra-progreso [etiqueta]="t.p.categoria" [valor]="t.p.porcentaje ?? 0" [tono]="t.tono" />
+            <div class="acciones-ficha">
+              <strong [class]="t.tono">{{ t.avance }}</strong>
+              @if (t.alerta) {
+                <span [class]="t.tono">{{ t.alerta }}</span>
+              }
+            </div>
+            <span class="detalle">{{ t.saldo }}</span>
+          </div>
+        </g-tarjeta>
+      } @empty {
+        <g-estado-vacio
+          titulo="Crea una categoría de gasto"
+          texto="Asigna un presupuesto después de crear tu primera categoría."
+          ><a routerLink="/personal/categorias" class="boton">Categorías</a></g-estado-vacio
+        >
+      }
+    </div>
+    @if (d.totalPages > 1) {
+      <g-paginacion
+        [pagina]="d.page"
+        [tamano]="d.pageSize"
+        [total]="d.totalItems"
+        (cambiar)="pagina.set($event)"
+      />
+    }
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

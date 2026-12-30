@@ -1,3 +1,4 @@
+import { configuracionIconos } from '@app/nucleo/utilidades/iconos';
 import { Component, ChangeDetectionStrategy, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -24,6 +25,7 @@ import { ListaDetalleComponent } from '@app/compartido/componentes/lista-detalle
 import { TarjetaComponent } from '@app/compartido/componentes/tarjeta/tarjeta.component';
 
 @Component({
+  providers: [configuracionIconos],
   selector: 'g-seleccion-espacio',
   templateUrl: './seleccion-espacio.component.html',
   styleUrl: './seleccion-espacio.component.scss',

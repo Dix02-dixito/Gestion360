@@ -1,0 +1,65 @@
+<g-encabezado-pagina
+  titulo="Simulador de ahorro"
+  subtitulo="Calcula cuánto podrías ahorrar al reducir tus gastos hormiga."
+  ><g-selector-mes acciones [(mes)]="mes"
+/></g-encabezado-pagina>
+<div class="rejilla-inversa">
+  <div class="pila">
+    <g-tarjeta titulo="Mi meta"
+      ><form class="pila" [formGroup]="formulario" (ngSubmit)="guardar()">
+        <g-formulario-dinamico [campos]="campos" [formulario]="formulario" /><g-boton
+          tipo="submit"
+          [deshabilitado]="!vigente()"
+          [cargando]="accion.ocupada()"
+          >Guardar meta</g-boton
+        >
+      </form></g-tarjeta
+    >
+    <g-tarjeta
+      titulo="Ajusta tus gastos"
+      subtitulo="La reducción general sustituye los ajustes individuales."
+      ><div class="pila">
+        <g-rango-ahorro titulo="Reducción general" [(valor)]="general" />
+        @if (datos(); as d) {
+          @for (g of d.porGasto; track g.gastoHormigaId) {
+            <g-rango-ahorro
+              [titulo]="g.descripcion"
+              [valor]="ajustes().get(g.gastoHormigaId) ?? general()"
+              (valorChange)="cambiar(g.gastoHormigaId, $event)"
+              [detalle]="dinero(g.ahorroMensual) + ' al mes · ' + dinero(g.ahorroAnual) + ' al año'"
+            />
+          } @empty {
+            <a routerLink="/personal/gastos-hormiga"
+              >Registra tus gastos hormiga para simular reducciones</a
+            >
+          }
+        }
+      </div></g-tarjeta
+    >
+  </div>
+  <div class="pila" aria-live="polite">
+    @if (formulario.invalid) {
+      <g-alerta tono="aviso">Revisa los campos de la meta para simular.</g-alerta>
+    } @else if (datos(); as d) {
+      <g-tarjeta titulo="Ahorro adicional al mes"
+        ><strong class="numero-grande">{{ dinero(d.ahorroMensual) }}</strong>
+        <p>{{ dinero(d.ahorroAnual) }} al año</p>
+        <g-elemento-lista
+          titulo="Tiempo para la meta"
+          subtitulo="Solo con este cambio"
+          [valor]="plazo(d.mesesParaMeta)" />
+        <g-elemento-lista
+          titulo="Con tu ahorro actual"
+          [subtitulo]="dinero(d.ahorroMensualCombinado) + ' al mes'"
+          [valor]="plazo(d.mesesConAhorroActual)"
+      /></g-tarjeta>
+      <g-tarjeta
+        titulo="Proyección de ahorro"
+        [subtitulo]="vigente() ? 'Ahorro acumulado frente a la meta' : 'Actualizando…'"
+        ><g-grafico [configuracion]="proyeccion()" etiqueta="Ahorro acumulado y meta"
+      /></g-tarjeta>
+    } @else {
+      <g-estado-consulta [fallo]="fallo()" (reintentar)="reintentar()" />
+    }
+  </div>
+</div>

@@ -21,7 +21,8 @@ import { entero } from './validadores';
 export function valorEnum<T extends string>(valores: Record<string, T>, valor: unknown) {
   return Object.values(valores).find((v) => v === valor);
 }
-export const estadoEditable = (valor: unknown) => (valor === 'Inactivo' ? 'Inactivo' : 'Activo');
+export const estadoEditable = (valor: unknown): 'Activo' | 'Inactivo' =>
+  valor === 'Inactivo' ? 'Inactivo' : 'Activo';
 export const campoEstado: Campo = {
   clave: 'estado',
   etiqueta: 'Estado',

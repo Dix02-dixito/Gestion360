@@ -1,0 +1,18 @@
+<g-modal [titulo]="'Presupuesto de ' + p.categoria"
+  ><form id="presupuesto" [formGroup]="formulario" (ngSubmit)="guardar()" class="pila">
+    <g-formulario-dinamico [formulario]="formulario" [campos]="campos" /><g-lista-detalle
+      [datos]="detalle()"
+    />
+    @if (accion.error()) {
+      <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+    }
+  </form>
+  <ng-container pie
+    ><g-boton variante="secundario" (click)="capa.cancelar()">Cancelar</g-boton>
+    @if (accion.conflicto()) {
+      <g-boton (click)="capa.cerrar(true)">Recargar</g-boton>
+    } @else {
+      <g-boton tipo="submit" formulario="presupuesto" [cargando]="accion.ocupada()">Guardar</g-boton>
+    }
+  </ng-container></g-modal
+>

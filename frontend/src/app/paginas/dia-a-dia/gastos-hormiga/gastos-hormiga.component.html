@@ -1,0 +1,34 @@
+@if (catalogo.datos()) {
+  <g-pagina-mantenimiento [configuracion]="config()" (cambio)="consulta.recargar()">
+    <g-selector-mes accionesPagina [(mes)]="mes" />
+    <g-boton accionesPagina variante="secundario" (click)="exportar()">Exportar análisis</g-boton>
+    <div class="pila">
+      @if (consulta.datos(); as d) {
+        <g-indicadores [datos]="indicadores()" />
+        <div class="rejilla-inversa">
+          <g-tarjeta titulo="Distribución mensual"
+            ><g-grafico [configuracion]="dona()" etiqueta="Gastos hormiga por concepto" /></g-tarjeta
+          ><g-tarjeta titulo="Cómo ahorrar">
+            @if (d.analisis.mayorPeso; as mayor) {
+              <g-elemento-lista
+                [titulo]="mayor.descripcion"
+                subtitulo="Tu mayor gasto hormiga"
+                [valor]="dinero(mayor.totalMensual)"
+              />
+              <p>
+                Si reduces este consumo una vez al mes, ahorrarás {{ dinero(mayor.costoUnitario) }} cada
+                mes.
+              </p>
+              <a class="boton" routerLink="/personal/simulador">Simular ahorro</a>
+            } @else {
+              <p>Registra tus consumos habituales para estimar tu ahorro.</p>
+            }
+          </g-tarjeta>
+        </div>
+      } @else {
+        <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+      }</div
+  ></g-pagina-mantenimiento>
+} @else {
+  <g-estado-consulta [fallo]="catalogo.fallo()" (reintentar)="catalogo.recargar()" />
+}

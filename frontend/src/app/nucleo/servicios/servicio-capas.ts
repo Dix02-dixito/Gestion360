@@ -1,3 +1,4 @@
+import { configuracionIconos } from '@app/nucleo/utilidades/iconos';
 import { Injectable, inject, Injector, InjectionToken, Type, signal } from '@angular/core';
 import { Overlay } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
@@ -69,7 +70,7 @@ export class ServicioCapas {
       );
       const injector = Injector.create({
         parent: this.injector,
-        providers: [{ provide: CAPA, useValue: capa }],
+        providers: [configuracionIconos, { provide: CAPA, useValue: capa }],
       });
       try {
         referencia.attach(new ComponentPortal(componente, null, injector));

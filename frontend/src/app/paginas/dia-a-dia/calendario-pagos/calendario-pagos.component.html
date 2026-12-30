@@ -1,0 +1,15 @@
+<g-pagina-mantenimiento [configuracion]="config()" (cambio)="consulta.recargar()">
+  <g-boton accionesPagina variante="secundario" [icono]="descargar" (click)="exportar()"
+    >Exportar calendario</g-boton
+  >
+  <div class="pila">
+    @if (consulta.datos()) {
+      <g-indicadores [datos]="indicadores()" /><g-tarjeta
+        ><g-calendario-mensual [(mes)]="mes" [eventos]="eventos()" (elegir)="ver($event)"
+      /></g-tarjeta>
+    } @else {
+      <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+    }
+    <h2>Recordatorios del mes</h2>
+  </div></g-pagina-mantenimiento
+>

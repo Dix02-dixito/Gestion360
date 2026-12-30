@@ -1,14 +1,8 @@
-import { rutasFinanzas } from './paginas/finanzas/finanzas.routes';
-import { rutasCompras } from './paginas/compras/compras.routes';
-import { rutasProduccion } from './paginas/produccion/produccion.routes';
-import { rutasVentas } from './paginas/ventas/ventas.routes';
-import { rutasInventario } from './paginas/inventario/inventario.routes';
-import { inject, isDevMode } from '@angular/core';
+import { inject } from '@angular/core';
 import { CanActivateFn, Routes } from '@angular/router';
 import { accesoProtegido, soloInvitados } from './nucleo/autenticacion/guard-autenticacion';
 import { EstadoEspacio } from './nucleo/estado/estado-espacio';
 import { inicio } from './nucleo/autenticacion/inicio';
-import { pantallas } from './nucleo/estado/navegacion';
 
 const activarEspacio: CanActivateFn = (_, estado) => {
   const espacio = estado.url.split('/')[1];
@@ -67,70 +61,7 @@ export const rutas: Routes = [
       import('./diseno/estructura-principal/estructura-principal.component').then(
         (m) => m.EstructuraPrincipalComponent,
       ),
-    children: [
-      ...(isDevMode()
-        ? [
-            {
-              path: 'componentes',
-              title: 'Componentes · Gestión360',
-              loadComponent: () =>
-                import('./paginas/componentes/componentes.component').then(
-                  (m) => m.ComponentesComponent,
-                ),
-            },
-          ]
-        : []),
-      {
-        path: 'perfil',
-        title: 'Mi perfil · Gestión360',
-        loadComponent: () =>
-          import('./paginas/acceso/perfil/perfil.component').then((m) => m.PerfilComponent),
-      },
-      {
-        path: 'notificaciones',
-        title: 'Notificaciones · Gestión360',
-        loadComponent: () =>
-          import('./paginas/acceso/notificaciones/notificaciones.component').then(
-            (m) => m.NotificacionesComponent,
-          ),
-      },
-      {
-        path: 'configuracion-inicial',
-        title: 'Configuración del negocio · Gestión360',
-        loadComponent: () =>
-          import('./paginas/acceso/configuracion-inicial/configuracion-inicial.component').then(
-            (m) => m.ConfiguracionInicialComponent,
-          ),
-      },
-      ...rutasInventario,
-      ...rutasVentas,
-      ...rutasCompras,
-      ...rutasProduccion,
-      ...rutasFinanzas,
-      ...pantallas
-        .filter(
-          (p) =>
-            ![
-              ...rutasInventario,
-              ...rutasVentas,
-              ...rutasCompras,
-              ...rutasProduccion,
-              ...rutasFinanzas,
-            ].some((r) => '/' + r.path === p.ruta),
-        )
-        .filter(
-          (p) =>
-            !['/seleccionar-espacio', '/perfil', '/configuracion-inicial', '/notificaciones'].includes(
-              p.ruta,
-            ),
-        )
-        .map((p) => ({
-          path: p.ruta.slice(1),
-          title: p.nombre + ' · Gestión360',
-          data: { titulo: p.nombre },
-          loadComponent: resumen,
-        })),
-    ],
+    loadChildren: () => import('./principal.routes').then((m) => m.rutasPrincipales),
   },
   { path: '**', redirectTo: '' },
 ];
