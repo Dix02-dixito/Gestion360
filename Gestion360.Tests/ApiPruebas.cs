@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 using Gestion360.Application;
 using Gestion360.Application.Acceso;
 using Gestion360.Infrastructure.Persistencia;
-using Gestion360.Infrastructure.Seed;
+using Gestion360.Tests.DatosPrueba;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
@@ -62,12 +62,12 @@ internal sealed class ApiPruebas : WebApplicationFactory<Program>
         new DbContextOptionsBuilder<GestionDbContext>().UseSqlite(_conexion).Options,
         new UsuarioActual(id ?? DatosDemo.AdministradorId), Reloj);
 
-    public async Task<HttpClient> Preparar()
+    public async Task<HttpClient> Preparar(bool conEjemplos = true)
     {
         await _conexion.OpenAsync();
         await using var db = Base();
         await db.Database.EnsureCreatedAsync();
-        await DatosDemo.CargarAsync(new DbContextOptionsBuilder<GestionDbContext>().UseSqlite(_conexion).Options, Reloj);
+        if (conEjemplos) await DatosDemo.CargarAsync(new DbContextOptionsBuilder<GestionDbContext>().UseSqlite(_conexion).Options, Reloj);
         return CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("http://localhost/api/v1/") });
     }
 

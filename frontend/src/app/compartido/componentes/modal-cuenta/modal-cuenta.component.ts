@@ -13,7 +13,7 @@ import { Campo, crearFormulario } from '../../modelos/campo';
 import { ModalComponent } from '@app/compartido/componentes/modal/modal.component';
 import { FormularioDinamicoComponent } from '@app/compartido/componentes/formulario-dinamico/formulario-dinamico.component';
 import { BotonComponent } from '@app/compartido/componentes/boton/boton.component';
-const tipos: Record<TipoCuenta, string> = {
+export const tipos: Record<TipoCuenta, string> = {
   Efectivo: 'Efectivo',
   CuentaCorriente: 'Cuenta corriente',
   Sueldo: 'Sueldo',

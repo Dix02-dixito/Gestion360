@@ -1,0 +1,12 @@
+<g-modal [titulo]="titulo" [grande]="true"
+  ><g-tabla-datos
+    [clave]="'indice-' + capa.datos"
+    [titulo]="titulo"
+    [fuente]="listar"
+    [columnas]="columnas"
+    [tamano]="5"
+    [filtros]="filtros"
+    (seleccionar)="capa.cerrar($event.id)"
+  />
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">Cancelar</g-boton></g-modal
+>

@@ -9,7 +9,6 @@ using FluentValidation;
 using System.Text.Json.Serialization;
 using Gestion360.Application;
 using Gestion360.Infrastructure.Persistencia;
-using Gestion360.Infrastructure.Seed;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,9 +25,13 @@ builder.Services.AddSerilog((_, log) =>
             rollingInterval: RollingInterval.Day, retainedFileCountLimit: 14, fileSizeLimitBytes: 20_000_000, rollOnFileSizeLimit: true);
 });
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AgregarTareas(conexion, !args.Contains("--migrar") && !args.Contains("--demo") &&
+if (args.Contains("--demo"))
+    throw new InvalidOperationException("La instalación está vacía. Usa --migrar y después --crear-admin.");
+var comando = args.SingleOrDefault(x => x is "--migrar" or "--crear-admin" or "--retirar-demo");
+builder.Services.AgregarTareas(conexion, comando is null &&
     builder.Configuration.GetValue("Hangfire:Activo", !builder.Environment.IsDevelopment()));
-builder.AgregarAcceso(args.Contains("--migrar") || args.Contains("--demo"));
+builder.AgregarAcceso(comando is not null);
+builder.Services.AddScoped<Administradores>();
 builder.Services.AgregarDocumentacion();
 builder.Services.AddExceptionHandler<Problemas>();
 ValidatorOptions.Global.LanguageManager.Culture = new System.Globalization.CultureInfo("es");
@@ -64,23 +67,10 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 }));
 
 var app = builder.Build();
-var demo = args.Contains("--demo");
-if (demo && !app.Environment.IsDevelopment())
-    throw new InvalidOperationException("Los datos demo solo se permiten en Development.");
-
-if (args.Contains("--migrar") || demo)
+if (comando is not null)
 {
     await using var scope = app.Services.CreateAsyncScope();
-    var services = scope.ServiceProvider;
-    var db = services.GetRequiredService<GestionDbContext>();
-    var token = app.Lifetime.ApplicationStopping;
-    await db.Database.MigrateAsync(token);
-    if (demo)
-    {
-        var creado = await DatosDemo.CargarAsync(services.GetRequiredService<DbContextOptions<GestionDbContext>>(),
-            services.GetRequiredService<TimeProvider>(), token);
-        app.Logger.LogInformation("Datos demo creados en esta ejecución: {Creado}", creado);
-    }
+    await AdministracionLocal.Ejecutar(scope.ServiceProvider, comando, app.Lifetime.ApplicationStopping);
     return;
 }
 

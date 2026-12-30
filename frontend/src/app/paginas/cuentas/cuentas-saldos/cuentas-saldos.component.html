@@ -1,0 +1,110 @@
+<g-encabezado-pagina
+  titulo="Cuentas y saldos"
+  subtitulo="Consulta tu patrimonio y los movimientos de cada cuenta."
+>
+  <g-boton acciones variante="secundario" [icono]="iconos.transferir" (click)="transferir()"
+    >Transferencias</g-boton
+  >
+  <g-boton acciones [icono]="iconos.nueva" (click)="editar()">Nueva cuenta</g-boton>
+</g-encabezado-pagina>
+<div class="pila">
+  @if (consulta.datos()) {
+    <g-indicadores [datos]="indicadores()" />
+  }
+  <g-barra-filtros
+    [filtros]="filtros"
+    [seleccion]="seleccion().filtros"
+    [texto]="seleccion().search ?? ''"
+    [activo]="filtrado()"
+    ejemplo="Buscar por cuenta, banco o referencia…"
+    (buscar)="cambiar({ search: $event })"
+    (filtrar)="filtrar($event)"
+    (limpiar)="limpiar()"
+  >
+    <g-boton
+      [deshabilitado]="!consulta.datos()?.lista.totalItems"
+      variante="secundario"
+      [icono]="iconos.descargar"
+      (click)="exportar()"
+      >Exportar</g-boton
+    >
+  </g-barra-filtros>
+  @if (consulta.datos(); as d) {
+    @for (grupo of grupos(); track grupo.valor) {
+      <section class="pila" [class.personal]="grupo.valor === 'Personal'">
+        <h2>{{ grupo.etiqueta }}</h2>
+        <div class="rejilla-triple">
+          @for (t of grupo.items; track t.c.id) {
+            <g-tarjeta class="cuenta" [titulo]="t.c.nombre" [subtitulo]="t.tipo">
+              <g-insignia-estado accionesTarjeta [estado]="t.c.estado" />
+              <div class="pila">
+                <strong class="mono">{{ t.saldo }}</strong>
+                <span class="detalle"
+                  >{{ t.c.banco || 'Sin banco' }}
+                  @if (t.c.referencia) {
+                    · {{ t.c.referencia }}
+                  }
+                </span>
+                <div class="acciones-ficha">
+                  @if (t.c.estado === 'Archivado') {
+                    <g-boton
+                      tamano="sm"
+                      variante="secundario"
+                      [icono]="iconos.restaurar"
+                      [deshabilitado]="accion.ocupada()"
+                      (click)="cambiarEstado(t.c)"
+                      >Restaurar</g-boton
+                    >
+                  } @else {
+                    <g-boton tamano="sm" variante="secundario" (click)="ver(t.c)">Ver detalle</g-boton>
+                    @if (t.c.estado === 'Activo' && t.c.saldo > 0) {
+                      <g-boton-icono
+                        [icono]="iconos.transferir"
+                        [etiqueta]="'Transferir desde ' + t.c.nombre"
+                        (click)="transferir(t.c)"
+                      />
+                    }
+                    <g-boton-icono
+                      [icono]="iconos.editar"
+                      [etiqueta]="'Editar ' + t.c.nombre"
+                      (click)="editar(t.c)"
+                    />
+                    <g-boton-icono
+                      [icono]="iconos.archivar"
+                      [etiqueta]="'Archivar ' + t.c.nombre"
+                      [title]="t.archivable ? 'Archivar' : 'Se requiere saldo cero'"
+                      [deshabilitado]="!t.archivable || accion.ocupada()"
+                      (click)="cambiarEstado(t.c)"
+                    />
+                  }
+                </div></div
+            ></g-tarjeta>
+          }
+        </div>
+      </section>
+    } @empty {
+      <g-tarjeta
+        ><g-estado-vacio
+          [icono]="iconos.cuenta"
+          [titulo]="filtrado() ? 'Sin resultados' : 'Crea tu primera cuenta'"
+          [texto]="
+            filtrado()
+              ? 'Prueba con otra búsqueda.'
+              : 'Registra el saldo inicial de tu negocio o de tus finanzas personales.'
+          "
+          [filtrado]="filtrado()"
+          (limpiar)="limpiar()"
+      /></g-tarjeta>
+    }
+    @if (d.lista.totalPages > 1) {
+      <g-paginacion
+        [pagina]="d.lista.page"
+        [tamano]="d.lista.pageSize"
+        [total]="d.lista.totalItems"
+        (cambiar)="cambiar({ page: $event })"
+      />
+    }
+  } @else {
+    <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+  }
+</div>

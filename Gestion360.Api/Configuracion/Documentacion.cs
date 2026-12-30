@@ -86,7 +86,7 @@ internal sealed class Ejemplos : IOperationFilter
         EjemplosPersonal.Aplicar(operation);
         if (operation.OperationId != "Auth_Login") return;
         if (operation.RequestBody?.Content?.TryGetValue("application/json", out var entrada) == true)
-            entrada.Example = JsonNode.Parse("""{"correo":"jesus.rivera@neogear.pe","password":"Demo2026!"}""");
+            entrada.Example = JsonNode.Parse("""{"correo":"admin@example.com","password":"tu-contraseña"}""");
         if (operation.Responses?["200"].Content?.TryGetValue("application/json", out var salida) == true)
             salida.Example = JsonNode.Parse("""
                 {"accessToken":"jwt-de-ejemplo","expiraEn":"2026-08-06T15:15:00Z",

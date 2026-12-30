@@ -1,0 +1,33 @@
+<g-encabezado-pagina
+  titulo="Índice de vistas"
+  subtitulo="Accede a las 46 vistas de Gestión360 por módulo."
+/>
+<g-barra-filtros
+  [seleccion]="{}"
+  [texto]="buscar()"
+  [activo]="!!buscar()"
+  (buscar)="buscar.set($event)"
+  (limpiar)="buscar.set('')"
+  ejemplo="Buscar por nombre, número o módulo…"
+  ><span class="detalle" aria-live="polite">{{ total() }} de 46 vistas</span></g-barra-filtros
+>
+<div class="rejilla-triple">
+  @for (g of grupos(); track g.nombre) {
+    <g-tarjeta [titulo]="g.nombre"
+      ><svg accionesTarjeta [lucideIcon]="g.icono"></svg>
+      @for (v of g.vistas; track v.numero) {
+        <button type="button" (click)="abrir(v)">
+          <span class="mono">{{ v.numero }}</span>{{ v.nombre
+          }}<svg [lucideIcon]="flecha" [size]="15"></svg>
+        </button>
+      }
+    </g-tarjeta>
+  } @empty {
+    <g-estado-vacio
+      titulo="Sin coincidencias"
+      texto="Busca otra vista o módulo."
+      [filtrado]="true"
+      (limpiar)="buscar.set('')"
+    />
+  }
+</div>

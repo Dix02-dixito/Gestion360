@@ -2,7 +2,7 @@ using FluentAssertions;
 using Gestion360.Application;
 using Gestion360.Domain;
 using Gestion360.Infrastructure.Persistencia;
-using Gestion360.Infrastructure.Seed;
+using Gestion360.Tests.DatosPrueba;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 using Microsoft.SqlServer.TransactSql.ScriptDom;

@@ -28,7 +28,7 @@ services:
     depends_on:
       sql:
         condition: service_healthy
-    command: ["${INICIALIZAR:---migrar}"]
+    command: ["--migrar"]
     environment:
       DOTNET_ENVIRONMENT: Development
       ConnectionStrings__Gestion360: "Server=sql;Database=Gestion360;User Id=sa;Password=${MSSQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True"

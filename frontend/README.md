@@ -1,12 +1,12 @@
 # Gestión360 · Frontend
 
-Las fases 1 a 8 incluyen la navegación entre espacios, la biblioteca de componentes y las primeras 44 vistas conectadas a la API ASP.NET Core. Puedes configurar tu negocio, gestionar inventario y ventas, comprar al contado o a crédito, pagar a proveedores, producir a partir de recetas, controlar la caja y analizar el rendimiento del negocio. En Mi día a día puedes gestionar tus finanzas personales. Quedan pendientes las vistas de cuentas, transferencias y el índice.
+Las nueve fases incluyen las 46 vistas conectadas a la API ASP.NET Core, la navegación entre espacios, la biblioteca de componentes y el índice de vistas. Puedes configurar tu negocio, gestionar inventario, ventas, compras y producción, administrar las finanzas comerciales y personales, y transferir dinero entre cuentas.
 
 ## Instalación
 
 Necesitas Node.js 22.22.3 o posterior de la rama 22, 24.15 o posterior de la rama 24, o 26 en adelante. El proyecto se comprobó con Node.js 24.22.3 y npm 11. Los archivos del cliente están incluidos. Java solo se necesita al regenerarlos.
 
-1. Inicia la API siguiendo el README del backend. El proxy de desarrollo apunta al puerto 5260. Para probar con NeoGear Perú usa una base aislada de desarrollo con el seed de demostración. La recuperación por correo requiere SMTP.
+1. Sigue la [instalación del backend](../README.md#instalación-limpia) para preparar la base, crear tu administrador e iniciar la API. El proxy de desarrollo apunta al puerto 5260. La recuperación por correo requiere SMTP.
 2. Desde la carpeta `frontend`, instala las versiones fijadas e inicia Angular.
 
 ```bash
@@ -14,7 +14,7 @@ npm ci
 npm start
 ```
 
-Abre `http://localhost:4200` en tu equipo. Con el seed de desarrollo puedes entrar con `jesus.rivera@neogear.pe` y `Demo2026!`. Las tarjetas de la ilustración de acceso muestran cifras de ejemplo. Los importes de los paneles provienen de la API.
+Abre `http://localhost:4200` en tu equipo. Ingresa con el correo y la contraseña que elegiste al ejecutar `--crear-admin`. La primera vez se abre el asistente de negocio, preferencias y cuentas. Puedes terminarlo sin crear cuentas. Las cifras de tus paneles proceden de la API.
 
 ## Configuración de la API
 
@@ -51,12 +51,12 @@ El generador `typescript-angular` utiliza las plantillas ajustadas por `herramie
 - `src/app/nucleo` contiene el cliente, guards, interceptores, servicios de sesión, notificaciones y búsqueda, signals y utilidades.
 - `src/app/diseno` reúne las estructuras de acceso y navegación, el menú y la barra superior.
 - `src/app/compartido` agrupa componentes de interfaz, formularios, modelos, directivas y pipes.
-- `src/app/paginas` reúne las vistas de acceso, configuración, inventario, ventas, compras, producción, finanzas y Mi día a día, el resumen de navegación y la galería de desarrollo.
+- `src/app/paginas` reúne las vistas de acceso, configuración, inventario, ventas, compras, producción, finanzas, Mi día a día, cuentas y transferencias, el índice de vistas y la galería de desarrollo.
 - `src/estilos` reúne los tokens, estilos base, animaciones, reglas responsive y tamaños de gráficos.
 
 La aplicación usa Angular 22 con componentes standalone, OnPush y TypeScript estricto. Inter se sirve localmente. Los íconos provienen de `@lucide/angular`, sucesor oficial de `lucide-angular` compatible con Angular 22. Los menús y la confirmación usan CDK Overlay. Los gráficos usan Chart.js 4 y ng2-charts en las vistas que los necesitan.
 
-## Vistas y rutas disponibles hasta la fase 8
+## Las 46 vistas y sus rutas
 
 Los endpoints de la tabla son relativos a `/api/v1`.
 
@@ -106,10 +106,23 @@ Los endpoints de la tabla son relativos a `/api/v1`.
 | 42 Presupuestos              | `/personal/presupuestos`                                    | PresupuestosComponent                                                                    | GET `/personal/presupuestos`, `/personal/presupuestos/exportar`, PUT `/personal/presupuestos/{categoriaId}`, POST `/personal/presupuestos/copiar`                                                                                                                                                         |
 | 43 Simulador de ahorro       | `/personal/simulador`                                       | SimuladorAhorroComponent                                                                 | POST `/personal/simulador`, `/personal/metas`                                                                                                                                                                                                                                                             |
 | 44 Reportes personales       | `/personal/reportes`                                        | ReportesPersonalesComponent                                                              | GET `/personal/reportes`, `/personal/reportes/exportar`                                                                                                                                                                                                                                                   |
+| 45 Cuentas y saldos          | `/cuentas`                                                  | CuentasSaldosComponent, ModalCuentaComponent, DetalleCuentaComponent                     | GET y POST `/cuentas`, GET y PUT `/cuentas/{id}`, GET `/cuentas/resumen`, `/cuentas/{id}/movimientos`, PATCH `/cuentas/{id}/archivar` y `/restaurar`, GET `/cuentas/exportar`                                                                                                                             |
+| 46 Transferencias            | `/cuentas/transferencias`                                   | TransferenciasComponent, FormularioTransferenciaComponent, DetalleTransferenciaComponent | GET `/cuentas`, GET y POST `/transferencias`, GET `/transferencias/{id}`, `/transferencias/exportar`                                                                                                                                                                                                      |
+| Índice de vistas             | `/indice`                                                   | IndiceVistasComponent, ElegirRegistroComponent                                           | GET `/productos`, `/pedidos`, POST `/auth/logout` si confirmas salir para abrir una vista pública                                                                                                                                                                                                         |
 | Navegación protegida         | Rutas con sesión                                            | EstructuraPrincipalComponent, MenuLateralComponent, BarraSuperiorComponent               | GET `/perfil`, GET `/notificaciones`, PATCH `/notificaciones/{id}/leer`, POST `/auth/logout`                                                                                                                                                                                                              |
 | Buscador global              | Barra superior                                              | BarraSuperiorComponent                                                                   | GET `/productos`, `/clientes`, `/pedidos`                                                                                                                                                                                                                                                                 |
 | Galería de desarrollo        | `/componentes`                                              | ComponentesComponent, PaginaMantenimientoComponent                                       | GET y POST `/clientes`, PUT `/clientes/{id}`, PATCH `/clientes/{id}/archivar` y `/restaurar`, GET `/clientes/exportar`                                                                                                                                                                                    |
 | Controles de la galería      | `/componentes`                                              | ModalOperacionComponent, SubidaImagenComponent                                           | GET `/cuentas-por-cobrar`, `/cuentas-por-pagar`, `/cuentas`, `/archivos/{id}`, POST `/cobros`, `/pagos-proveedor`, `/perfil/avatar`                                                                                                                                                                       |
+
+## Cuentas, transferencias e índice
+
+- En **Cuentas y saldos** revisa el patrimonio de ambos espacios. Puedes crear o editar una cuenta, consultar movimientos por periodo y exportar las cuentas filtradas. Para archivar una cuenta debes dejar su saldo en cero. Usa el filtro Archivado para restaurarla.
+- Desde una cuenta elige **Transferir** para precargar el origen. Escoge otra cuenta activa, escribe el importe y el concepto, revisa los saldos proyectados y confirma. De negocio a personal se registra un retiro del propietario. De personal a negocio se registra un aporte. La transferencia interna mantiene el dinero en el mismo espacio.
+- En **Índice de vistas** busca por número, módulo o nombre. Para abrir el detalle de producto o pedido primero selecciona un registro existente. Para abrir una pantalla pública desde la sesión actual confirma el cierre de sesión.
+
+### Comprobación de la interfaz
+
+Ejecuta `npm run verificar` para revisar formato, ESLint, tipos, pruebas y compilación de producción. En el navegador revisa las vistas a 390, 960 y 1280 px de ancho. Comprueba el menú móvil y el desplazamiento interno de las tablas. En una base de pruebas crea dos cuentas en espacios distintos, intenta transferir más que el saldo, cancela una operación y luego confirma otra. Verifica los dos saldos, el historial y las exportaciones. El patrimonio total debe conservarse.
 
 ## Inventario
 
@@ -206,7 +219,7 @@ La bandeja y la campana comparten el estado de lectura. Al filtrar por espacio, 
 
 ## Uso de la biblioteca de componentes
 
-Ejecuta `npm start` y visita `http://localhost:4200/componentes`. La ruta requiere autenticación y solo se registra en desarrollo. Usa la cuenta demo en una base de pruebas. Las altas, ediciones, cambios de estado, cobros, pagos y cargas de avatar modifican los datos de esa API. Los seis gráficos de la galería, los eventos del calendario y la línea de tiempo usan ejemplos locales.
+Ejecuta `npm start` y visita `http://localhost:4200/componentes`. La ruta requiere autenticación y solo se registra en desarrollo. Crea un administrador en una base de pruebas aislada. Las altas, ediciones, cambios de estado, cobros, pagos y cargas de avatar modifican los datos de esa API. Los seis gráficos de la galería, los eventos del calendario y la línea de tiempo usan ejemplos locales.
 
 ### Tablas y mantenimiento
 

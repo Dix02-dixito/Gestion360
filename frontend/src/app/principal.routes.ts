@@ -1,6 +1,5 @@
 import { isDevMode } from '@angular/core';
 import { Routes } from '@angular/router';
-import { pantallas } from './nucleo/estado/navegacion';
 import { rutasPersonales } from './paginas/dia-a-dia/dia-a-dia.routes';
 import { rutasFinanzas } from './paginas/finanzas/finanzas.routes';
 import { rutasCompras } from './paginas/compras/compras.routes';
@@ -47,12 +46,26 @@ export const rutasPrincipales: Routes = [
   ...rutasProduccion,
   ...rutasFinanzas,
   ...rutasPersonales,
-  ...pantallas
-    .filter((p) => ['/cuentas', '/cuentas/transferencias', '/indice'].includes(p.ruta))
-    .map((p) => ({
-      path: p.ruta.slice(1),
-      title: p.nombre + ' · Gestión360',
-      data: { titulo: p.nombre },
-      loadComponent: () => import('./paginas/resumen/resumen.component').then((m) => m.ResumenComponent),
-    })),
+  {
+    path: 'cuentas',
+    title: 'Cuentas y saldos · Gestión360',
+    loadComponent: () =>
+      import('./paginas/cuentas/cuentas-saldos/cuentas-saldos.component').then(
+        (m) => m.CuentasSaldosComponent,
+      ),
+  },
+  {
+    path: 'cuentas/transferencias',
+    title: 'Transferencias · Gestión360',
+    loadComponent: () =>
+      import('./paginas/cuentas/transferencias/transferencias.component').then(
+        (m) => m.TransferenciasComponent,
+      ),
+  },
+  {
+    path: 'indice',
+    title: 'Índice de vistas · Gestión360',
+    loadComponent: () =>
+      import('./paginas/indice-vistas/indice-vistas.component').then((m) => m.IndiceVistasComponent),
+  },
 ];

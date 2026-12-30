@@ -9,7 +9,6 @@ const activarEspacio: CanActivateFn = (_, estado) => {
   if (espacio === 'personal' || espacio === 'negocio') inject(EstadoEspacio).activar(espacio);
   return true;
 };
-const resumen = () => import('./paginas/resumen/resumen.component').then((m) => m.ResumenComponent);
 export const rutas: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'inicio' },
   {
@@ -42,7 +41,7 @@ export const rutas: Routes = [
     path: '',
     canActivate: [accesoProtegido],
     children: [
-      { path: 'inicio', canActivate: [inicio], loadComponent: resumen },
+      { path: 'inicio', canActivate: [inicio], children: [] },
       {
         path: 'seleccionar-espacio',
         title: 'Seleccionar espacio · Gestión360',

@@ -1,6 +1,6 @@
 using Gestion360.Domain;
 
-namespace Gestion360.Infrastructure.Seed;
+namespace Gestion360.Tests.DatosPrueba;
 
 internal sealed partial class EscenarioDemo
 {

@@ -4,7 +4,7 @@ using FluentAssertions;
 using Gestion360.Application;
 using Gestion360.Domain;
 using Gestion360.Infrastructure.Persistencia;
-using Gestion360.Infrastructure.Seed;
+using Gestion360.Tests.DatosPrueba;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.SqlClient;

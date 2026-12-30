@@ -1,0 +1,22 @@
+.cuenta {
+  border-top: 4px solid var(--negocio);
+  border-radius: var(--radio);
+  overflow-wrap: anywhere;
+}
+.personal .cuenta {
+  border-color: var(--personal);
+}
+.mono {
+  font-size: 25px;
+  letter-spacing: -0.025em;
+}
+.acciones-ficha {
+  padding-top: 12px;
+  border-top: 1px solid var(--borde-2);
+}
+g-barra-filtros {
+  margin-bottom: 0;
+}
+section + section {
+  margin-top: 10px;
+}

@@ -1,8 +1,10 @@
 # Gestión360
 
-Backend en español para administrar un negocio y las finanzas personales de su propietario. Moneda PEN, IGV del 18 % y calendario de Lima.
+Aplicación en español para administrar un negocio y las finanzas personales de su propietario. Moneda PEN, IGV del 18 % y calendario de Lima.
 
-**Fases 1 a 7.** Incluye el modelo de datos, migraciones SQL Server, datos de demostración, autenticación JWT, perfil, configuración del negocio, resumen de espacios, notificaciones, imágenes, inventario, ventas, pedidos, cobranza, devoluciones, compras, proveedores, cuentas por pagar, materias primas, recetas, producción, caja, cuentas, transferencias, reportes financieros, finanzas personales, calendario, presupuestos, simulador de ahorro, exportaciones, Hangfire, Serilog, Docker Compose y documentación interactiva.
+El [frontend Angular](frontend/README.md) reúne las 46 vistas de las nueve fases.
+
+**Backend, fases 1 a 7.** Incluye el modelo de datos, migraciones SQL Server, alta local del administrador, autenticación JWT, perfil, configuración del negocio, resumen de espacios, notificaciones, imágenes, inventario, ventas, pedidos, cobranza, devoluciones, compras, proveedores, cuentas por pagar, materias primas, recetas, producción, caja, cuentas, transferencias, reportes financieros, finanzas personales, calendario, presupuestos, simulador de ahorro, exportaciones, Hangfire, Serilog, Docker Compose y documentación interactiva.
 
 [Inicio con Docker](#docker-compose-para-desarrollo) · [Integración Angular](#integración-angular) · [46 vistas](#mapa-de-las-46-vistas-de-angular) · [Diagrama ER](#esquema-entidad-relación)
 
@@ -22,7 +24,7 @@ Los comandos anteriores usan Debug. ImageSharp 3.2.1 requiere una licencia váli
 | Variable | Uso |
 | --- | --- |
 | `ConnectionStrings__Gestion360` | Cadena de conexión ADO.NET para SQL Server. Obligatoria para el host y para aplicar migraciones. |
-| `DOTNET_ENVIRONMENT` | El comando de demostración requiere `Development`. |
+| `DOTNET_ENVIRONMENT` | Usa `Development` en local y `Production` en el servidor. |
 | `Cors__OrigenProduccion` | Origen HTTPS de Angular sin barra final. En desarrollo se permite también `http://localhost:4200`. |
 | `ASPNETCORE_URLS` | Dirección del host de desarrollo. |
 | `Jwt__Clave` | Secreto aleatorio de al menos 32 bytes UTF-8. Obligatorio fuera de Development para iniciar la API. En desarrollo, si falta, se genera uno efímero y los JWT se invalidan al reiniciar. |
@@ -46,26 +48,30 @@ echo
 dotnet run --project Gestion360.Api -- --migrar
 ```
 
-Para cargar NeoGear Perú en desarrollo, ejecuta el siguiente comando. Aplica las migraciones pendientes, carga los datos en una transacción serializable y termina. Es seguro repetirlo. Si ya existe el identificador de demostración, incluso archivado, conserva sus datos. El inicio normal del servidor no migra ni carga datos.
+## Instalación limpia
 
-```bash
-DOTNET_ENVIRONMENT=Development dotnet run --project Gestion360.Api -- --demo
-DOTNET_ENVIRONMENT=Development ASPNETCORE_URLS=http://127.0.0.1:5260 dotnet run --project Gestion360.Api
+Una instalación nueva empieza sin usuarios, negocio, cuentas, movimientos ni productos. Los datos ficticios solo existen en el proyecto de pruebas. Para usar una base nueva en Windows con la instancia local predeterminada, ejecuta desde la raíz en PowerShell.
+
+```powershell
+$env:DOTNET_ENVIRONMENT = 'Development'
+$env:ASPNETCORE_URLS = 'http://127.0.0.1:5260'
+$env:ConnectionStrings__Gestion360 = 'Server=localhost;Database=Gestion360;Trusted_Connection=True;Encrypt=True;TrustServerCertificate=True'
+dotnet run --project Gestion360.Api -- --migrar
+dotnet run --project Gestion360.Api -- --crear-admin
+dotnet run --project Gestion360.Api
 ```
 
-Desde otra terminal, `curl -i http://127.0.0.1:5260/health` comprueba la conectividad de EF Core. Responde 200 si puede conectarse y 503 si falla. Para comprobar también los datos, ejecuta estas consultas en la base de desarrollo.
+Ajusta `Server` a tu instancia. Si configuras Visual Studio mediante `Gestion360.Api/appsettings.Development.json`, la clave es `ConnectionStrings:Gestion360`. La variable de entorno tiene prioridad y se aplica al proceso que la hereda. Comprueba que ambos apuntan al mismo servidor y base. Para crear el esquema desde SSMS puedes ejecutar [Gestion360-Limpia.sql](sql/Gestion360-Limpia.sql) en lugar de `--migrar`. El script instala las ocho migraciones en `Gestion360` y se detiene si encuentra tablas existentes. Para futuras actualizaciones usa `--migrar`.
 
-```sql
-DECLARE @Usuario uniqueidentifier = (
-    SELECT Id FROM Usuario WHERE Correo = 'jesus.rivera@neogear.pe'
-);
-SELECT (SELECT COUNT(*) FROM Producto WHERE UserId = @Usuario) AS Productos,
-       (SELECT COUNT(*) FROM Venta WHERE UserId = @Usuario) AS Ventas,
-       (SELECT COUNT(*) FROM Pedido WHERE UserId = @Usuario) AS Pedidos,
-       (SELECT COUNT(*) FROM Cuenta WHERE UserId = @Usuario) AS Cuentas;
-```
+El comando `--crear-admin` pide el nombre y el correo. Luego solicita la contraseña y su confirmación. Usa entre 8 y 128 caracteres con letras y números. Solo se crean la identidad y sus preferencias. Repite el alta con otro correo para crear otro administrador aislado. El comando se ejecuta en la terminal del servidor. La API no ofrece registro público ni una clave compartida.
 
-El resultado inicial debe ser 15, 50, 12 y 6, respectivamente. La cuenta ficticia es `jesus.rivera@neogear.pe` con clave de desarrollo `Demo2026!`. Se guarda el hash generado por Identity. No cargues esta cuenta en producción.
+Comprueba [salud de la API](http://127.0.0.1:5260/health). Devuelve 200 si EF Core puede conectarse y 503 si falla. En otra terminal inicia el [frontend](frontend/README.md#instalación) e ingresa con tus nuevas credenciales. El asistente permite configurar el negocio, las preferencias y las cuentas iniciales.
+
+### Si ya usaste la demostración
+
+Cambiar de versión o ejecutar `--migrar` conserva los datos existentes. Para empezar desde cero mantén separada tu base anterior, por ejemplo `Gestion360Final`, y elige una base vacía para la instalación. También puedes crear otro administrador en la misma base para comenzar con un espacio vacío.
+
+Para deshabilitar la cuenta de prueba antigua, apunta la conexión a **la base anterior**, comprueba que no se use para operaciones reales y ejecuta `dotnet run --project Gestion360.Api -- --retirar-demo`. Verifica el servidor y la base que aparecen antes de escribir `RETIRAR`. El comando comprueba el identificador, el correo, el nombre del negocio y el RUC originales. Archiva el acceso y revoca las sesiones de esa cuenta, conservando su historial y los demás administradores. Vuelve a seleccionar la base deseada antes de arrancar la API.
 
 ## Docker Compose para desarrollo
 
@@ -73,21 +79,22 @@ El [Dockerfile](Dockerfile) publica la API .NET 10 en una imagen de ASP.NET Core
 
 Se necesitan Docker con Compose v2, contenedores Linux x86-64, acceso a Microsoft Container Registry y NuGet, y memoria para SQL Server. Usa este entorno con fines de desarrollo y pruebas conforme a la licencia de SQL Server Developer. El servicio SQL declara `ACCEPT_EULA=Y`.
 
-Para una demostración nueva, ejecuta desde el directorio de la solución con Bash y OpenSSL. El bloque crea `.env` solo si todavía no existe. Conserva sus valores mientras utilices los mismos volúmenes.
+Para una instalación nueva, ejecuta desde el directorio de la solución con Bash y OpenSSL. El bloque crea `.env` solo si todavía no existe. Conserva sus valores mientras utilices los mismos volúmenes.
 
 ```bash
 if [ ! -e .env ]; then
   (umask 077
-   printf 'MSSQL_SA_PASSWORD=Db!%s\nAPP_DB_KEY=%s\nJWT_KEY=%s\nINICIALIZAR=--demo\n' \
+   printf 'MSSQL_SA_PASSWORD=Db!%s\nAPP_DB_KEY=%s\nJWT_KEY=%s\n' \
      "$(openssl rand -hex 24)" "$(openssl rand -hex 32)" "$(openssl rand -hex 48)" > .env)
 fi
 docker compose config --quiet
 docker compose up -d --build
 docker compose ps -a
+docker compose run --rm --no-deps api --crear-admin
 docker compose logs -f api
 ```
 
-Los servicios `migrar` y `permisos` terminan con código 0 tras completar su trabajo. Comprueba [salud](http://127.0.0.1:5260/health) y abre [Scalar](http://127.0.0.1:5260/docs). Ejecuta `docker compose down` para detener los servicios conservando los volúmenes de datos, archivos y registros. Para iniciar sin cargar el usuario demo configura `INICIALIZAR=--migrar`. La aplicación conserva los usuarios ya existentes.
+Los servicios `migrar` y `permisos` terminan con código 0 tras completar su trabajo. Comprueba [salud](http://127.0.0.1:5260/health) y abre [Scalar](http://127.0.0.1:5260/docs). Ejecuta `docker compose down` para detener los servicios conservando los volúmenes de datos, archivos y registros. La aplicación conserva los usuarios ya existentes.
 
 [.env.example](.env.example) muestra las variables de Compose. Usa una clave hexadecimal de 48 a 96 caracteres en `APP_DB_KEY`. Cambiar esa variable no altera la contraseña de un inicio de sesión ya creado en SQL Server. Para rotarla actualiza también el inicio de sesión. No publiques `.env`. El puerto de la API y los valores de correo y CORS se pasan mediante `API_PORT`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_REMITENTE` y `CORS_ORIGEN`.
 
@@ -99,7 +106,7 @@ docker build --secret id=sixlabors,src=/ruta/privada/sixlabors.lic \
 docker compose up -d --no-build
 ```
 
-Para producción usa una instancia de SQL Server con licencia apropiada y certificado válido, un origen HTTPS para Angular, secretos independientes, `DOTNET_ENVIRONMENT=Production` y un usuario de migración separado. El Compose de desarrollo confía en el certificado local de SQL Server y activa Development para admitir el comando de demostración.
+Para producción usa una instancia de SQL Server con licencia apropiada y certificado válido, un origen HTTPS para Angular, secretos independientes, `DOTNET_ENVIRONMENT=Production` y un usuario de migración separado. El Compose de desarrollo confía en el certificado local de SQL Server y usa Development.
 
 ## Exportaciones, automatización y registros
 
@@ -146,7 +153,7 @@ GESTION360_TEST_SQLSERVER=1 dotnet test --filter Motor=SqlServer
 dotnet list package --vulnerable --include-transitive
 ```
 
-La prueba nativa usa una base desechable. Aplica migraciones, verifica la carga demo idempotente, registra y anula una venta, comprueba las versiones de SQL Server, verifica el conflicto 409 y exporta el informe financiero. Si la variable está desactivada, xUnit marca la prueba como omitida.
+La prueba nativa usa una base desechable. Aplica migraciones, verifica la carga idempotente de los datos de prueba, registra y anula una venta, comprueba las versiones de SQL Server, verifica el conflicto 409 y exporta el informe financiero. Si la variable está desactivada, xUnit marca la prueba como omitida.
 
 ## Integración Angular
 
@@ -257,12 +264,12 @@ Los listados de avisos y galería aceptan `page`, `pageSize` entre 1 y 100, `sea
 
 ### Archivos privados
 
-Configura `@foto` con la ruta de un PNG, JPEG o WebP y `@producto` con el Id de un producto propio en el archivo HTTP. Para consultar los productos demo desde SQL Server, ejecuta lo siguiente.
+Configura `@foto` con la ruta de un PNG, JPEG o WebP y `@producto` con el Id de un producto propio en el archivo HTTP. Para consultar tus productos desde SQL Server reemplaza el correo y, ejecuta lo siguiente.
 
 ```sql
 SELECT p.Id, p.Sku, p.Nombre
 FROM Producto p JOIN Usuario u ON u.Id = p.UserId
-WHERE u.Correo = 'jesus.rivera@neogear.pe';
+WHERE u.Correo = 'admin@example.com';
 ```
 
 Las subidas de avatar, logo y productos aceptan `multipart/form-data` en el campo `archivo`, con un máximo de 5 MiB, 24 megapíxeles y 12 000 píxeles por lado. ImageSharp identifica el contenido, corrige la orientación y descarta metadatos. El avatar se recorta a 600 × 600. El logo conserva su proporción. La galería genera un original de hasta 1600 px, una mediana de hasta 600 px y una miniatura cuadrada de 150 px.
@@ -282,7 +289,7 @@ El progreso de subida requiere el transporte XHR de Angular. Tras reemplazar un 
 
 ## Operaciones comerciales de la fase 3
 
-La actualización de una base existente requiere `dotnet run --project Gestion360.Api -- --migrar`. La migración `DocumentosComerciales` conserva nombres y la política de IGV en las nuevas ventas. `CreditoDevolucion` registra el importe de la nota de crédito aplicado a la deuda. No es necesario cargar de nuevo la demo.
+La actualización de una base existente requiere `dotnet run --project Gestion360.Api -- --migrar`. La migración `DocumentosComerciales` conserva nombres y la política de IGV en las nuevas ventas. `CreditoDevolucion` registra el importe de la nota de crédito aplicado a la deuda.
 
 | Vista | Rutas relativas a `/api/v1` |
 | --- | --- |
@@ -302,7 +309,7 @@ Productos, categorías, clientes, pedidos y devoluciones también admiten `PATCH
 
 ### Probar las operaciones
 
-En [Gestion360.http](Gestion360.Api/Gestion360.http) inicia sesión, selecciona una venta en efectivo de la demo y consulta su detalle para obtener `cuentaNegocio`. Luego crea categoría, cliente y producto. Las solicitudes de anulación y devolución son alternativas. Prueba la aprobación y el rechazo con solicitudes distintas. Para el Excel, guarda la plantilla, completa los datos y asigna el archivo a `@libro`.
+En [Gestion360.http](Gestion360.Api/Gestion360.http) define `GESTION360_CORREO` y `GESTION360_CLAVE` en el entorno del cliente REST, inicia sesión y ejecuta `cuentasNegocio` para obtener la primera cuenta comercial activa. Crea una desde el frontend si todavía no la tienes. Luego crea categoría, cliente y producto. Las solicitudes de anulación y devolución son alternativas. Prueba la aprobación y el rechazo con solicitudes distintas. Para el Excel, guarda la plantilla, completa los datos y asigna el archivo a `@libro`.
 
 - El SKU se normaliza a mayúsculas y queda reservado al archivar. El stock inicial es la apertura. Los cambios posteriores se registran mediante movimientos firmados con su documento de origen. Una disminución nunca puede dejar stock negativo.
 - El XLSX admite hasta 1000 productos y 5 MiB. Conserva la hoja Productos y las cabeceras. La hoja Referencias enumera nombres de categorías y RUC de proveedores existentes. Usa celdas numéricas y evita fórmulas. Una fila inválida impide la importación completa.
@@ -337,7 +344,7 @@ Proveedores, materias primas y recetas admiten además `PATCH /{id}/archivar`, `
 
 ### Compras, pagos y comprobantes
 
-En [Gestion360.http](Gestion360.Api/Gestion360.http), usa primero `login`, `ventasDemo`, `baseDemo`, `altaCategoria` y `altaProducto`. Mantén activos el producto y la categoría durante el ejemplo. El bloque Abastecimiento crea un proveedor, una materia prima, una compra mixta, un abono, una receta y un lote. Los identificadores de los ejemplos de Scalar son ilustrativos. Sustitúyelos por los de tu sesión.
+En [Gestion360.http](Gestion360.Api/Gestion360.http), usa primero `login`, `cuentasNegocio`, `altaCategoria` y `altaProducto`. Mantén activos el producto y la categoría durante el ejemplo. El bloque Abastecimiento crea un proveedor, una materia prima, una compra mixta, un abono, una receta y un lote. Los identificadores de los ejemplos de Scalar son ilustrativos. Sustitúyelos por los de tu sesión.
 
 - El RUC tiene 11 dígitos y es único por administrador. El comprobante es único por proveedor y administrador, incluso tras una anulación. Cada compra admite de 1 a 200 líneas. Indica `tipo`, uno de `productoId` o `materiaPrimaId`, `cantidad` y `costoUnitario`. Agrupa las unidades de un artículo en una línea. Los productos y los insumos `und` admiten unidades enteras. Las medidas `kg`, `g`, `l` y `m` admiten dos decimales.
 - El importe de cada línea se redondea a céntimos antes de sumar. La compra incorpora las existencias y registra el costo de entrada en el movimiento. El costo de referencia del catálogo se edita de forma independiente. Los cambios de `stock` mediante PUT de materia prima crean un ajuste por conteo físico. Omitir `stock` conserva las existencias actuales.
@@ -396,7 +403,7 @@ Para registrar un comprobante, sube el campo multipart `archivo` con una foto o 
 - La rotación divide las unidades netas vendidas entre las existencias medias de apertura y cierre. Si el denominador es cero se devuelve `null`. El gráfico `margenVsUnidades` contiene todos los productos del filtro. La clasificación ABC ordena por ventas netas positivas y usa la participación acumulada antes de cada artículo. A cubre hasta el 70 %, B hasta el 90 % y C el resto, incluidos los artículos sin venta positiva. La clase se calcula antes de buscar o paginar.
 - Las recomendaciones miran los treinta días anteriores al cierre del periodo o al instante actual. `Reponer` requiere demanda y stock en el mínimo o con cobertura de hasta siete días. `Liquidar` identifica menos de diez ventas y existencias por encima del mínimo y la demanda de treinta días. Las recomendaciones no modifican el stock.
 
-Para probar el bloque Finanzas de [Gestion360.http](Gestion360.Api/Gestion360.http), ejecuta primero `login`, `ventasDemo` y `baseDemo`. La secuencia abre una cuenta, registra un ingreso recurrente, hace el arqueo y detiene la recurrencia. El retiro de ejemplo mueve S/ 25 desde la caja de la demo a una cuenta personal. Las últimas solicitudes revierten el ingreso y archivan los registros de prueba. Los identificadores de Scalar son ilustrativos.
+Para probar el bloque Finanzas de [Gestion360.http](Gestion360.Api/Gestion360.http), ejecuta primero `login` y `cuentasNegocio`. La secuencia abre una cuenta, registra un ingreso recurrente, hace el arqueo y detiene la recurrencia. El retiro de ejemplo mueve S/ 25 desde la cuenta comercial con saldo disponible a una cuenta personal. Las últimas solicitudes revierten el ingreso y archivan los registros de prueba. Los identificadores de Scalar son ilustrativos.
 
 ## Mi día a día de la fase 6
 
@@ -453,7 +460,7 @@ En [Gestion360.http](Gestion360.Api/Gestion360.http), ejecuta `login` y `cuentas
 | --- | --- |
 | Gestion360.Domain | Entidades, enumeraciones y operaciones de stock y saldo. No depende de EF Core. |
 | Gestion360.Application | Identidad del administrador actual, registro de MediatR, validación de solicitudes con FluentValidation y mapeo con Mapster. |
-| Gestion360.Infrastructure | `GestionDbContext`, configuración Fluent API, fábrica de diseño, migraciones y carga demo. |
+| Gestion360.Infrastructure | `GestionDbContext`, configuración Fluent API, fábrica de diseño, migraciones y alta de administradores. |
 | Gestion360.Api | ASP.NET Core, registro de Controllers, JSON camelCase, enums como texto, CORS, estado de salud y comandos de inicialización. |
 | Gestion360.Tests | Pruebas xUnit con FluentAssertions, SQLite en memoria y validación del SQL generado con ScriptDom y pruebas SQL Server mediante Testcontainers. |
 
@@ -462,7 +469,7 @@ En [Gestion360.http](Gestion360.Api/Gestion360.http), ejecuta `login` y `cuentas
 - `SaveChanges` y `SaveChangesAsync` aplican auditoría y convierten eliminaciones rastreadas en archivado. Evita `ExecuteDelete`, escrituras masivas sin seguimiento y SQL directo en los casos de uso, porque eluden estas reglas. `Estado` representa la vigencia del registro y `Situacion` conserva el estado del documento.
 - SQL Server genera `rowversion`. Las fechas de eventos deben llegar en UTC y se recuperan como UTC. Los meses contables se calculan en `America/Lima`. Los importes se almacenan como `decimal(18,2)`.
 - Las cantidades del historial de inventario llevan signo. En caja, el monto es positivo y el tipo indica ingreso o egreso. Las existencias y saldos iniciales constituyen el punto de partida de la conciliación.
-- Las ventas demo incluyen IGV. La base se obtiene dividiendo el total descontado por 1,18, redondeando a dos decimales. La diferencia es el impuesto. Los cobros conservan la cuenta y el método por documento.
+- Cuando el precio incluye IGV, el total ya contiene el impuesto. La base se obtiene dividiendo el total descontado por 1,18, redondeando a dos decimales. La diferencia es el impuesto. Los cobros conservan la cuenta y el método por documento.
 - El escenario incluye 8 categorías, 12 clientes, 6 proveedores, 5 materias primas, 4 recetas, 4 lotes, 10 compras, pagos y devoluciones, además del catálogo y las ventas. Incluye seis meses de finanzas personales contando el mes en curso. Los gastos hormiga desglosan consumos ya contemplados en los gastos.
 
 ## Esquema entidad-relación

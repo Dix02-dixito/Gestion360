@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 using FluentAssertions;
 using Gestion360.Application.Acceso;
 using Gestion360.Domain;
-using Gestion360.Infrastructure.Seed;
+using Gestion360.Tests.DatosPrueba;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gestion360.Tests;

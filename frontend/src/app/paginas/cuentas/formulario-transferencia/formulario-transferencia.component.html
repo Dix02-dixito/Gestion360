@@ -1,0 +1,19 @@
+<form class="pila" [formGroup]="formulario" (ngSubmit)="guardar()">
+  <g-formulario-dinamico [campos]="campos()" [formulario]="formulario" />
+  @if (proyeccion(); as p) {
+    @if (p.tipo !== 'Interna') {
+      <g-alerta tono="aviso">{{ p.nombre }} · Esta operación se reflejará en ambos espacios.</g-alerta>
+    }
+    <g-lista-detalle [datos]="p.detalle" />
+  }
+  @if (accion.error()) {
+    <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+  }
+  @if (accion.conflicto()) {
+    <g-boton (click)="recargar.emit()">Actualizar saldos</g-boton>
+  } @else {
+    <g-boton tipo="submit" [icono]="icono" [deshabilitado]="confirmando()" [cargando]="accion.ocupada()"
+      >Transferir</g-boton
+    >
+  }
+</form>

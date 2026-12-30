@@ -1,0 +1,27 @@
+<g-panel-lateral [titulo]="cuenta.nombre" subtitulo="Detalle de cuenta">
+  @if (consulta.datos(); as c) {
+    <div class="pila">
+      <g-insignia-estado [estado]="c.estado" />
+      <g-lista-detalle [datos]="detalle()" />
+      <h2>Movimientos de la cuenta</h2>
+      <g-tabla-datos
+        [clave]="'movimientos-' + c.id"
+        [titulo]="'Movimientos de ' + c.nombre"
+        [columnas]="columnas"
+        [filtros]="filtros"
+        [fuente]="listar"
+        [exportar]="exportar"
+        [clicable]="false"
+        [tamano]="6"
+      />
+    </div>
+  } @else {
+    <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+  }
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">Cerrar</g-boton>
+  <ng-container pie>
+    @if (consulta.datos(); as c) {
+      <g-boton (click)="capa.cerrar(c)">Editar cuenta</g-boton>
+    }
+  </ng-container>
+</g-panel-lateral>

@@ -1,0 +1,45 @@
+<g-encabezado-pagina
+  titulo="Transferencias"
+  subtitulo="Mueve dinero entre tus cuentas sin modificar tu patrimonio total."
+  ><a acciones class="boton secundario" routerLink="/cuentas">Cuentas y saldos</a></g-encabezado-pagina
+>
+@if (consulta.datos()) {
+  <div class="pila">
+    <div class="rejilla-doble">
+      <g-tarjeta titulo="Nueva transferencia">
+        @if (activas().length >= 2) {
+          <g-formulario-transferencia [cuentas]="activas()" (recargar)="consulta.recargar()" />
+        } @else {
+          <g-estado-vacio
+            titulo="Necesitas dos cuentas activas"
+            texto="Crea una cuenta de origen y otra de destino."
+            ><a class="boton" routerLink="/cuentas">Gestionar cuentas</a></g-estado-vacio
+          >
+        }
+      </g-tarjeta>
+      <g-tarjeta titulo="Saldos disponibles"
+        ><div class="saldos">
+          @for (c of saldos(); track c.id) {
+            <g-elemento-lista [titulo]="c.titulo" [subtitulo]="c.subtitulo" [valor]="c.saldo" />
+          } @empty {
+            <p class="detalle">Sin cuentas activas.</p>
+          }
+        </div></g-tarjeta
+      >
+    </div>
+    <g-tarjeta titulo="Historial de transferencias">
+      <g-tabla-datos
+        titulo="Transferencias"
+        clave="transferencias"
+        buscar="Buscar por concepto o cuenta…"
+        [fuente]="listar"
+        [columnas]="columnas"
+        [filtros]="filtros()"
+        [exportar]="exportar"
+        (seleccionar)="ver($event)"
+      />
+    </g-tarjeta>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

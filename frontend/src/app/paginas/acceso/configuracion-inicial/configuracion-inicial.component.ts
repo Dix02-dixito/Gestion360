@@ -43,7 +43,7 @@ const identidad: Campo[] = [
     etiqueta: 'Nombre del negocio',
     obligatorio: true,
     maximoCaracteres: 240,
-    ejemplo: 'Ej. NeoGear Perú',
+    ejemplo: 'Ej. Mi tienda',
     ancho: 'mitad',
   },
   {

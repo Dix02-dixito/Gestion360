@@ -34,6 +34,7 @@ export class CampoFormularioComponent {
     if (control.hasError('maxlength'))
       return 'Usa hasta ' + control.getError('maxlength').requiredLength + ' caracteres.';
     if (control.hasError('futura')) return 'La fecha no puede ser futura.';
+    if (control.hasError('mismaCuenta')) return 'Elige una cuenta distinta de la de origen.';
     if (control.hasError('saldo')) return 'Saldo insuficiente en la cuenta de origen.';
     if (control.hasError('contrasena')) return 'Usa al menos 8 caracteres con letras y números.';
     return 'Revisa el valor ingresado.';

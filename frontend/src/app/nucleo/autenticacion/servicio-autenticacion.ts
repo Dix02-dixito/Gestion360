@@ -134,10 +134,10 @@ export class ServicioAutenticacion {
     this.avisos.mostrar('Tu sesión terminó. Vuelve a iniciar sesión.', 'peligro');
     void this.router.navigateByUrl('/iniciar-sesion', { replaceUrl: true });
   }
-  salir() {
+  salir(destino: '/iniciar-sesion' | '/recuperar-contrasena' = '/iniciar-sesion') {
     const refreshToken = this.sesion()?.refreshToken;
     this.limpiar();
-    void this.router.navigateByUrl('/iniciar-sesion', { replaceUrl: true });
+    void this.router.navigateByUrl(destino, { replaceUrl: true });
     if (refreshToken)
       this.api
         .authSalir({ salir: { refreshToken } })

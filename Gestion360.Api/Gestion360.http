@@ -1,14 +1,14 @@
 @host = http://127.0.0.1:5260
 @base = {{host}}/api/v1
-@correo = jesus.rivera@neogear.pe
-@clave = Demo2026!
+@correo = {{$processEnv GESTION360_CORREO}}
+@clave = {{$processEnv GESTION360_CLAVE}}
 @token = {{login.response.body.$.accessToken}}
 @refresh = {{login.response.body.$.refreshToken}}
 @foto = ./ejemplo.png
 @producto = 00000000-0000-0000-0000-000000000000
 @codigo = 000000
 @libro = ./Productos.xlsx
-@cuentaNegocio = {{baseDemo.response.body.$.cobros[0].cuentaId}}
+@cuentaNegocio = {{cuentasNegocio.response.body.$.items[0].id}}
 @idCategoria = {{altaCategoria.response.body.$.id}}
 @idCliente = {{altaCliente.response.body.$.id}}
 @idProducto = {{altaProducto.response.body.$.id}}
@@ -53,7 +53,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "nombre": "Jesús Rivera",
+  "nombre": "Administrador",
   "correo": "{{correo}}",
   "telefono": "999000360",
   "rowVersion": "{{perfil.response.body.$.rowVersion}}"
@@ -104,7 +104,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "nombre":"NeoGear Perú",
+  "nombre":"Mi tienda",
   "ruc":"20601234565",
   "rubro":"Periféricos gamer y moda DTF",
   "telefono":"999000360",
@@ -236,14 +236,9 @@ Content-Type: application/json
   "nuevaPassword":"Restablecida2026!"
 }
 
-### Comercio · Seleccionar una venta de la demo para identificar la cuenta de caja
-# @name ventasDemo
-GET {{base}}/ventas?estado=Pagada&metodo=Efectivo&page=1&pageSize=10
-Authorization: Bearer {{token}}
-
-### Consultar los cobros de la venta demo
-# @name baseDemo
-GET {{base}}/ventas/{{ventasDemo.response.body.$.items[0].id}}
+### Comercio · Elegir una cuenta comercial activa
+# @name cuentasNegocio
+GET {{base}}/cuentas?espacio=Negocio&estado=Activo&page=1&pageSize=10
 Authorization: Bearer {{token}}
 
 ### Dashboard del negocio
@@ -435,6 +430,14 @@ Content-Type: application/json
   "documentoId": "{{idVenta}}",
   "monto": 48
 }
+
+### Listar ventas del periodo
+GET {{base}}/ventas?periodo=mes-actual&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Consultar la venta registrada
+GET {{base}}/ventas/{{idVenta}}
+Authorization: Bearer {{token}}
 
 ### Descargar comprobante PDF
 GET {{base}}/ventas/{{idVenta}}/comprobante
@@ -754,7 +757,7 @@ Content-Type: application/pdf
 GET {{base}}/cuentas-por-pagar?proveedorId={{idProveedor}}&search=F002-45123&estado=Pendiente&page=1&pageSize=10
 Authorization: Bearer {{token}}
 
-### Abono desde la cuenta comercial de la demo
+### Abono desde la cuenta comercial
 POST {{base}}/pagos-proveedor
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -844,7 +847,7 @@ Content-Type: application/json
 {
   "recetaId": "{{idReceta}}",
   "numeroLotes": 2,
-  "responsable": "Jesús Rivera"
+  "responsable": "Administrador"
 }
 
 ### Consultar rendimiento y consumos
@@ -900,7 +903,7 @@ Authorization: Bearer {{token}}
 DELETE {{base}}/proveedores/{{idProveedor}}
 Authorization: Bearer {{token}}
 
-### Finanzas · Elegir una cuenta personal activa de la demo
+### Finanzas · Elegir una cuenta personal activa
 # @name cuentasPersonales
 GET {{base}}/cuentas?espacio=Personal&estado=Activo&page=1&pageSize=10&sortBy=nombre
 Authorization: Bearer {{token}}
@@ -1027,7 +1030,7 @@ Authorization: Bearer {{token}}
 PATCH {{base}}/finanzas/movimientos/{{idMovimiento}}/detener-recurrencia
 Authorization: Bearer {{token}}
 
-### Retiro del propietario · Ejecuta ventasDemo y baseDemo antes de esta solicitud
+### Retiro del propietario · Ejecuta cuentasNegocio antes de esta solicitud
 # @name transferir
 POST {{base}}/transferencias
 Authorization: Bearer {{token}}

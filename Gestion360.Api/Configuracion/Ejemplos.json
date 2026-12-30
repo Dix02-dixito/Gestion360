@@ -17,12 +17,12 @@
   },
   "Auth_SolicitarCodigo": {
     "solicitud": {
-      "correo": "jesus.rivera@neogear.pe"
+      "correo": "admin@example.com"
     }
   },
   "Auth_VerificarCodigo": {
     "solicitud": {
-      "correo": "jesus.rivera@neogear.pe",
+      "correo": "admin@example.com",
       "codigo": "042139"
     },
     "respuesta": {
@@ -32,7 +32,7 @@
   },
   "Auth_RestablecerPassword": {
     "solicitud": {
-      "correo": "jesus.rivera@neogear.pe",
+      "correo": "admin@example.com",
       "tokenRestablecimiento": "permiso-de-ejemplo",
       "nuevaPassword": "Prueba2026!"
     }
@@ -1112,7 +1112,7 @@
           "receta": "Estampado Polera DTF Arcade L",
           "productoId": "ee7afa61-0bc9-4741-8fab-69c0c10dd9f2",
           "producto": "Polera DTF Arcade L",
-          "responsable": "Jesús Rivera",
+          "responsable": "Administrador",
           "fecha": "2026-10-15T02:26:35.0640487Z",
           "numeroLotes": 1,
           "unidadesPlanificadas": 10,
@@ -1137,7 +1137,7 @@
       "receta": "Estampado Polera DTF Arcade L",
       "productoId": "ee7afa61-0bc9-4741-8fab-69c0c10dd9f2",
       "producto": "Polera DTF Arcade L",
-      "responsable": "Jesús Rivera",
+      "responsable": "Administrador",
       "fecha": "2026-10-15T02:26:35.0640487Z",
       "numeroLotes": 1,
       "unidadesPlanificadas": 10,
@@ -1742,12 +1742,12 @@
   "Negocio_Obtener": {
     "respuesta": {
       "id": "d1b1b7a3-b9b9-4b25-a2e9-38f3f9d2d258",
-      "nombre": "NeoGear Perú",
+      "nombre": "Mi tienda",
       "ruc": "20601234565",
       "rubro": "Periféricos gamer y moda DTF",
       "telefono": "999000360",
       "direccion": "C.C. Compuplaza, Av. Garcilaso de la Vega 1348, Lima",
-      "correo": "jesus.rivera@neogear.pe",
+      "correo": "admin@example.com",
       "moneda": "PEN",
       "stockMinimoPorDefecto": 5,
       "preciosConIgv": true,
@@ -1760,12 +1760,12 @@
   },
   "Negocio_Guardar": {
     "solicitud": {
-      "nombre": "NeoGear Perú",
+      "nombre": "Mi tienda",
       "ruc": "20601234565",
       "rubro": "Periféricos gamer y moda DTF",
       "telefono": "999000360",
       "direccion": "C.C. Compuplaza, Av. Garcilaso de la Vega 1348, Lima",
-      "correo": "jesus.rivera@neogear.pe",
+      "correo": "admin@example.com",
       "moneda": "PEN",
       "stockMinimoPorDefecto": 5,
       "preciosConIgv": true,
@@ -1776,12 +1776,12 @@
     },
     "respuesta": {
       "id": "872b5d42-9ec1-4739-bd60-58f640da4abb",
-      "nombre": "NeoGear Perú",
+      "nombre": "Mi tienda",
       "ruc": "20601234565",
       "rubro": "Periféricos gamer y moda DTF",
       "telefono": "999000360",
       "direccion": "C.C. Compuplaza, Av. Garcilaso de la Vega 1348, Lima",
-      "correo": "jesus.rivera@neogear.pe",
+      "correo": "admin@example.com",
       "moneda": "PEN",
       "stockMinimoPorDefecto": 5,
       "preciosConIgv": true,
@@ -2325,8 +2325,8 @@
   "Perfil_Obtener": {
     "respuesta": {
       "id": "30cd8d95-4280-400b-9913-5e528515e360",
-      "nombre": "Jesús Rivera",
-      "correo": "jesus.rivera@neogear.pe",
+      "nombre": "Administrador",
+      "correo": "admin@example.com",
       "telefono": "999000360",
       "rol": "Administrador",
       "avatarId": null,
@@ -2342,15 +2342,15 @@
   },
   "Perfil_Actualizar": {
     "solicitud": {
-      "nombre": "Jesús Rivera",
-      "correo": "jesus.rivera@neogear.pe",
+      "nombre": "Administrador",
+      "correo": "admin@example.com",
       "telefono": "999000360",
       "rowVersion": "HA5RsUqbT0uKwHWI86ERTQ=="
     },
     "respuesta": {
       "id": "30cd8d95-4280-400b-9913-5e528515e360",
-      "nombre": "Jesús Rivera",
-      "correo": "jesus.rivera@neogear.pe",
+      "nombre": "Administrador",
+      "correo": "admin@example.com",
       "telefono": "999000360",
       "rol": "Administrador",
       "avatarId": null,
@@ -2382,7 +2382,7 @@
   },
   "Perfil_Password": {
     "solicitud": {
-      "passwordActual": "Demo2026!",
+      "passwordActual": "tu-contraseña",
       "nuevaPassword": "Prueba2026!"
     }
   },

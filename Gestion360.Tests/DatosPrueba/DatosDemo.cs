@@ -5,7 +5,7 @@ using Gestion360.Infrastructure.Persistencia;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace Gestion360.Infrastructure.Seed;
+namespace Gestion360.Tests.DatosPrueba;
 
 public static class DatosDemo
 {

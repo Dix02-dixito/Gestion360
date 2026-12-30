@@ -1,0 +1,33 @@
+button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 6px;
+  text-align: left;
+  color: var(--texto-2);
+  font-weight: 500;
+  border-radius: 9px;
+  background: transparent;
+  border: 0;
+}
+button:hover {
+  background: var(--borde-2);
+  color: var(--acento);
+}
+.mono {
+  font-size: 12px;
+  color: var(--acento);
+  background: var(--acento-suave);
+  border-radius: 8px;
+  padding: 5px 7px;
+  font-weight: 600;
+}
+svg {
+  color: var(--acento);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+g-tarjeta {
+  align-self: start;
+}
