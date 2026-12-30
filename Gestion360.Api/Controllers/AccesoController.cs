@@ -1,3 +1,4 @@
+using Gestion360.Api.Configuracion;
 using Gestion360.Application.Acceso;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -13,7 +14,7 @@ namespace Gestion360.Api.Controllers;
 public sealed class AuthController(ISender bus) : ControllerBase
 {
     /// <summary>Inicia sesión y entrega un JWT de 15 minutos y un refresh token de 7 días.</summary>
-    [HttpPost("login"), EnableRateLimiting("acceso")]
+    [HttpPost("login"), EnableRateLimiting("red-compartida"), ServiceFilter<LimitePorCorreo>]
     [ProducesResponseType<SesionDto>(200), ProducesResponseType<ProblemDetails>(401), ProducesResponseType<ProblemDetails>(423)]
     public Task<SesionDto> Login(Login solicitud, CancellationToken ct) => bus.Send(solicitud, ct);
 

@@ -8,6 +8,7 @@
 .env.*
 !.env.example
 appsettings.*.local.json
+/Gestion360.Api/appsettings.Development.json
 wwwroot/uploads/
 logs/
 TestResults/

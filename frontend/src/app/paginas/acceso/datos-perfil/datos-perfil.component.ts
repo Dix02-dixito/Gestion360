@@ -4,9 +4,6 @@ import { LucideDownload, LucideFileSpreadsheet, LucideTrash2, LucideUpload } fro
 import { ProductosService } from '@app/nucleo/api/api/productos.service';
 import { ExportacionesService } from '@app/nucleo/api/api/exportaciones.service';
 import { ServicioAutenticacion } from '@app/nucleo/autenticacion/servicio-autenticacion';
-import { EstadoTablas } from '@app/nucleo/estado/estado-tablas';
-import { EstadoPeriodo } from '@app/nucleo/estado/estado-periodo';
-import { EstadoEspacio } from '@app/nucleo/estado/estado-espacio';
 import { ServicioModal } from '@app/nucleo/servicios/servicio-modal';
 import { ServicioNotificacionesToast } from '@app/nucleo/servicios/servicio-notificaciones-toast';
 import { Accion } from '@app/nucleo/utilidades/accion';
@@ -25,9 +22,6 @@ export class DatosPerfilComponent {
   private readonly productos = inject(ProductosService);
   private readonly exportar = inject(ExportacionesService);
   private readonly acceso = inject(ServicioAutenticacion);
-  private readonly tablas = inject(EstadoTablas);
-  private readonly periodo = inject(EstadoPeriodo);
-  private readonly espacio = inject(EstadoEspacio);
   private readonly modal = inject(ServicioModal);
   private readonly avisos = inject(ServicioNotificacionesToast);
   private readonly destruir = inject(DestroyRef);
@@ -96,9 +90,6 @@ export class DatosPerfilComponent {
       this.destruir.destroyed
     )
       return;
-    this.tablas.limpiar();
-    this.periodo.seleccionado.set(this.periodo.opciones[0]);
-    this.espacio.restablecer();
     localStorage.removeItem('gestion360.plegado');
     this.acceso.salir();
     this.avisos.mostrar('Se borraron los datos locales de Gestión360.');

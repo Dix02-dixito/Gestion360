@@ -1,3 +1,6 @@
+import { EstadoTablas } from '../estado/estado-tablas';
+import { EstadoPeriodo } from '../estado/estado-periodo';
+import { EstadoEspacio } from '../estado/estado-espacio';
 import {
   HttpClient,
   HttpContext,
@@ -70,6 +73,26 @@ describe('Autenticación de Gestión360', () => {
     iniciar(true);
     expect(sessionStorage.length).toBe(0);
     expect(localStorage.length).toBe(1);
+  });
+  it('descarta filtros, periodo y avisos del titular anterior al caducar en un equipo compartido', () => {
+    iniciar();
+    const tablas = TestBed.inject(EstadoTablas);
+    const periodo = TestBed.inject(EstadoPeriodo);
+    const espacio = TestBed.inject(EstadoEspacio);
+    const avisos = TestBed.inject(ServicioNotificacionesToast);
+    tablas.guardar('cuentas', { search: 'Cuenta de Ana', page: 2, pageSize: 12, filtros: {} });
+    periodo.seleccionado.set(periodo.opciones[2]);
+    espacio.activar('personal');
+    avisos.mostrar('Saldo de Ana');
+    acceso.caducar(acceso.id()!);
+    expect(tablas.obtener('cuentas')).toBeUndefined();
+    expect(periodo.seleccionado()).toBe(periodo.opciones[0]);
+    expect(espacio.actual()).toBe('negocio');
+    expect(avisos.avisos().map((a) => a.mensaje)).toEqual([
+      'Tu sesión terminó. Vuelve a iniciar sesión.',
+    ]);
+    iniciar();
+    expect(avisos.avisos()).toEqual([]);
   });
   it('excluye otras rutas y orígenes del envío del JWT', () => {
     iniciar();

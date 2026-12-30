@@ -67,7 +67,10 @@ describe('Acceso y configuración', () => {
     sessionStorage.clear();
   });
   it('prioriza el asistente y conserva el destino de un enlace interno después de entrar', () => {
-    expect(destinoInicial(false, 'Personal', '/perfil')).toBe('/configuracion-inicial');
+    expect(destinoInicial(false, null, '/perfil')).toBe('/configuracion-inicial');
+    expect(destinoInicial(false, 'Personal', '/negocio/panel')).toBe('/configuracion-inicial');
+    expect(destinoInicial(false, 'Personal', '/perfil')).toBe('/perfil');
+    expect(destinoInicial(false, 'Personal', null)).toBe('/personal/panel');
     expect(destinoInicial(true, 'Negocio', '/personal/calendario?mes=4')).toBe(
       '/personal/calendario?mes=4',
     );
@@ -76,6 +79,21 @@ describe('Acceso y configuración', () => {
   it('descarta direcciones externas y no vuelve recursivamente al inicio', () => {
     for (const ruta of ['//externo.example', 'https://externo.example', '/inicio', '/negocio-falso'])
       expect(destinoInicial(true, 'Personal', ruta)).toBe('/personal/panel');
+  });
+  it('guarda el inicio personal sin registrar un negocio ni un RUC', () => {
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const pagina = TestBed.createComponent(ConfiguracionInicialComponent).componentInstance;
+    http
+      .expectOne(raiz + 'negocio/setup-status')
+      .flush({ pasoCompletado: 0, completo: false, siguientePaso: 1 });
+    pagina.usarPersonal();
+    http.expectOne(raiz + 'perfil').flush(administrador);
+    const guardar = http.expectOne(raiz + 'perfil/preferencias');
+    expect(guardar.request.body).toEqual({ espacioInicial: 'Personal', rowVersion: 'a1' });
+    expect(navegar).not.toHaveBeenCalled();
+    guardar.flush({ ...administrador.preferencias, espacioInicial: 'Personal' });
+    http.expectNone(raiz + 'negocio');
+    expect(navegar).toHaveBeenCalledWith('/personal/panel', { replaceUrl: true });
   });
   it('crea el negocio sin solicitar un registro inexistente y comprueba los once dígitos del RUC', () => {
     const vista = TestBed.createComponent(ConfiguracionInicialComponent);

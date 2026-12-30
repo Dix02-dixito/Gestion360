@@ -8,7 +8,6 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, fromEvent, map } from 'rxjs';
 import { ServicioModal } from '@app/nucleo/servicios/servicio-modal';
 import { LucideLogOut } from '@lucide/angular';
-import { EstadoTablas } from '@app/nucleo/estado/estado-tablas';
 import { ServicioAutenticacion } from '@app/nucleo/autenticacion/servicio-autenticacion';
 import { EstadoEspacio } from '@app/nucleo/estado/estado-espacio';
 import { BarraSuperiorComponent } from '../barra-superior/barra-superior.component';
@@ -29,7 +28,6 @@ import { MenuLateralComponent } from '../menu-lateral/menu-lateral.component';
 export class EstructuraPrincipalComponent {
   private readonly acceso = inject(ServicioAutenticacion);
   private readonly modal = inject(ServicioModal);
-  private readonly tablas = inject(EstadoTablas);
   private readonly pantalla = matchMedia('(max-width: 960px)');
   readonly movil = toSignal(
     fromEvent<MediaQueryListEvent>(this.pantalla, 'change').pipe(map((e) => e.matches)),
@@ -64,7 +62,6 @@ export class EstructuraPrincipalComponent {
         confirmar: 'Cerrar sesión',
       })
     ) {
-      this.tablas.limpiar();
       this.acceso.salir();
     }
   }

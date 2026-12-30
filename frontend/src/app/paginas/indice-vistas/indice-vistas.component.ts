@@ -7,7 +7,6 @@ import { Component, ChangeDetectionStrategy, computed, inject, signal } from '@a
 import { Router } from '@angular/router';
 import { LucideChevronRight } from '@lucide/angular';
 import { ServicioAutenticacion } from '@app/nucleo/autenticacion/servicio-autenticacion';
-import { EstadoTablas } from '@app/nucleo/estado/estado-tablas';
 import { ServicioModal } from '@app/nucleo/servicios/servicio-modal';
 import { modulos, Vista } from './modulos';
 import { ElegirRegistroComponent } from './elegir-registro/elegir-registro.component';
@@ -30,7 +29,6 @@ export class IndiceVistasComponent {
   private readonly router = inject(Router);
   private readonly modal = inject(ServicioModal);
   private readonly acceso = inject(ServicioAutenticacion);
-  private readonly tablas = inject(EstadoTablas);
   readonly flecha = LucideChevronRight;
   readonly buscar = signal('');
   readonly grupos = computed(() => {
@@ -56,7 +54,6 @@ export class IndiceVistasComponent {
           peligro: true,
         })
       ) {
-        this.tablas.limpiar();
         this.acceso.salir(ruta);
       }
       return;

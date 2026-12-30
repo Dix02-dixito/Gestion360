@@ -1,3 +1,4 @@
+import { PerfilService } from '@app/nucleo/api/api/perfil.service';
 import {
   Component,
   ChangeDetectionStrategy,
@@ -129,6 +130,8 @@ const opciones: Campo[] = [
 })
 export class ConfiguracionInicialComponent {
   private readonly api = inject(NegocioService);
+  private readonly perfil = inject(PerfilService);
+  readonly inicioPersonal = new Accion();
   private readonly cuentas = inject(CuentasService);
   private readonly router = inject(Router);
   private readonly modal = inject(ServicioModal);
@@ -149,7 +152,11 @@ export class ConfiguracionInicialComponent {
   readonly actual = computed(() => (this.paso() === 0 ? this.datos : this.preferencias));
   readonly campos = computed(() => (this.paso() === 0 ? identidad : opciones));
   readonly ocupado = computed(
-    () => this.guardado.ocupada() || this.recargaLogo.ocupada() || !!this.imagen()?.ocupado(),
+    () =>
+      this.inicioPersonal.ocupada() ||
+      this.guardado.ocupada() ||
+      this.recargaLogo.ocupada() ||
+      !!this.imagen()?.ocupado(),
   );
   readonly columnas: ColumnaTabla<CuentaDto>[] = [
     { clave: 'nombre', titulo: 'Cuenta', ordenable: true },
@@ -166,6 +173,22 @@ export class ConfiguracionInicialComponent {
     this.cuentas.cuentasListar({ page, pageSize, sortBy, sortDir, search, estado: 'Activo' });
   constructor() {
     this.cargar();
+  }
+  usarPersonal() {
+    if (this.ocupado() || this.negocio()) return;
+    this.inicioPersonal.ejecutar(
+      this.perfil.perfilObtener().pipe(
+        switchMap(({ preferencias }) =>
+          this.perfil.perfilPreferencias({
+            editarPreferencias: {
+              espacioInicial: 'Personal',
+              rowVersion: preferencias.rowVersion,
+            },
+          }),
+        ),
+      ),
+      () => void this.router.navigateByUrl('/personal/panel', { replaceUrl: true }),
+    );
   }
   cargar() {
     this.guardado.limpiar();

@@ -10,7 +10,8 @@ export function destinoInicial(
   espacio: Espacio | null | undefined,
   volver: string | null,
 ) {
-  if (!completo) return '/configuracion-inicial';
+  if (!completo && (espacio !== 'Personal' || volver?.startsWith('/negocio/')))
+    return '/configuracion-inicial';
   if (
     volver &&
     !volver.includes('\\') &&

@@ -6,6 +6,25 @@
   <g-estado-consulta [fallo]="!!consulta.error()" (reintentar)="cargar()" />
 } @else {
   <div class="asistente">
+    @if (!negocio() && paso() === 0) {
+      <section class="uso-personal" aria-label="Finanzas personales">
+        <div>
+          <strong>¿Solo quieres organizar tus finanzas personales?</strong>
+          <p>Puedes empezar sin RUC y configurar tu negocio más adelante.</p>
+        </div>
+        <g-boton
+          variante="secundario"
+          [deshabilitado]="ocupado()"
+          [cargando]="inicioPersonal.ocupada()"
+          (click)="usarPersonal()"
+        >
+          Usar Mi día a día
+        </g-boton>
+      </section>
+      @if (inicioPersonal.error()) {
+        <p class="error" role="alert">{{ inicioPersonal.error() }}</p>
+      }
+    }
     <g-pasos [nombres]="pasos" [actual]="paso()" />
     @if (paso() < 2) {
       <div class="campos-paso" [class.con-logo]="paso() === 1">

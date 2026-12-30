@@ -46,3 +46,21 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.uso-personal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--personal-suave);
+  border-radius: var(--radio);
+  padding: 16px 20px;
+  strong {
+    color: var(--personal);
+  }
+  p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--texto-2);
+  }
+}

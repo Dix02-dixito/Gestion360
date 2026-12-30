@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.RegularExpressions;
 using FluentAssertions;
 using Gestion360.Application;
 using Gestion360.Domain;
@@ -34,6 +35,33 @@ public sealed class SqlServerTests
             builder.UseSetting("Hangfire:Activo", "false");
             builder.UseSetting("Logs:Archivo", "false");
         }
+    }
+
+    [SqlServerFact]
+    [Trait("Motor", "SqlServer")]
+    public async Task SqlServer_InstalacionLimpiaYDosTitularesIndependientes()
+    {
+        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await sql.StartAsync();
+        var script = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "Gestion360-Limpia.sql"));
+        // Solo se ejecuta sobre el contenedor de esta prueba. USE debe persistir entre lotes.
+        await using (var servidor = new SqlConnection(sql.GetConnectionString()))
+        {
+            await servidor.OpenAsync();
+            foreach (var lote in Regex.Split(script, @"(?im)^[ \t]*GO[ \t]*\r?$").Where(s => !string.IsNullOrWhiteSpace(s)))
+            {
+                using var comando = new SqlCommand(lote, servidor) { CommandTimeout = 90 };
+                await comando.ExecuteNonQueryAsync();
+            }
+        }
+        var conexion = new SqlConnectionStringBuilder(sql.GetConnectionString()) { InitialCatalog = "Gestion360" };
+        await using var api = new Servidor(conexion.ConnectionString);
+        await using var scope = api.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<GestionDbContext>();
+        (await db.Database.GetPendingMigrationsAsync()).Should().BeEmpty();
+        (await db.Set<Usuario>().IgnoreQueryFilters().AnyAsync()).Should().BeFalse();
+        await MultiusuarioTests.ComprobarAislamiento(api);
+        (await db.Set<Usuario>().IgnoreQueryFilters().CountAsync()).Should().Be(2);
     }
 
     [SqlServerFact]

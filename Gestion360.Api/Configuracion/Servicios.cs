@@ -69,25 +69,29 @@ internal static class Servicios
             };
         });
         services.AddAuthorization();
+        services.AddSingleton<LimitePorCorreo>();
         services.AddRateLimiter(options =>
         {
             options.RejectionStatusCode = 429;
-            options.AddPolicy("acceso", contexto =>
+            // El límite de red se aplica antes de leer la solicitud y limita las particiones por correo.
+            void LimitarRed(string politica, int limite) => options.AddPolicy(politica, contexto =>
             {
                 var llave = $"{contexto.Connection.RemoteIpAddress}:{contexto.GetEndpoint()?.DisplayName}";
                 return RateLimitPartition.GetFixedWindowLimiter(llave, _ => new FixedWindowRateLimiterOptions
                 {
-                    PermitLimit = 5,
+                    PermitLimit = limite,
                     Window = TimeSpan.FromMinutes(15),
                     QueueLimit = 0
                 });
             });
+            LimitarRed("acceso", 5);
+            LimitarRed("red-compartida", 30);
             options.OnRejected = async (contexto, _) =>
             {
                 var http = contexto.HttpContext;
                 if (contexto.Lease.TryGetMetadata(MetadataName.RetryAfter, out var espera))
                     http.Response.Headers.RetryAfter = Math.Ceiling(espera.TotalSeconds).ToString();
-                await Problemas.Responder(http, 429, "Se alcanzó el límite de 5 intentos en 15 minutos.");
+                await Problemas.Responder(http, 429, "Se alcanzó el límite de solicitudes de esta red. Vuelve a intentarlo más tarde.");
             };
         });
     }

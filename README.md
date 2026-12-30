@@ -67,6 +67,24 @@ El comando `--crear-admin` pide el nombre y el correo. Luego solicita la contras
 
 Comprueba [salud de la API](http://127.0.0.1:5260/health). Devuelve 200 si EF Core puede conectarse y 503 si falla. En otra terminal inicia el [frontend](frontend/README.md#instalación) e ingresa con tus nuevas credenciales. El asistente permite configurar el negocio, las preferencias y las cuentas iniciales.
 
+### Uso con familiares y amigos
+
+Una sola instalación y una sola base de datos permiten varios administradores. Cada persona tiene su propia información. El rol Administrador da acceso al negocio y a las finanzas del titular de esa cuenta. No existe una vista de otros titulares, un negocio compartido ni transferencias entre usuarios. Quien administra SQL Server o los respaldos de la instalación tiene acceso técnico a los datos y debe protegerlos.
+
+1. Con la conexión de la API ya configurada, ejecuta una vez por persona desde la raíz del proyecto. Usa una dirección de correo diferente en cada alta.
+
+   ```powershell
+   dotnet run --project Gestion360.Api -- --crear-admin
+   ```
+
+   Si usas Compose, ejecuta `docker compose run --rm --no-deps api --crear-admin` con los servicios ya iniciados. No vuelvas a instalar el esquema. Cada alta crea una cuenta independiente con saldos a cero y no modifica las demás.
+
+2. Cada titular inicia sesión con su correo. Si le asignaste una contraseña temporal, pídele que la cambie en **Perfil → Seguridad**. La recuperación por correo requiere SMTP. Para un dispositivo compartido desmarca **Recordarme** y usa **Cerrar sesión** antes de cambiar de titular.
+
+3. Para controlar solo los ingresos y gastos personales, elige **Usar Mi día a día** al entrar y crea la primera cuenta personal en **Cuentas y saldos**. La elección se guarda por usuario. Puedes configurar tu negocio después desde **Configuración del negocio**. Completar el asistente comercial sí requiere un RUC de once dígitos.
+
+4. Para entrar desde otros dispositivos usa una dirección HTTPS accesible en tu red privada, con Angular y la API en el mismo origen. `localhost` siempre se refiere al dispositivo que está navegando. No compartas la cadena de conexión ni publiques SQL Server o los servidores de desarrollo. Conserva copias de seguridad de la base y los archivos subidos.
+
 ### Si ya usaste la demostración
 
 Cambiar de versión o ejecutar `--migrar` conserva los datos existentes. Para empezar desde cero mantén separada tu base anterior, por ejemplo `Gestion360Final`, y elige una base vacía para la instalación. También puedes crear otro administrador en la misma base para comenzar con un espacio vacío.
@@ -145,7 +163,7 @@ Serilog escribe en consola y en `logs/gestion360-*.log`, con rotación diaria o 
 
 ### Pruebas de integración
 
-La suite normal utiliza SQLite en memoria con WebApplicationFactory. Valida también las migraciones con el proveedor SQL Server y ScriptDom, las 50 rutas de exportación en los tres formatos, los ejemplos JSON, la separación por administrador y la ejecución de tareas. Para activar la prueba nativa de SQL Server 2022 con Testcontainers se necesita Docker operativo con acceso a la imagen de SQL Server y al contenedor auxiliar de Testcontainers.
+La suite normal utiliza SQLite en memoria con WebApplicationFactory. Valida también las migraciones con el proveedor SQL Server y ScriptDom, las 50 rutas de exportación en los tres formatos, los ejemplos JSON, la separación por administrador y la ejecución de tareas. Para activar las pruebas nativas de SQL Server 2022 con Testcontainers se necesita Docker operativo con acceso a la imagen de SQL Server y al contenedor auxiliar de Testcontainers.
 
 ```bash
 dotnet test
@@ -153,7 +171,7 @@ GESTION360_TEST_SQLSERVER=1 dotnet test --filter Motor=SqlServer
 dotnet list package --vulnerable --include-transitive
 ```
 
-La prueba nativa usa una base desechable. Aplica migraciones, verifica la carga idempotente de los datos de prueba, registra y anula una venta, comprueba las versiones de SQL Server, verifica el conflicto 409 y exporta el informe financiero. Si la variable está desactivada, xUnit marca la prueba como omitida.
+Las pruebas nativas usan contenedores desechables. Una aplica las migraciones, verifica la carga idempotente de datos de prueba, registra y anula una venta, comprueba el conflicto 409 y exporta el informe financiero. La segunda instala el script SQL limpio y comprueba dos altas independientes, ventas, gastos personales, transferencias y copias de seguridad. Ambas se omiten si la variable está desactivada. [GitHub Actions](.github/workflows/validar.yml) habilita las dos y verifica Angular en cada actualización de `main`. No requiere acceso a una base existente.
 
 ## Integración Angular
 
@@ -249,7 +267,7 @@ La API publica 248 operaciones en esta fase. Consulta Scalar en `/docs` y el doc
 - `POST /api/v1/auth/login` recibe `correo` y `password`. Entrega `accessToken`, `expiraEn`, `refreshToken` y `refreshExpiraEn`. Usa el encabezado `Authorization: Bearer <accessToken>` en las rutas privadas.
 - Cada JWT dura 15 minutos. Cuando corresponda renovar, envía el último `refreshToken` a `POST /api/v1/auth/refresh`. El nuevo refresh dura 7 días. Reemplaza ambos tokens juntos y comparte una sola petición de renovación entre las peticiones simultáneas de Angular. Usar de nuevo el token anterior revoca la familia completa.
 - Envía el refresh vigente a `POST /api/v1/auth/logout`. Cada petición protegida verifica la sesión en la base. Al cerrar sesión, el JWT correspondiente deja de funcionar. Al cambiar la contraseña se revocan todas las sesiones.
-- Cada ruta de login y recuperación admite cinco solicitudes por IP cada 15 minutos por instancia. El quinto fallo de contraseña bloquea la cuenta por 15 minutos. El error incluye `intentosRestantes`. El límite por IP responde 429 con `Retry-After`. En despliegues con proxy inverso, configura el reenvío de la IP exclusivamente desde proxies de confianza.
+- El inicio de sesión admite cinco intentos por combinación de correo e IP cada 15 minutos. Para redes compartidas hay además un máximo de 30 solicitudes de inicio por IP en ese intervalo. Cada ruta de recuperación conserva su límite de cinco solicitudes por IP en 15 minutos. Los límites de red se aplican por instancia. El quinto fallo de contraseña bloquea la cuenta por 15 minutos. El error incluye `intentosRestantes`. El límite por IP responde 429 con `Retry-After`. En despliegues con proxy inverso, configura el reenvío de la IP exclusivamente desde proxies de confianza.
 - Solicita el código con `POST /api/v1/auth/forgot-password`. Con SMTP disponible, devuelve 202 tanto si existe el correo como si no. La aplicación envía seis dígitos por MailKit. Cada solicitud sustituye el código anterior y cada código permite cinco intentos.
 - Envía `correo` y `codigo` como cadenas a `POST /api/v1/auth/verify-code`. Usa el `tokenRestablecimiento` resultante una sola vez en `POST /api/v1/auth/reset-password` junto con `correo` y `nuevaPassword`. El plazo total desde la solicitud inicial es de diez minutos. La contraseña admite entre 8 y 128 caracteres e incluye letras y números.
 - La segunda migración, `RecuperacionSegura`, agrega la huella del permiso de restablecimiento. Si partes de la fase 1, ejecuta de nuevo `--migrar`. Conserva las cuentas existentes.

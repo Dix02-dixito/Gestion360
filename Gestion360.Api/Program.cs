@@ -79,6 +79,16 @@ app.UseExceptionHandler();
 app.UseStatusCodePages(ctx => Problemas.Responder(ctx.HttpContext, ctx.HttpContext.Response.StatusCode));
 app.UseRouting();
 app.UseCors();
+app.UseWhen(contexto => contexto.Request.Path.StartsWithSegments("/api"), rama =>
+    rama.Use((contexto, siguiente) =>
+    {
+        contexto.Response.OnStarting(() =>
+        {
+            contexto.Response.Headers.CacheControl = "no-store";
+            return Task.CompletedTask;
+        });
+        return siguiente(contexto);
+    }));
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();

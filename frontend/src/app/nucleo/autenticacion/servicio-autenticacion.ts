@@ -1,3 +1,6 @@
+import { EstadoTablas } from '../estado/estado-tablas';
+import { EstadoPeriodo } from '../estado/estado-periodo';
+import { EstadoEspacio } from '../estado/estado-espacio';
 import { HttpContext } from '@angular/common/http';
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -47,6 +50,9 @@ export class ServicioAutenticacion {
   private readonly api = inject(AuthService);
   private readonly router = inject(Router);
   private readonly avisos = inject(ServicioNotificacionesToast);
+  private readonly tablas = inject(EstadoTablas);
+  private readonly periodo = inject(EstadoPeriodo);
+  private readonly espacio = inject(EstadoEspacio);
   private persistente = !leer(sessionStorage);
   private readonly registro = signal(leer(sessionStorage) ?? leer(localStorage));
   readonly sesion = computed(() => this.registro()?.credenciales ?? null);
@@ -70,6 +76,7 @@ export class ServicioAutenticacion {
   iniciar(login: Login, recordar: boolean, context: HttpContext) {
     return this.api.authLogin({ login }, 'body', false, { context }).pipe(
       tap((credenciales) => {
+        this.limpiarVista();
         this.persistente = recordar;
         (recordar ? sessionStorage : localStorage).removeItem(CLAVE);
         this.guardar({ id: crypto.randomUUID(), credenciales });
@@ -122,7 +129,14 @@ export class ServicioAutenticacion {
       catchError(() => of(false)),
     );
   }
+  private limpiarVista() {
+    this.tablas.limpiar();
+    this.periodo.seleccionado.set(this.periodo.opciones[0]);
+    this.espacio.restablecer();
+    this.avisos.avisos.set([]);
+  }
   private limpiar() {
+    this.limpiarVista();
     const almacen = this.persistente ? localStorage : sessionStorage;
     if (!leer(almacen) || leer(almacen)?.id === this.id()) almacen.removeItem(CLAVE);
     this.registro.set(null);
