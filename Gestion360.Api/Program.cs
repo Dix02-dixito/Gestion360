@@ -84,7 +84,7 @@ app.UseWhen(contexto => contexto.Request.Path.StartsWithSegments("/api"), rama =
     {
         contexto.Response.OnStarting(() =>
         {
-            contexto.Response.Headers.CacheControl = "no-store";
+            contexto.Response.Headers.CacheControl = "private, no-store";
             return Task.CompletedTask;
         });
         return siguiente(contexto);

@@ -3,12 +3,34 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using FluentAssertions;
 using Gestion360.Domain;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Gestion360.Tests;
 
 public sealed class ConfiguracionTests
 {
+    [Fact]
+    public async Task Autorizacion_SoloLasSeisOperacionesDeAccesoSonPublicas()
+    {
+        await using var api = new ApiPruebas();
+        using var http = await api.Preparar(conEjemplos: false);
+        var acciones = api.Services.GetRequiredService<EndpointDataSource>().Endpoints
+            .OfType<RouteEndpoint>().Where(e => e.Metadata.GetMetadata<ControllerActionDescriptor>() != null)
+            .ToList();
+        acciones.Should().HaveCount(248);
+        var publicas = acciones.Where(e => e.Metadata.GetMetadata<IAllowAnonymous>() != null).ToList();
+        publicas.Select(e => e.RoutePattern.RawText).Should().BeEquivalentTo(
+            "api/v1/auth/login", "api/v1/auth/refresh", "api/v1/auth/logout", "api/v1/auth/forgot-password",
+            "api/v1/auth/verify-code", "api/v1/auth/reset-password");
+        foreach (var privada in acciones.Except(publicas))
+            privada.Metadata.GetOrderedMetadata<IAuthorizeData>().Should().Contain(
+                regla => regla.Roles == "Administrador", privada.RoutePattern.RawText!);
+    }
+
     [Fact]
     public async Task PerfilNegocioYEspacios_ValidanRucYVersiones()
     {

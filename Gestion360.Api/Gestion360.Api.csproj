@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Content Remove="Configuracion/Ejemplos.json" />
+    <Content Update="appsettings.Development.json;appsettings.*.local.json" CopyToPublishDirectory="Never" />
     <EmbeddedResource Include="Configuracion/Ejemplos.json" LogicalName="Gestion360.Ejemplos" />
     <ProjectReference Include="../Gestion360.Application/Gestion360.Application.csproj" />
     <ProjectReference Include="../Gestion360.Infrastructure/Gestion360.Infrastructure.csproj" />

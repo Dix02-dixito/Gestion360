@@ -14,6 +14,7 @@
 **/wwwroot/uploads
 **/logs
 **/.env*
+**/appsettings.Development.json
 **/*.local.json
 **/*.lic
 **/*.http
