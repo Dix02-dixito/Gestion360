@@ -8,7 +8,7 @@ public enum EstadoLote { EnProceso, Terminado }
 public sealed class Proveedor : RegistroUsuario
 {
     public required string RazonSocial { get; set; }
-    public required string Ruc { get; set; }
+    public string? Ruc { get; set; }
     public string? Rubro { get; set; }
     public string? Contacto { get; set; }
     public string? Telefono { get; set; }

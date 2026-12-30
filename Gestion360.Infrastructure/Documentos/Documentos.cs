@@ -31,7 +31,7 @@ public sealed class ExcelProductos : IExcelProductos
         hoja.SheetView.FreezeRows(1);
         var referencias = libro.AddWorksheet("Referencias");
         referencias.Cell("A1").Value = "Categorías disponibles";
-        referencias.Cell("B1").Value = "RUC de proveedores";
+        referencias.Cell("B1").Value = "RUC de proveedores (opcional)";
         referencias.Columns(1, 2).Width = 32;
         referencias.Cell("A2").InsertData(categorias.Order());
         referencias.Cell("B2").InsertData(proveedores.Order());
@@ -106,7 +106,10 @@ public sealed class Comprobantes : IComprobantes
             pagina.Header().Column(c =>
             {
                 c.Item().Text(negocio.Nombre).FontColor("#144761").Bold().FontSize(19);
-                c.Item().Text($"RUC {negocio.Ruc}  ·  {negocio.Direccion}");
+                var identificacion = string.Join("  ·  ", new[] {
+                    negocio.Ruc is null ? null : $"RUC {negocio.Ruc}", negocio.Direccion
+                }.Where(dato => !string.IsNullOrWhiteSpace(dato)));
+                if (identificacion.Length > 0) c.Item().Text(identificacion);
                 c.Item().PaddingVertical(12).Text($"Comprobante de venta {venta.Numero}  ·  {venta.Estado}").Bold().FontSize(14);
             });
             pagina.Content().Column(c =>

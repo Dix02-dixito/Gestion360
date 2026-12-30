@@ -8,6 +8,8 @@ using Gestion360.Domain;
 using Gestion360.Infrastructure.Persistencia;
 using Gestion360.Tests.DatosPrueba;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.SqlServer.TransactSql.ScriptDom;
 
@@ -15,17 +17,30 @@ namespace Gestion360.Tests;
 
 public sealed class InstalacionTests
 {
+    private static void ComprobarSintaxis(string sentencia)
+    {
+        var parser = new TSql160Parser(initialQuotedIdentifiers: true);
+        parser.Parse(new StringReader(sentencia), out var errores);
+        errores.Select(e => $"Línea {e.Line}: {e.Message}").Should().BeEmpty();
+    }
+
+    [Fact]
+    public void ActualizacionRucSqlServer_IncluyeLaMigracionIdempotenteDeEf()
+    {
+        using var db = new FabricaDiseno().CreateDbContext([]);
+        var sql = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Gestion360-Actualizar-Ruc.sql"));
+        ComprobarSintaxis(sql);
+        var generado = db.GetService<IMigrator>().GenerateScript("AvisosProgramados", "RucOpcional",
+            MigrationsSqlGenerationOptions.Idempotent);
+        var transaccion = Regex.Replace(generado, @"\s+GO\s*\z", "");
+        sql.ReplaceLineEndings().Should().Contain(transaccion.ReplaceLineEndings());
+    }
+
     [Fact]
     public void InstalacionSqlServer_SoloInsertaElHistorialDeMigraciones()
     {
         using var db = new FabricaDiseno().CreateDbContext([]);
         var sql = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Gestion360-Limpia.sql"));
-        var parser = new TSql160Parser(initialQuotedIdentifiers: true);
-        void ComprobarSintaxis(string sentencia)
-        {
-            parser.Parse(new StringReader(sentencia), out var errores);
-            errores.Select(e => $"Línea {e.Line}: {e.Message}").Should().BeEmpty();
-        }
         ComprobarSintaxis(sql);
         var comandos = Regex.Matches(sql, @"EXEC sys\.sp_executesql N'((?:''|[^'])*)';")
             .Select(m => m.Groups[1].Value.Replace("''", "'")).ToArray();

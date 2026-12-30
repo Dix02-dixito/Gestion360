@@ -1,5 +1,8 @@
 import { ValidatorFn, Validators } from '@angular/forms';
-export const ruc = Validators.pattern(/^\d{11}$/);
+export const ruc: ValidatorFn = (control) => {
+  const valor = String(control.value ?? '').trim();
+  return !valor || /^[0-9]{11}$/.test(valor) ? null : { ruc: true };
+};
 export const contrasena: ValidatorFn = (control) => {
   const valor = String(control.value ?? '');
   return !valor || (valor.length >= 8 && /\p{L}/u.test(valor) && /\d/.test(valor))

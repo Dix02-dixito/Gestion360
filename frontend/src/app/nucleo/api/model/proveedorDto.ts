@@ -13,7 +13,7 @@ import { EstadoRegistro } from './estadoRegistro';
 export interface ProveedorDto { 
     id: string;
     razonSocial: string;
-    ruc: string;
+    ruc?: string | null;
     rubro?: string | null;
     contacto?: string | null;
     telefono?: string | null;

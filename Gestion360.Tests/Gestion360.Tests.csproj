@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="../sql/Gestion360-Limpia.sql" Link="Gestion360-Limpia.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../sql/Gestion360-Actualizar-Ruc.sql" Link="Gestion360-Actualizar-Ruc.sql" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../Gestion360.Api/Gestion360.Api.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="180.154.0" />

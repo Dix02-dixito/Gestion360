@@ -21,9 +21,8 @@ import { imagenPrivada } from '@app/nucleo/estado/estado-perfil';
 import { ServicioModal } from '@app/nucleo/servicios/servicio-modal';
 import { ServicioNotificacionesToast } from '@app/nucleo/servicios/servicio-notificaciones-toast';
 import { contextoFormulario } from '@app/nucleo/autenticacion/interceptor-errores';
-import { ruc } from '@app/nucleo/utilidades/validadores';
 import { Accion } from '@app/nucleo/utilidades/accion';
-import { Campo, crearFormulario } from '@app/compartido/modelos/campo';
+import { Campo, campoRuc, crearFormulario } from '@app/compartido/modelos/campo';
 import { ColumnaTabla } from '@app/compartido/modelos/columna-tabla';
 import { FuenteTabla } from '@app/compartido/modelos/pagina-resultado';
 import {
@@ -47,15 +46,7 @@ const identidad: Campo[] = [
     ejemplo: 'Ej. Mi tienda',
     ancho: 'mitad',
   },
-  {
-    clave: 'ruc',
-    etiqueta: 'RUC',
-    tipo: 'ruc',
-    obligatorio: true,
-    validadores: [(control) => (ruc(control) ? { ruc: true } : null)],
-    ejemplo: '11 dígitos',
-    ancho: 'mitad',
-  },
+  campoRuc,
   {
     clave: 'rubro',
     etiqueta: 'Rubro',
@@ -207,7 +198,7 @@ export class ConfiguracionInicialComponent {
           this.datos.reset({ ...negocio });
           this.preferencias.reset({ ...negocio });
         }
-        this.paso.set(negocio && negocio.pasoCompletado < 3 && negocio.ruc ? negocio.pasoCompletado : 0);
+        this.paso.set(negocio && negocio.pasoCompletado < 3 ? negocio.pasoCompletado : 0);
       },
     );
   }
@@ -231,7 +222,7 @@ export class ConfiguracionInicialComponent {
     const texto = (campo: string) => String(d[campo] ?? '').trim();
     const guardarNegocio: GuardarNegocio = {
       nombre: texto('nombre'),
-      ruc: texto('ruc'),
+      ruc: texto('ruc') || null,
       direccion: texto('direccion'),
       telefono: texto('telefono'),
       rubro: texto('rubro'),

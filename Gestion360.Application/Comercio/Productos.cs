@@ -193,9 +193,12 @@ public sealed class Productos(IDatos db, TimeProvider reloj, IExcelProductos exc
         return await Buscar(producto.Id, ct);
     }
 
+    private IQueryable<Proveedor> ProveedoresConRuc() =>
+        db.Leer<Proveedor>().Where(p => p.Estado == EstadoRegistro.Activo && p.Ruc != null);
+
     public async Task<byte[]> Handle(PlantillaProductos r, CancellationToken ct) =>
         excel.Plantilla(await db.Listar(db.Leer<Categoria>().Where(c => c.Estado == EstadoRegistro.Activo).Select(c => c.Nombre), ct),
-            await db.Listar(db.Leer<Proveedor>().Where(p => p.Estado == EstadoRegistro.Activo).Select(p => p.Ruc), ct));
+            await db.Listar(ProveedoresConRuc().Select(p => p.Ruc!), ct));
 
     public async Task<ImportacionDto> Handle(ImportarProductos r, CancellationToken ct)
     {
@@ -203,8 +206,8 @@ public sealed class Productos(IDatos db, TimeProvider reloj, IExcelProductos exc
         var filas = excel.Leer(r.Archivo, ct);
         var categorias = (await db.Listar(db.Leer<Categoria>().Where(c => c.Estado == EstadoRegistro.Activo), ct))
             .ToDictionary(c => c.Nombre, c => c.Id, StringComparer.OrdinalIgnoreCase);
-        var proveedores = (await db.Listar(db.Leer<Proveedor>().Where(p => p.Estado == EstadoRegistro.Activo), ct))
-            .ToDictionary(p => p.Ruc, p => p.Id);
+        var proveedores = (await db.Listar(ProveedoresConRuc(), ct))
+            .ToDictionary(p => p.Ruc!, p => p.Id);
         var claves = filas.Select(f => f.Sku.ToUpperInvariant()).ToArray();
         var skus = (await db.Listar(db.Leer<Producto>(true).Where(p => claves.Contains(p.Sku)).Select(p => p.Sku), ct))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);

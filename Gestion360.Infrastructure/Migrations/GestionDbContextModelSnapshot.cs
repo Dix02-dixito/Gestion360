@@ -2613,7 +2613,6 @@ namespace Gestion360.Infrastructure.Migrations
                         .HasColumnType("nvarchar(240)");
 
                     b.Property<string>("Ruc")
-                        .IsRequired()
                         .HasMaxLength(11)
                         .HasColumnType("nvarchar(11)");
 
@@ -2638,11 +2637,12 @@ namespace Gestion360.Infrastructure.Migrations
                     b.HasIndex("UserId", "RazonSocial");
 
                     b.HasIndex("UserId", "Ruc")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[Ruc] IS NOT NULL");
 
                     b.ToTable("Proveedor", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Proveedor_Ruc", "LEN([Ruc]) = 11 AND [Ruc] NOT LIKE '%[^0-9]%'");
+                            t.HasCheckConstraint("CK_Proveedor_Ruc", "[Ruc] IS NULL OR (LEN([Ruc]) = 11 AND [Ruc] NOT LIKE '%[^0-9]%')");
                         });
                 });
 

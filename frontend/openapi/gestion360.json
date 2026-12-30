@@ -34955,15 +34955,15 @@
       },
       "DatosProveedor": {
         "required": [
-          "razonSocial",
-          "ruc"
+          "razonSocial"
         ],
         "type": "object",
         "properties": {
-          "razonSocial": {
-            "type": "string"
-          },
           "ruc": {
+            "type": "string",
+            "nullable": true
+          },
+          "razonSocial": {
             "type": "string"
           },
           "rubro": {
@@ -36222,12 +36222,12 @@
         ],
         "type": "object",
         "properties": {
-          "nombre": {
-            "type": "string"
-          },
           "ruc": {
             "type": "string",
             "nullable": true
+          },
+          "nombre": {
+            "type": "string"
           },
           "rubro": {
             "type": "string",
@@ -38881,8 +38881,7 @@
           "estado",
           "id",
           "razonSocial",
-          "rowVersion",
-          "ruc"
+          "rowVersion"
         ],
         "type": "object",
         "properties": {
@@ -38894,7 +38893,8 @@
             "type": "string"
           },
           "ruc": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "rubro": {
             "type": "string",

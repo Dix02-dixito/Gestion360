@@ -278,7 +278,7 @@ EXEC sys.sp_executesql N'CREATE TABLE [Preferencias] (
 EXEC sys.sp_executesql N'CREATE TABLE [Proveedor] (
     [Id] uniqueidentifier NOT NULL,
     [RazonSocial] nvarchar(240) NOT NULL,
-    [Ruc] nvarchar(11) NOT NULL,
+    [Ruc] nvarchar(11) NULL,
     [Rubro] nvarchar(240) NULL,
     [Contacto] nvarchar(240) NULL,
     [Telefono] nvarchar(240) NULL,
@@ -291,7 +291,7 @@ EXEC sys.sp_executesql N'CREATE TABLE [Proveedor] (
     [UserId] uniqueidentifier NOT NULL,
     CONSTRAINT [PK_Proveedor] PRIMARY KEY ([Id]),
     CONSTRAINT [AK_Proveedor_UserId_Id] UNIQUE ([UserId], [Id]),
-    CONSTRAINT [CK_Proveedor_Ruc] CHECK (LEN([Ruc]) = 11 AND [Ruc] NOT LIKE ''%[^0-9]%''),
+    CONSTRAINT [CK_Proveedor_Ruc] CHECK ([Ruc] IS NULL OR (LEN([Ruc]) = 11 AND [Ruc] NOT LIKE ''%[^0-9]%'')),
     CONSTRAINT [FK_Proveedor_Usuario_UserId] FOREIGN KEY ([UserId]) REFERENCES [Usuario] ([Id])
 );';
 EXEC sys.sp_executesql N'CREATE TABLE [Recordatorio] (
@@ -1128,7 +1128,7 @@ EXEC sys.sp_executesql N'CREATE INDEX [IX_ProductoImagen_UserId_OriginalId] ON [
 EXEC sys.sp_executesql N'CREATE UNIQUE INDEX [IX_ProductoImagen_UserId_ProductoId] ON [ProductoImagen] ([UserId], [ProductoId]) WHERE [Principal] = 1 AND [Estado] = ''Activo'';';
 EXEC sys.sp_executesql N'CREATE INDEX [IX_Proveedor_UserId_Estado] ON [Proveedor] ([UserId], [Estado]);';
 EXEC sys.sp_executesql N'CREATE INDEX [IX_Proveedor_UserId_RazonSocial] ON [Proveedor] ([UserId], [RazonSocial]);';
-EXEC sys.sp_executesql N'CREATE UNIQUE INDEX [IX_Proveedor_UserId_Ruc] ON [Proveedor] ([UserId], [Ruc]);';
+EXEC sys.sp_executesql N'CREATE UNIQUE INDEX [IX_Proveedor_UserId_Ruc] ON [Proveedor] ([UserId], [Ruc]) WHERE [Ruc] IS NOT NULL;';
 EXEC sys.sp_executesql N'CREATE INDEX [IX_Receta_UserId_Estado] ON [Receta] ([UserId], [Estado]);';
 EXEC sys.sp_executesql N'CREATE INDEX [IX_Receta_UserId_Nombre] ON [Receta] ([UserId], [Nombre]);';
 EXEC sys.sp_executesql N'CREATE INDEX [IX_Receta_UserId_ProductoId] ON [Receta] ([UserId], [ProductoId]);';
@@ -1161,8 +1161,8 @@ EXEC sys.sp_executesql N'ALTER TABLE [AjusteInventario] ADD CONSTRAINT [FK_Ajust
 EXEC sys.sp_executesql N'ALTER TABLE [AjusteInventario] ADD CONSTRAINT [FK_AjusteInventario_Usuario_UserId] FOREIGN KEY ([UserId]) REFERENCES [Usuario] ([Id]);';
 EXEC sys.sp_executesql N'ALTER TABLE [Archivo] ADD CONSTRAINT [FK_Archivo_Usuario_UserId] FOREIGN KEY ([UserId]) REFERENCES [Usuario] ([Id]);';
 EXEC sys.sp_executesql N'CREATE TABLE [dbo].[__EFMigrationsHistory] ([MigrationId] nvarchar(150) NOT NULL PRIMARY KEY, [ProductVersion] nvarchar(32) NOT NULL);';
-EXEC sys.sp_executesql N'INSERT INTO dbo.__EFMigrationsHistory (MigrationId, ProductVersion) VALUES (N''20261228165846_Inicial'',N''10.0.16''), (N''20261228190057_RecuperacionSegura'',N''10.0.16''), (N''20261228203622_DocumentosComerciales'',N''10.0.16''), (N''20261228205047_CreditoDevolucion'',N''10.0.16''), (N''20261228220808_ComprasProduccion'',N''10.0.16''), (N''20261228223632_FinanzasYCaja'',N''10.0.16''), (N''20261228230422_FinanzasPersonales'',N''10.0.16''), (N''20261229022043_AvisosProgramados'',N''10.0.16'');';
-EXEC sys.sp_executesql N'IF (SELECT COUNT(*) FROM dbo.__EFMigrationsHistory) <> 8 THROW 50006, N''Historial incompleto.'', 1;
+EXEC sys.sp_executesql N'INSERT INTO dbo.__EFMigrationsHistory (MigrationId, ProductVersion) VALUES (N''20261228165846_Inicial'',N''10.0.16''), (N''20261228190057_RecuperacionSegura'',N''10.0.16''), (N''20261228203622_DocumentosComerciales'',N''10.0.16''), (N''20261228205047_CreditoDevolucion'',N''10.0.16''), (N''20261228220808_ComprasProduccion'',N''10.0.16''), (N''20261228223632_FinanzasYCaja'',N''10.0.16''), (N''20261228230422_FinanzasPersonales'',N''10.0.16''), (N''20261229022043_AvisosProgramados'',N''10.0.16''), (N''20261230185956_RucOpcional'',N''10.0.16'');';
+EXEC sys.sp_executesql N'IF (SELECT COUNT(*) FROM dbo.__EFMigrationsHistory) <> 9 THROW 50006, N''Historial incompleto.'', 1;
 IF EXISTS (SELECT 1 FROM dbo.Cuenta c WHERE c.Saldo <> c.SaldoInicial + (SELECT COALESCE(SUM(CASE Tipo WHEN ''Ingreso'' THEN Monto ELSE -Monto END),0) FROM dbo.MovimientoFinanciero WHERE CuentaId=c.Id)) THROW 50007, N''Revisar saldos.'', 1;
 IF EXISTS (SELECT 1 FROM dbo.Producto p WHERE p.Stock <> p.StockInicial + (SELECT COALESCE(SUM(Cantidad),0) FROM dbo.MovimientoInventario WHERE ProductoId=p.Id)) THROW 50008, N''Revisar inventario.'', 1;';
 

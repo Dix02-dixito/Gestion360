@@ -1,3 +1,4 @@
+import { ruc } from '@app/nucleo/utilidades/validadores';
 import { FormControl, FormRecord, ValidatorFn, Validators } from '@angular/forms';
 import type { OpcionSelect } from './opcion-select';
 export type ValorCampo = number | string | boolean | null;
@@ -33,6 +34,15 @@ export interface Campo {
   revalidarCon?: string;
   deshabilitado?: boolean;
 }
+export const campoRuc: Campo = {
+  clave: 'ruc',
+  etiqueta: 'RUC (opcional)',
+  tipo: 'ruc',
+  validadores: [ruc],
+  ejemplo: '11 dígitos',
+  ancho: 'mitad',
+};
+
 export function crearFormulario(campos: readonly Campo[], valores: Valores = {}): Formulario {
   const grupo = new FormRecord<FormControl<ValorCampo>>({});
   for (const campo of campos) {

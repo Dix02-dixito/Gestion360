@@ -7,7 +7,7 @@ import { DatosProveedor } from '@app/nucleo/api/model/datosProveedor';
 import { ProveedorDto } from '@app/nucleo/api/model/proveedorDto';
 import { campoEstado, estadoEditable } from '@app/nucleo/utilidades/abastecimiento';
 import { consultaPorEstado, filtroEstado } from '@app/nucleo/utilidades/inventario';
-import { ruc } from '@app/nucleo/utilidades/validadores';
+import { campoRuc } from '@app/compartido/modelos/campo';
 
 @Component({
   selector: 'g-proveedores',
@@ -40,14 +40,7 @@ export class ProveedoresComponent {
     ],
     campos: [
       { clave: 'razonSocial', etiqueta: 'Razón social', obligatorio: true, maximoCaracteres: 240 },
-      {
-        clave: 'ruc',
-        etiqueta: 'RUC',
-        tipo: 'ruc',
-        obligatorio: true,
-        validadores: [(c) => (ruc(c) ? { ruc: true } : null)],
-        ancho: 'mitad',
-      },
+      campoRuc,
       { clave: 'rubro', etiqueta: 'Rubro', maximoCaracteres: 240, ancho: 'mitad' },
       { clave: 'contacto', etiqueta: 'Contacto', maximoCaracteres: 240, ancho: 'mitad' },
       {
@@ -66,7 +59,7 @@ export class ProveedoresComponent {
       const texto = (k: string) => String(v[k] ?? '').trim();
       const datosProveedor: DatosProveedor = {
         razonSocial: texto('razonSocial'),
-        ruc: texto('ruc'),
+        ruc: texto('ruc') || null,
         rubro: texto('rubro') || null,
         contacto: texto('contacto') || null,
         telefono: texto('telefono') || null,

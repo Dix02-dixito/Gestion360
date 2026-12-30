@@ -11,16 +11,16 @@ public sealed record NegocioDto(Guid Id, string Nombre, string? Ruc, string? Rub
 public sealed record SetupDto(int PasoCompletado, int? SiguientePaso, bool Completo, byte[]? RowVersion);
 public sealed record VerNegocio : IRequest<NegocioDto>;
 public sealed record VerAvance : IRequest<SetupDto>;
-public sealed record GuardarNegocio(string Nombre, string? Ruc, string? Rubro, string? Telefono, string? Direccion,
+public sealed record GuardarNegocio(string Nombre, string? Rubro, string? Telefono, string? Direccion,
     string? Correo, string? Moneda, int? StockMinimoPorDefecto, bool? PreciosConIgv, bool? Alertas,
-    bool? VentasAlCredito, int? PasoCompletado, byte[]? RowVersion) : IRequest<NegocioDto>;
+    bool? VentasAlCredito, int? PasoCompletado, byte[]? RowVersion) : SolicitudConRuc, IRequest<NegocioDto>;
 
 public sealed class NegocioValidador : AbstractValidator<GuardarNegocio>
 {
     public NegocioValidador()
     {
         RuleFor(x => x.Nombre).NotEmpty().MaximumLength(240);
-        RuleFor(x => x.Ruc).Matches("^[0-9]{11}$").WithMessage("El RUC debe contener 11 dígitos.");
+        RuleFor(x => x.Ruc).Matches(SolicitudConRuc.Patron).WithMessage("El RUC debe contener 11 dígitos.");
         RuleFor(x => x.Rubro).MaximumLength(240);
         RuleFor(x => x.Direccion).MaximumLength(240);
         RuleFor(x => x.Telefono).MaximumLength(30);
@@ -59,9 +59,7 @@ public sealed class Negocios(IDatos db, IMapper mapper) : IRequestHandler<VerNeg
             throw ErrorApi.CampoInvalido("pasoCompletado", "Completa primero el paso anterior.");
         negocio.Nombre = request.Nombre.Trim();
         negocio.PasoCompletado = Math.Max(paso, negocio.PasoCompletado);
-        negocio.Ruc = request.Ruc ?? negocio.Ruc;
-        if (negocio.PasoCompletado == 3 && negocio.Ruc == null)
-            throw ErrorApi.CampoInvalido("ruc", "El RUC es obligatorio para finalizar la configuración.");
+        if (request.RucEnviado) negocio.Ruc = request.Ruc;
         negocio.Rubro = request.Rubro?.Trim() ?? negocio.Rubro;
         negocio.Telefono = request.Telefono?.Trim() ?? negocio.Telefono;
         negocio.Direccion = request.Direccion?.Trim() ?? negocio.Direccion;

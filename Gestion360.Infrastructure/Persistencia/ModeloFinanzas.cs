@@ -18,7 +18,7 @@ internal static partial class Modelo
     public static void ConfigurarCompras(this ModelBuilder m)
     {
         m.Entity<Proveedor>().Property(x => x.Ruc).HasMaxLength(11);
-        m.Entity<Proveedor>().HasIndex(x => new { x.UserId, x.Ruc }).IsUnique();
+        m.Entity<Proveedor>().HasIndex(x => new { x.UserId, x.Ruc }).IsUnique().HasFilter("[Ruc] IS NOT NULL");
         m.Entity<Proveedor>().HasIndex(x => new { x.UserId, x.RazonSocial });
         m.Vincular<Compra, Proveedor>(nameof(Compra.ProveedorId));
         m.Vincular<Compra, Archivo>(nameof(Compra.AdjuntoId));

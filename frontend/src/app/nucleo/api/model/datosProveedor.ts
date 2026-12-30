@@ -11,8 +11,8 @@ import { EstadoRegistro } from './estadoRegistro';
 
 
 export interface DatosProveedor { 
+    ruc?: string | null;
     razonSocial: string;
-    ruc: string;
     rubro?: string | null;
     contacto?: string | null;
     telefono?: string | null;

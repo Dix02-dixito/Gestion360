@@ -1,4 +1,5 @@
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { ProveedoresComponent } from './proveedores/proveedores.component';
+import { HttpContext, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -180,6 +181,21 @@ describe('Registro y cierre', () => {
     TestBed.tick();
     return c;
   }
+  it('acepta proveedores sin RUC y rechaza un número incompleto', () => {
+    const config = TestBed.createComponent(ProveedoresComponent).componentInstance.config;
+    const formulario = crearFormulario(config.campos, { razonSocial: 'Taller' });
+    const ruc = formulario.controls['ruc'];
+    ruc.setValue('1234');
+    expect(ruc.hasError('ruc')).toBe(true);
+    ruc.setValue('20123456789');
+    expect(ruc.valid).toBe(true);
+    ruc.setValue('');
+    expect(formulario.valid).toBe(true);
+    config.guardar(formulario.getRawValue(), undefined, new HttpContext()).subscribe();
+    const alta = http.expectOne(raiz + 'proveedores');
+    expect(alta.request.body).toMatchObject({ razonSocial: 'Taller', ruc: null });
+    alta.flush({ id: 'p', razonSocial: 'Taller', ruc: null });
+  });
   it('bloquea el contado con saldo insuficiente', () => {
     const c = inicio();
     expect(c.insuficiente()).toBe(true);

@@ -51,6 +51,8 @@ public sealed class InventarioTests
         await using var api = new ApiPruebas();
         using var http = await api.Preparar();
         await ApiPruebas.Entrar(http);
+        foreach (var razonSocial in new[] { "Sin número", "Otro taller" })
+            (await http.PostAsJsonAsync("proveedores", new { razonSocial })).EnsureSuccessStatusCode();
         var bytes = await http.GetByteArrayAsync("productos/plantilla-importacion");
         async Task<HttpResponseMessage> Enviar(bool invalida = false)
         {

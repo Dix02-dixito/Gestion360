@@ -113,6 +113,28 @@ describe('Acceso y configuración', () => {
     alta.flush(tienda);
     expect(pagina.paso()).toBe(1);
   });
+  it('guarda y reanuda el asistente sin RUC', () => {
+    const pagina = TestBed.createComponent(ConfiguracionInicialComponent).componentInstance;
+    http
+      .expectOne(raiz + 'negocio/setup-status')
+      .flush({ pasoCompletado: 0, completo: false, siguientePaso: 1 });
+    pagina.datos.patchValue({ nombre: tienda.nombre });
+    pagina.guardar();
+    const alta = http.expectOne(raiz + 'negocio');
+    expect(alta.request.body.ruc).toBeNull();
+    alta.flush({ ...tienda, ruc: null });
+    const otra = TestBed.createComponent(ConfiguracionInicialComponent).componentInstance;
+    http
+      .expectOne(raiz + 'negocio/setup-status')
+      .flush({ pasoCompletado: 1, completo: false, siguientePaso: 2 });
+    http.expectOne(raiz + 'negocio').flush({ ...tienda, ruc: null });
+    expect(otra.paso()).toBe(1);
+    otra.guardar();
+    const paso2 = http.expectOne(raiz + 'negocio');
+    expect(paso2.request.body).toMatchObject({ ruc: null, pasoCompletado: 2 });
+    paso2.flush({ ...tienda, ruc: null, pasoCompletado: 2 });
+    expect(otra.paso()).toBe(2);
+  });
   it('reanuda preferencias y conserva la versión al recibir un conflicto', () => {
     const pagina = TestBed.createComponent(ConfiguracionInicialComponent).componentInstance;
     http

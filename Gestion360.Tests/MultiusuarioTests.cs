@@ -170,9 +170,11 @@ public sealed class MultiusuarioTests
             var estado = await Leer(await http.GetAsync("negocio/setup-status"));
             (await http.PutAsJsonAsync("negocio", new
             {
-                nombre = "Tienda " + nombre, ruc = "20601234565", pasoCompletado = paso, rowVersion = estado["rowVersion"]
+                nombre = "Tienda " + nombre, pasoCompletado = paso, rowVersion = estado["rowVersion"]
             })).EnsureSuccessStatusCode();
         }
+        foreach (var razonSocial in new[] { "Taller", "Distribuidor" })
+            (await http.PostAsJsonAsync("proveedores", new { razonSocial })).EnsureSuccessStatusCode();
         var caja = await CuentasTests.Abrir(http, "Negocio", 100);
         var personal = await CuentasTests.Abrir(http, "Personal", 50);
         var categoria = await Leer(await http.PostAsJsonAsync("categorias", new { nombre = "Ropa", color = "#006D5F" }));

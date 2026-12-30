@@ -90,7 +90,7 @@ public sealed class GestionDbContext(DbContextOptions<GestionDbContext> options,
         {
             const string ruc = "LEN([Ruc]) = 11 AND [Ruc] NOT LIKE '%[^0-9]%'";
             model.Entity<Negocio>().ToTable(t => t.HasCheckConstraint("CK_Negocio_Ruc", $"[Ruc] IS NULL OR ({ruc})"));
-            model.Entity<Proveedor>().ToTable(t => t.HasCheckConstraint("CK_Proveedor_Ruc", ruc));
+            model.Entity<Proveedor>().ToTable(t => t.HasCheckConstraint("CK_Proveedor_Ruc", $"[Ruc] IS NULL OR ({ruc})"));
         }
 
         foreach (var type in model.Model.GetEntityTypes())

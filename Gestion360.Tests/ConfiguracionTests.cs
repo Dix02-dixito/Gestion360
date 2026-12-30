@@ -61,7 +61,27 @@ public sealed class ConfiguracionTests
     }
 
     [Fact]
-    public async Task Asistente_SoloAvanzaUnPasoALaVez()
+    public async Task Negocio_OmitirConservaElRucYEnviarNuloOVacioLoRetira()
+    {
+        await using var api = new ApiPruebas();
+        using var http = await api.Preparar();
+        await ApiPruebas.Entrar(http);
+        var negocio = await ComercioTests.Leer(await http.GetAsync("negocio"));
+        var nombre = "Tienda";
+        var inicial = negocio["ruc"]!.ToString();
+        negocio = await ComercioTests.Leer(await http.PutAsJsonAsync("negocio", new { nombre, rowVersion = negocio["rowVersion"] }));
+        negocio["ruc"]!.ToString().Should().Be(inicial);
+        foreach (var ruc in new string?[] { null, " 20123456789 ", "", "   " })
+        {
+            negocio = await ComercioTests.Leer(await http.PutAsJsonAsync("negocio", new { nombre, ruc, rowVersion = negocio["rowVersion"] }));
+            (negocio["ruc"]?.ToString()).Should().Be(string.IsNullOrWhiteSpace(ruc) ? null : ruc.Trim());
+            negocio["pasoCompletado"]!.GetValue<int>().Should().Be(3);
+        }
+        (await ComercioTests.Leer(await http.GetAsync("negocio")))["ruc"].Should().BeNull();
+    }
+
+    [Fact]
+    public async Task Asistente_SinRucSoloAvanzaUnPasoALaVez()
     {
         await using var api = new ApiPruebas();
         using var http = await api.Preparar();
@@ -80,7 +100,7 @@ public sealed class ConfiguracionTests
         {
             var estado = (await http.GetFromJsonAsync<JsonObject>("negocio/setup-status"))!;
             estado["siguientePaso"]!.GetValue<int>().Should().Be(paso);
-            var cambios = new { nombre = "Tienda", pasoCompletado = paso, ruc = "20601234565", rowVersion = estado["rowVersion"] };
+            var cambios = new { nombre = "Tienda", pasoCompletado = paso, rowVersion = estado["rowVersion"] };
             (await http.PutAsJsonAsync("negocio", cambios)).EnsureSuccessStatusCode();
         }
         (await http.GetFromJsonAsync<JsonObject>("negocio/setup-status"))!["completo"]!.GetValue<bool>().Should().BeTrue();
@@ -130,6 +150,12 @@ public sealed class ConfiguracionTests
                 respuesta["example"].Should().NotBeNull(op["operationId"]!.ToString());
         }
         var schemas = doc["components"]!["schemas"]!;
+        foreach (var nombre in new[] { "DatosProveedor", "ProveedorDto", "GuardarNegocio", "NegocioDto" })
+        {
+            var esquema = schemas[nombre]!;
+            esquema["properties"]!["ruc"]!["nullable"]!.GetValue<bool>().Should().BeTrue();
+            esquema["required"]!.AsArray().Select(x => x!.ToString()).Should().NotContain("ruc");
+        }
         schemas["DatosProducto"]!["required"]!.AsArray().Select(x => x!.ToString()).Should().NotContain("estado");
         schemas["MovimientoDto"]!["properties"]!["tipoTransferencia"]!["nullable"]!.GetValue<bool>().Should().BeTrue();
         doc["components"]!["securitySchemes"]!["Bearer"]!["scheme"]!.GetValue<string>().Should().Be("bearer");

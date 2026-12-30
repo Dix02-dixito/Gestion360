@@ -13,6 +13,38 @@ namespace Gestion360.Tests;
 public sealed class ComprasTests
 {
     [Fact]
+    public async Task Proveedores_AceptanVariosSinRucYConservanLaUnicidadCuandoSeIndica()
+    {
+        await using var api = new ApiPruebas();
+        using var http = await api.Preparar(conEjemplos: true);
+        await ApiPruebas.Entrar(http);
+        var proveedor = await Leer(await http.PostAsJsonAsync("proveedores", new { razonSocial = "Taller primero" }));
+        proveedor["ruc"].Should().BeNull();
+        foreach (var ruc in new string?[] { "", null, "  " })
+        {
+            var otro = await Leer(await http.PostAsJsonAsync("proveedores", new { razonSocial = "Taller " + Guid.NewGuid(), ruc }));
+            otro["ruc"].Should().BeNull();
+        }
+        var invalido = await http.PostAsJsonAsync("proveedores", new { razonSocial = "Taller", ruc = "2012345678X" });
+        invalido.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        (await invalido.Content.ReadFromJsonAsync<JsonObject>())!["errors"]!["ruc"].Should().NotBeNull();
+
+        var ruta = $"proveedores/{proveedor["id"]}";
+        const string numero = "20123457890";
+        proveedor["ruc"] = numero;
+        proveedor = await Leer(await http.PutAsJsonAsync(ruta, proveedor));
+        proveedor.Remove("ruc");
+        proveedor = await Leer(await http.PutAsJsonAsync(ruta, proveedor));
+        proveedor["ruc"]!.ToString().Should().Be(numero);
+        var repetido = new { razonSocial = "Taller distinto", ruc = numero };
+        (await http.PostAsJsonAsync("proveedores", repetido)).StatusCode.Should().Be(HttpStatusCode.Conflict);
+        proveedor["ruc"] = null;
+        (await Leer(await http.PutAsJsonAsync(ruta, proveedor)))["ruc"].Should().BeNull();
+        (await http.PostAsJsonAsync("proveedores", repetido)).EnsureSuccessStatusCode();
+        (await Leer(await http.GetAsync("proveedores?search=Taller&sortBy=ruc")))["totalItems"]!.GetValue<int>().Should().BeGreaterThanOrEqualTo(5);
+    }
+
+    [Fact]
     public void PagoProveedor_RespetaSaldoYCentimos()
     {
         var deuda = new CuentaPorPagar { Total = 10, SaldoPendiente = 10 };
@@ -116,7 +148,7 @@ public sealed class ComprasTests
         using var http = await api.Preparar();
         await ApiPruebas.Entrar(http);
         await using var db = api.Base();
-        var proveedor = await Leer(await http.PostAsJsonAsync("proveedores", new { razonSocial = "Crédito Lima", ruc = "20444000123" }));
+        var proveedor = await Leer(await http.PostAsJsonAsync("proveedores", new { razonSocial = "Crédito Lima" }));
         var proveedorId = proveedor["id"]!.GetValue<Guid>();
         var cuentas = await db.Set<Cuenta>().AsNoTracking().Where(x => x.Espacio == Espacio.Negocio).OrderBy(x => x.Nombre).ToListAsync();
         var productoId = await db.Set<Producto>().Select(x => x.Id).FirstAsync();

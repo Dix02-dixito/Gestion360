@@ -14,7 +14,7 @@ npm ci
 npm start
 ```
 
-Abre `http://localhost:4200` en tu equipo. Ingresa con el correo y la contraseña que elegiste al ejecutar `--crear-admin`. La primera vez puedes elegir **Usar Mi día a día** para organizar tus finanzas sin RUC o completar el asistente de negocio, preferencias y cuentas. Puedes terminarlo sin crear cuentas. Para agregar personas, sigue la [guía de altas independientes](../README.md#uso-con-familiares-y-amigos). Las cifras de tus paneles proceden de la API.
+Abre `http://localhost:4200` en tu equipo. Ingresa con el correo y la contraseña que elegiste al ejecutar `--crear-admin`. La primera vez puedes elegir **Usar Mi día a día** para organizar tus finanzas o completar el asistente de negocio, preferencias y cuentas. En ambos casos puedes empezar sin RUC y sin crear cuentas. Para agregar personas, sigue la [guía de altas independientes](../README.md#uso-con-familiares-y-amigos). Las cifras de tus paneles proceden de la API.
 
 ## Configuración de la API
 
@@ -209,7 +209,7 @@ Los listados, el resumen y los informes disponen de GET en la ruta de consulta c
 
 Tras el inicio de sesión, `/inicio` consulta el avance del asistente y las preferencias del administrador. Si falta algún paso, abre la configuración del negocio. Cuando el asistente está completo, conserva un enlace interno válido o abre el panel preferido. Si no hay una preferencia guardada, muestra la selección de espacio. El menú del avatar permite volver a la selección. El interruptor «Usar este espacio al iniciar sesión» guarda la elección en la API.
 
-La configuración guarda los pasos de forma consecutiva. El primero valida el RUC de 11 dígitos. El segundo configura soles, IGV, stock mínimo, avisos y crédito. El logo se sube al seleccionarlo y se vuelve a consultar la versión del negocio. El tercero permite registrar cuentas. El botón «Guardar cuenta» las crea en la API inmediatamente.
+La configuración guarda los pasos de forma consecutiva. El primero permite dejar vacío el RUC, igual que el formulario de proveedores. Si escribes un número, se validan sus 11 dígitos. Puedes agregarlo o quitarlo al editar. El segundo configura soles, IGV, stock mínimo, avisos y crédito. El logo se sube al seleccionarlo y se vuelve a consultar la versión del negocio. El tercero permite registrar cuentas. El botón «Guardar cuenta» las crea en la API inmediatamente.
 
 Desde Perfil puedes cambiar el correo con la contraseña actual, actualizar la foto y elegir idioma, zona horaria, avisos y espacio de inicio. Después de cambiar la contraseña debes volver a iniciar sesión. Los importes se presentan en soles y las fechas de negocio en horario de Lima.
 

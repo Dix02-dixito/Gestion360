@@ -10,8 +10,8 @@
 
 
 export interface GuardarNegocio { 
-    nombre: string;
     ruc?: string | null;
+    nombre: string;
     rubro?: string | null;
     telefono?: string | null;
     direccion?: string | null;

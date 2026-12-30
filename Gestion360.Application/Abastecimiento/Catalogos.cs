@@ -12,9 +12,9 @@ public record FiltrosAbastecimiento : FiltrosPagina
     public EstadoRegistro? Estado { get; init; }
 }
 
-public sealed record DatosProveedor(string RazonSocial, string Ruc, string? Rubro = null, string? Contacto = null,
-    string? Telefono = null, EstadoRegistro Estado = EstadoRegistro.Activo, byte[]? RowVersion = null);
-public sealed record ProveedorDto(Guid Id, string RazonSocial, string Ruc, string? Rubro, string? Contacto,
+public sealed record DatosProveedor(string RazonSocial, string? Rubro = null, string? Contacto = null,
+    string? Telefono = null, EstadoRegistro Estado = EstadoRegistro.Activo, byte[]? RowVersion = null) : SolicitudConRuc;
+public sealed record ProveedorDto(Guid Id, string RazonSocial, string? Ruc, string? Rubro, string? Contacto,
     string? Telefono, decimal Deuda, EstadoRegistro Estado, byte[] RowVersion);
 public sealed record ListarProveedores(FiltrosAbastecimiento Filtros) : IRequest<Pagina<ProveedorDto>>;
 public sealed record VerProveedor(Guid Id) : IRequest<ProveedorDto>;
@@ -25,7 +25,7 @@ public sealed class ValidadorProveedor : AbstractValidator<GuardarProveedor>
     public ValidadorProveedor()
     {
         RuleFor(x => x.Datos.RazonSocial).NotEmpty().MaximumLength(240).OverridePropertyName("razonSocial");
-        RuleFor(x => x.Datos.Ruc).NotEmpty().Matches(@"^[0-9]{11}\z").WithMessage("El RUC debe tener 11 dígitos.").OverridePropertyName("ruc");
+        RuleFor(x => x.Datos.Ruc).Matches(SolicitudConRuc.Patron).WithMessage("El RUC debe tener 11 dígitos.").OverridePropertyName("ruc");
         RuleFor(x => x.Datos.Rubro).MaximumLength(240).OverridePropertyName("rubro");
         RuleFor(x => x.Datos.Contacto).MaximumLength(240).OverridePropertyName("contacto");
         RuleFor(x => x.Datos.Telefono).MaximumLength(40).OverridePropertyName("telefono");
@@ -52,7 +52,7 @@ public sealed class Proveedores(IDatos db) : IRequestHandler<ListarProveedores, 
         f.Validar("razonSocial", "ruc", "estado", "createdAt");
         var q = db.Leer<Proveedor>(f.Estado == EstadoRegistro.Archivado);
         if (f.Estado.HasValue) q = q.Where(p => p.Estado == f.Estado);
-        if (f.Texto.Length > 0) q = q.Where(p => p.RazonSocial.Contains(f.Texto) || p.Ruc.Contains(f.Texto) ||
+        if (f.Texto.Length > 0) q = q.Where(p => p.RazonSocial.Contains(f.Texto) || p.Ruc != null && p.Ruc.Contains(f.Texto) ||
             p.Contacto != null && p.Contacto.Contains(f.Texto));
         var orden = f.SortBy switch
         {
@@ -71,12 +71,12 @@ public sealed class Proveedores(IDatos db) : IRequestHandler<ListarProveedores, 
     {
         var d = r.Datos;
         var p = r.Id.HasValue ? await db.Exigir(db.Consultar<Proveedor>().Where(x => x.Id == r.Id), ct)
-            : new Proveedor { RazonSocial = d.RazonSocial, Ruc = d.Ruc };
+            : new Proveedor { RazonSocial = d.RazonSocial };
         if (r.Id.HasValue) p.VerificarVersion(d.RowVersion);
-        if (await db.Contar(db.Leer<Proveedor>(true).Where(x => x.Ruc == d.Ruc && x.Id != p.Id), ct) > 0)
+        if (d.Ruc != null && await db.Contar(db.Leer<Proveedor>(true).Where(x => x.Ruc == d.Ruc && x.Id != p.Id), ct) > 0)
             throw new ErrorApi(409, "Ya existe un proveedor con este RUC, incluso entre los archivados.");
         p.RazonSocial = d.RazonSocial.Trim();
-        p.Ruc = d.Ruc;
+        if (d.RucEnviado) p.Ruc = d.Ruc;
         p.Rubro = d.Rubro?.Trim();
         p.Contacto = d.Contacto?.Trim();
         p.Telefono = d.Telefono?.Trim();

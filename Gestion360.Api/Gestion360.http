@@ -98,14 +98,13 @@ Authorization: Bearer {{token}}
 GET {{base}}/negocio
 Authorization: Bearer {{token}}
 
-### Guardar negocio
+### Guardar negocio sin modificar el RUC
 PUT {{base}}/negocio
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "nombre":"Mi tienda",
-  "ruc":"20601234565",
   "rubro":"Periféricos gamer y moda DTF",
   "telefono":"999000360",
   "direccion":"C.C. Compuplaza, Av. Garcilaso de la Vega 1348, Lima",
@@ -633,7 +632,7 @@ Authorization: Bearer {{token}}
 GET {{base}}/proveedores?page=1&pageSize=10&sortBy=razonSocial&sortDir=asc
 Authorization: Bearer {{token}}
 
-### Crear proveedores
+### Crear proveedor sin RUC
 # @name altaProveedor
 POST {{base}}/proveedores
 Authorization: Bearer {{token}}
@@ -641,7 +640,6 @@ Content-Type: application/json
 
 {
   "razonSocial": "Estampados Industriales SAC",
-  "ruc": "20607891236",
   "rubro": "Textil",
   "contacto": "José Nieto",
   "telefono": "900221310"
@@ -652,7 +650,7 @@ Content-Type: application/json
 GET {{base}}/proveedores/{{idProveedor}}
 Authorization: Bearer {{token}}
 
-### Editar proveedores
+### Agregar el RUC al editar el proveedor
 PUT {{base}}/proveedores/{{idProveedor}}
 Authorization: Bearer {{token}}
 Content-Type: application/json
