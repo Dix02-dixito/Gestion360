@@ -1,6 +1,6 @@
 # Gestión360 · Frontend
 
-Las fases 1 a 5 incluyen la navegación entre espacios, la biblioteca de componentes y las primeras 22 vistas conectadas a la API ASP.NET Core. Ya puedes configurar tu negocio, consultar el inventario, vender, preparar pedidos, gestionar cobros y devoluciones y mantener el directorio de clientes. Las rutas de las fases 6 a 9 aún muestran vistas previas.
+Las fases 1 a 6 incluyen la navegación entre espacios, la biblioteca de componentes y las primeras 30 vistas conectadas a la API ASP.NET Core. Puedes configurar tu negocio, gestionar inventario y ventas, comprar al contado o a crédito, pagar a proveedores y producir a partir de recetas. Las rutas de las fases 7 a 9 aún muestran vistas previas.
 
 ## Instalación
 
@@ -49,12 +49,12 @@ El generador `typescript-angular` utiliza las plantillas ajustadas por `herramie
 - `src/app/nucleo` contiene el cliente, guards, interceptores, servicios de sesión, notificaciones y búsqueda, signals y utilidades.
 - `src/app/diseno` reúne las estructuras de acceso y navegación, el menú y la barra superior.
 - `src/app/compartido` agrupa componentes de interfaz, formularios, modelos, directivas y pipes.
-- `src/app/paginas` reúne las vistas de acceso, configuración, inventario y ventas, el resumen de navegación y la galería de desarrollo.
+- `src/app/paginas` reúne las vistas de acceso, configuración, inventario, ventas, compras y producción, el resumen de navegación y la galería de desarrollo.
 - `src/estilos` reúne los tokens, estilos base, animaciones, reglas responsive y tamaños de gráficos.
 
 La aplicación usa Angular 22 con componentes standalone, OnPush y TypeScript estricto. Inter se sirve localmente. Los íconos provienen de `@lucide/angular`, sucesor oficial de `lucide-angular` compatible con Angular 22. Los menús y la confirmación usan CDK Overlay. Los gráficos usan Chart.js 4 y ng2-charts en las vistas que los necesitan.
 
-## Vistas y rutas disponibles hasta la fase 5
+## Vistas y rutas disponibles hasta la fase 6
 
 Los endpoints de la tabla son relativos a `/api/v1`.
 
@@ -82,6 +82,14 @@ Los endpoints de la tabla son relativos a `/api/v1`.
 | 20 Cobros                    | `/negocio/cuentas-por-cobrar`                               | CobrosComponent, ModalOperacionComponent                                     | GET `/cuentas-por-cobrar`, `/cuentas-por-cobrar/exportar`, `/clientes`, `/cuentas`, `/ventas/{id}`, POST `/cobros`                                                                                                                                                                                        |
 | 21 Devoluciones              | `/negocio/devoluciones`                                     | DevolucionesComponent, EditorDevolucionComponent, AprobarDevolucionComponent | GET `/ventas`, `/ventas/{id}`, `/pedidos/{id}`, `/cuentas`, `/devoluciones/exportar`, GET y POST `/devoluciones`, PUT `/devoluciones/{id}`, POST `/devoluciones/{id}/aprobar` y `/rechazar`, PATCH `/devoluciones/{id}/archivar` y `/restaurar`                                                           |
 | 22 Clientes                  | `/negocio/clientes`, `/negocio/clientes/:id`                | ClientesComponent, PaginaMantenimientoComponent                              | GET y POST `/clientes`, GET `/clientes/exportar`, GET y PUT `/clientes/{id}`, PATCH `/clientes/{id}/archivar`, `/clientes/{id}/restaurar`                                                                                                                                                                 |
+| 23 Historial de compras      | `/negocio/compras`                                          | HistorialComprasComponent, PanelCompraComponent                              | GET `/compras`, `/compras/{id}`, `/compras/exportar`, `/proveedores`, `/archivos/{id}`, POST `/compras/{id}/adjunto`, `/compras/{id}/anular`                                                                                                                                                              |
+| 24 Registrar compra          | `/negocio/compras/nueva`                                    | FormularioCompraComponent, EditorCostosComponent                             | GET `/proveedores`, `/productos`, `/materias-primas`, `/cuentas`, POST `/compras`                                                                                                                                                                                                                         |
+| 25 Proveedores               | `/negocio/proveedores`                                      | ProveedoresComponent, PaginaMantenimientoComponent                           | GET y POST `/proveedores`, PUT `/proveedores/{id}`, PATCH `/proveedores/{id}/archivar`, `/proveedores/{id}/restaurar`, GET `/proveedores/exportar`                                                                                                                                                        |
+| 26 Cuentas por pagar         | `/negocio/cuentas-por-pagar`                                | CuentasPorPagarComponent, ModalOperacionComponent                            | GET `/cuentas-por-pagar`, `/cuentas-por-pagar/exportar`, `/proveedores`, `/cuentas`, `/compras/{id}`, POST `/pagos-proveedor`                                                                                                                                                                             |
+| 27 Materias primas           | `/negocio/materias-primas`                                  | MateriasPrimasComponent, PaginaMantenimientoComponent                        | GET `/proveedores`, GET y POST `/materias-primas`, PUT `/materias-primas/{id}`, PATCH `/materias-primas/{id}/archivar`, `/materias-primas/{id}/restaurar`, GET `/materias-primas/exportar`                                                                                                                |
+| 28 Recetas y costos          | `/negocio/recetas`                                          | RecetasCostosComponent, EditorRecetaComponent, SimuladorPrecioComponent      | GET y POST `/recetas`, GET y PUT `/recetas/{id}`, PATCH `/recetas/{id}/archivar` y `/restaurar`, GET `/productos`, `/materias-primas`, `/recetas/{id}/costeo`, `/recetas/{id}/simular-precio?precio=…`. Listado, costeo y simulación admiten `/exportar`.                                                 |
+| 29 Lotes de producción       | `/negocio/lotes`                                            | LotesProduccionComponent, DetalleLoteComponent, TerminarLoteComponent        | GET `/lotes`, `/lotes/{id}`, `/lotes/exportar`, `/recetas`, `/productos`, POST `/lotes/{id}/terminar`                                                                                                                                                                                                     |
+| 30 Registrar producción      | `/negocio/lotes/nuevo`, `?recetaId=…`                       | RegistroProduccionComponent, ResultadoProduccionComponent                    | GET `/recetas`, `/recetas/{id}/costeo`, `/recetas/{id}/disponibilidad?lotes=…`, `/recetas/{id}/disponibilidad/exportar`, POST `/lotes`                                                                                                                                                                    |
 | Navegación protegida         | Rutas con sesión                                            | EstructuraPrincipalComponent, MenuLateralComponent, BarraSuperiorComponent   | GET `/perfil`, GET `/notificaciones`, PATCH `/notificaciones/{id}/leer`, POST `/auth/logout`                                                                                                                                                                                                              |
 | Buscador global              | Barra superior                                              | BarraSuperiorComponent                                                       | GET `/productos`, `/clientes`, `/pedidos`                                                                                                                                                                                                                                                                 |
 | Resumen de Mi día a día      | `/personal/panel`                                           | ResumenComponent                                                             | GET `/personal/dashboard?periodo=…`, `/personal/dashboard/exportar`                                                                                                                                                                                                                                       |
@@ -96,7 +104,7 @@ Las tablas de productos y existencias comparten filtros por categoría, situaci�
 
 El margen se calcula sobre el precio de venta. El alta utiliza el stock mínimo del negocio como valor inicial. Si falla la carga de una imagen tras guardar, puedes reintentar la subida sin repetir el alta. Desde la ficha puedes añadir imágenes, elegir la principal y eliminar una imagen previa confirmación.
 
-«Reponer» abre un ajuste positivo para corregir un conteo. Una compra a proveedor se registra por separado en el módulo de compras de la fase 6. Los ajustes manuales requieren un producto activo, una cantidad entera positiva, un motivo y confirmación. Al editar o ajustar se envía `rowVersion`. Si la API devuelve 409, vuelve a cargar los valores antes de confirmar un nuevo cambio.
+«Reponer» abre un ajuste positivo para corregir un conteo. Una compra a proveedor se registra por separado en «Registrar compra». Los ajustes manuales requieren un producto activo, una cantidad entera positiva, un motivo y confirmación. Al editar o ajustar se envía `rowVersion`. Si la API devuelve 409, vuelve a cargar los valores antes de confirmar un nuevo cambio.
 
 El historial de movimientos es de solo lectura. Al abrir una fila puedes ver el documento de origen. Las fechas explícitas reemplazan el período global para la consulta y la exportación.
 
@@ -120,6 +128,24 @@ En «Cobrar» elige la cuenta del negocio, el medio de pago y el importe recibid
 El modal de cobro valida el importe frente al saldo del documento. En una devolución, busca la venta y elige un producto. El selector muestra las unidades disponibles después de descontar solicitudes pendientes, en revisión y aprobadas, incluidas las aprobadas archivadas. Al editar, excluye la propia solicitud del cálculo. Para aprobar un reembolso positivo elige una cuenta del negocio con saldo suficiente.
 
 Las búsquedas de clientes y pedidos de la barra superior abren sus fichas directamente. Las tablas conservan los filtros. Las fechas explícitas tienen prioridad sobre el período global, también al exportar. Las miniaturas usan las imágenes de la API y muestran un ícono según el producto cuando no tiene imagen.
+
+## Compras y producción
+
+### Registrar y pagar una compra
+
+1. Elige el proveedor activo, la fecha de Lima y el número de comprobante. Puedes combinar productos y materias primas. El editor precarga el costo del catálogo y permite ajustarlo por línea. Para repetir un artículo, edita su cantidad.
+2. Ingresa costos unitarios finales, con IGV incluido. La API suma los importes de las líneas redondeados a céntimos. El resumen desglosa la base y el IGV del 18 % bajo el supuesto de que todos los artículos están gravados. La API persiste el total y los costos unitarios.
+3. Al contado, selecciona una cuenta del negocio con saldo suficiente. A crédito, elige 15 o 30 días. La pantalla anticipa el vencimiento y la API registra la obligación. Ambas opciones incorporan las existencias al guardar.
+4. Desde el historial abre una fila para adjuntar una foto o un PDF de hasta 5 MB, descargar el comprobante y revisar pagos. Reemplazar un adjunto o anular la compra requiere confirmación. La anulación revierte las entradas y los pagos si la API valida la operación.
+
+En Cuentas por pagar, el período corresponde al vencimiento. Por ejemplo, una compra a 30 días del 15 de enero vence el 14 de febrero. Selecciona las fechas que incluyan ese día para localizarla. El modal permite abonos parciales o el pago completo y valida el saldo del documento y de la cuenta de origen.
+
+### Costear una receta y producir
+
+- Para las materias primas usa cantidades enteras en `und` y hasta dos decimales en `kg`, `g`, `l` o `m`. Modificar el stock registra el ajuste correspondiente. La API protege los cambios de unidad cuando ya hay existencias, movimientos o recetas.
+- En Recetas y costos selecciona el producto final, su rendimiento por lote, materiales, mano de obra y costos indirectos. El costo unitario y el margen se calculan en la API. El simulador permite probar precios sin modificar el producto. La lista, el costeo y la simulación tienen descargas independientes.
+- «Producir» abre la receta seleccionada. Al cambiar el número de lotes se consulta la disponibilidad y se muestran las cantidades necesarias, el saldo de cada insumo y los faltantes. El registro se bloquea si falta algún material.
+- «Iniciar lote» consume los insumos. Desde Lotes de producción, «Terminar lote» registra las unidades obtenidas, las falladas y el motivo si hubo pérdidas. Solo se añade al producto final la cantidad obtenida. El cierre envía `rowVersion` y conserva los costos históricos del lote. Si ya conoces el resultado, activa «Terminar al registrar» para hacer ambas operaciones juntas.
 
 ## Acceso y configuración
 

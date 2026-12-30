@@ -1,0 +1,97 @@
+<g-encabezado-pagina
+  titulo="Registrar producción"
+  [migas]="[{ nombre: 'Lotes', ruta: '/negocio/lotes' }]"
+  subtitulo="Elige una receta y comprueba la disponibilidad antes de consumir los insumos."
+/>
+@if (recetas.datos(); as lista) {
+  @if (lista.length) {
+    <form class="rejilla-doble" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+      <div class="pila">
+        <g-tarjeta titulo="Datos de producción"
+          ><g-formulario-dinamico [formulario]="formulario" [campos]="campos()"
+        /></g-tarjeta>
+        @if (terminado()) {
+          <g-tarjeta titulo="Resultado de la producción"
+            ><g-resultado-produccion [resultado]="resultado" [planificadas]="plan()"
+          /></g-tarjeta>
+        }
+        <g-tarjeta titulo="Insumos necesarios">
+          <g-boton-icono
+            accionesTarjeta
+            [icono]="iconos.descargar"
+            etiqueta="Exportar disponibilidad"
+            [deshabilitado]="!consulta.datos()"
+            (click)="exportar()"
+          />
+          @if (!receta()) {
+            <p class="detalle">Selecciona la receta para calcular los insumos.</p>
+          } @else if (!numeroValido()) {
+            <p class="detalle">Indica un número entero de lotes mayor que cero.</p>
+          } @else if (plan() > 2147483647) {
+            <g-alerta tono="aviso">La cantidad planificada es demasiado grande.</g-alerta>
+          } @else if (consulta.datos(); as d) {
+            <div class="pila">
+              @for (i of d.insumos; track i.materiaPrimaId) {
+                <div>
+                  <g-elemento-lista [titulo]="i.nombre" [subtitulo]="i.ayuda" [valor]="i.necesidad" />
+                  <g-barra-progreso
+                    [valor]="i.nivel"
+                    [etiqueta]="i.nombre"
+                    [tono]="i.alerta ? 'peligro' : 'normal'"
+                  />
+                  @if (i.alerta) {
+                    <p class="error">{{ i.alerta }}</p>
+                  }
+                </div>
+              }
+            </div>
+          } @else if (numero() > 0) {
+            <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+          }
+        </g-tarjeta>
+      </div>
+      <aside>
+        <g-tarjeta titulo="Resumen de producción"
+          ><div class="pila">
+            @if (consulta.datos(); as d) {
+              <g-lista-detalle [datos]="d.detalle" />
+              <g-elemento-lista titulo="Costo total" [valor]="dinero(d.costo)" />
+              @if (d.disponible) {
+                <g-alerta tono="ok"
+                  >Insumos suficientes. Al guardar se descontarán las cantidades indicadas.</g-alerta
+                >
+              } @else {
+                <g-alerta tono="peligro">Insumos insuficientes. {{ d.limite }}</g-alerta>
+              }
+            } @else {
+              <p class="detalle">El costo se calcula según la receta y el número de lotes.</p>
+            }
+            @if (accion.error()) {
+              <g-alerta tono="peligro"
+                >{{ accion.error() }}
+                <g-boton tamano="sm" variante="secundario" (click)="consulta.recargar()"
+                  >Actualizar disponibilidad</g-boton
+                ></g-alerta
+              >
+            }
+            <g-boton
+              tipo="submit"
+              [bloque]="true"
+              [icono]="iconos.registrar"
+              [deshabilitado]="!listo()"
+              [cargando]="accion.ocupada()"
+              >{{ terminado() ? 'Registrar y terminar' : 'Iniciar lote' }}</g-boton
+            >
+            <a class="boton secundario" routerLink="/negocio/lotes">Cancelar</a>
+          </div></g-tarjeta
+        >
+      </aside>
+    </form>
+  } @else {
+    <g-alerta tono="aviso"
+      >Primero debes crear una <a routerLink="/negocio/recetas">receta activa</a>.</g-alerta
+    >
+  }
+} @else {
+  <g-estado-consulta [fallo]="recetas.fallo()" (reintentar)="recetas.recargar()" />
+}

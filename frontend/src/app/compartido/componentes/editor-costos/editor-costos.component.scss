@@ -1,0 +1,81 @@
+:host {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(80px, 1fr) minmax(122px, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.editor.receta {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+}
+label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.control {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 400;
+}
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.linea {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 6px;
+  border-top: 1px solid var(--borde-2);
+  padding-top: 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+strong {
+  font-weight: 600;
+}
+.vacio {
+  padding: 14px 0;
+  text-align: center;
+}
+@container (max-width:585px) {
+  .editor,
+  .editor.receta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editor label:first-child,
+  .editor:not(.receta) g-boton {
+    grid-column: 1/-1;
+  }
+}
+@container (max-width:330px) {
+  .linea {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .linea > div {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .linea > strong {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .linea g-boton-icono {
+    grid-row: 1;
+  }
+}
+@media (max-width: 640px) {
+  .editor,
+  .editor.receta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

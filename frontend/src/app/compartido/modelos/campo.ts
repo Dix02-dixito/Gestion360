@@ -30,6 +30,7 @@ export interface Campo {
   maximoCaracteres?: number;
   ancho?: 'completo' | 'mitad';
   validadores?: ValidatorFn[];
+  revalidarCon?: string;
   deshabilitado?: boolean;
 }
 export function crearFormulario(campos: readonly Campo[], valores: Valores = {}): Formulario {
@@ -51,6 +52,14 @@ export function crearFormulario(campos: readonly Campo[], valores: Valores = {})
     grupo.addControl(
       campo.clave,
       new FormControl<ValorCampo>({ value: valor, disabled: !!campo.deshabilitado }, reglas),
+    );
+  }
+  for (const { clave, revalidarCon } of campos) {
+    if (!revalidarCon) continue;
+    const dependiente = grupo.controls[clave];
+    dependiente.updateValueAndValidity();
+    grupo.controls[revalidarCon].valueChanges.subscribe(() =>
+      dependiente.updateValueAndValidity({ onlySelf: true }),
     );
   }
   return grupo;

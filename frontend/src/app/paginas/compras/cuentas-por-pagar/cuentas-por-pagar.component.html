@@ -1,0 +1,21 @@
+<ng-template #acciones let-d
+  ><g-boton-icono [icono]="iconos.ver" etiqueta="Ver compra" (click)="ver(d)" />
+  @if (d.saldoPendiente > 0) {
+    <g-boton [icono]="iconos.pagar" tamano="sm" (click)="pagar(d)">Pagar</g-boton>
+  }
+</ng-template>
+<g-listado-operaciones
+  clave="cuentas-por-pagar"
+  titulo="Cuentas por pagar"
+  subtitulo="El período filtra por fecha de vencimiento. Abre una compra para consultar sus pagos."
+  buscar="Buscar por proveedor o comprobante…"
+  [acciones]="acciones"
+  [indicadores]="indicadores()"
+  [filtros]="filtros()"
+  [falloFiltros]="proveedores.fallo()"
+  (reintentar)="proveedores.recargar()"
+  [columnas]="columnas"
+  [fuente]="fuente"
+  [exportar]="exportar"
+  (seleccionar)="ver($event)"
+/>

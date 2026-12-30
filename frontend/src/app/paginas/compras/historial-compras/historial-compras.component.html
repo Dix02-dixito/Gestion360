@@ -1,0 +1,22 @@
+<ng-template #acciones let-c>
+  <g-boton-icono
+    [icono]="c.adjuntoId ? iconos.archivo : iconos.ver"
+    [etiqueta]="c.adjuntoId ? 'Ver compra con adjunto' : 'Ver compra'"
+    (click)="ver(c)"
+  />
+</ng-template>
+<g-listado-operaciones
+  clave="compras"
+  titulo="Historial de compras"
+  subtitulo="Revisa los ingresos de mercadería, tus comprobantes y pagos."
+  buscar="Buscar por comprobante o proveedor…"
+  [alta]="{ ruta: '/negocio/compras/nueva', texto: 'Registrar compra' }"
+  [acciones]="acciones"
+  [filtros]="filtros()"
+  [falloFiltros]="proveedores.fallo()"
+  (reintentar)="proveedores.recargar()"
+  [columnas]="columnas"
+  [fuente]="fuente"
+  [exportar]="exportar"
+  (seleccionar)="ver($event)"
+/>

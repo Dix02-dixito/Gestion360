@@ -11,6 +11,7 @@ export class InsigniaEstadoComponent {
   readonly estado = input.required<string>();
   private readonly tonos: Record<string, string> = {
     Activo: 'ok',
+    Registrada: 'ok',
     Pagada: 'ok',
     Pagado: 'ok',
     Entregado: 'ok',

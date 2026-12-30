@@ -1,0 +1,21 @@
+<ng-template #acciones let-l>
+  <g-boton-icono [icono]="iconos.ver" etiqueta="Ver lote" (click)="ver(l)" />
+  @if (l.estado === 'EnProceso') {
+    <g-boton-icono [icono]="iconos.terminar" etiqueta="Terminar lote" (click)="terminar(l)" />
+  }
+</ng-template>
+<g-listado-operaciones
+  clave="lotes"
+  titulo="Lotes de producción"
+  subtitulo="Compara la producción prevista con el resultado de cada lote."
+  buscar="Buscar por receta, producto o responsable…"
+  [alta]="{ ruta: '/negocio/lotes/nuevo', texto: 'Registrar producción' }"
+  [acciones]="acciones"
+  [filtros]="filtros()"
+  [falloFiltros]="consulta.fallo()"
+  (reintentar)="consulta.recargar()"
+  [columnas]="columnas"
+  [fuente]="fuente"
+  [exportar]="exportar"
+  (seleccionar)="ver($event)"
+/>

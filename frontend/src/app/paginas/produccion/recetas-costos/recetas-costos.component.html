@@ -1,0 +1,124 @@
+<g-encabezado-pagina
+  titulo="Recetas y costos"
+  subtitulo="Calcula el costo de producción y compara precios de venta."
+>
+  <g-boton acciones variante="secundario" [icono]="iconos.descargar" (click)="exportar()"
+    >Exportar</g-boton
+  >
+  <g-boton acciones [icono]="iconos.alta" (click)="editar(null)">Nueva receta</g-boton>
+</g-encabezado-pagina>
+<div class="pila">
+  @if (productos.fallo()) {
+    <g-alerta tono="aviso"
+      >No se pudo cargar el filtro de productos.
+      <g-boton tamano="sm" (click)="productos.recargar()">Reintentar</g-boton></g-alerta
+    >
+  }
+  <g-barra-filtros
+    ejemplo="Buscar receta o producto…"
+    [filtros]="filtros()"
+    [seleccion]="seleccion().filtros"
+    [activo]="filtrado()"
+    [texto]="seleccion().search ?? ''"
+    (buscar)="cambiar({ search: $event || undefined })"
+    (filtrar)="filtrar($event)"
+    (limpiar)="limpiar()"
+  />
+  @if (lista.datos(); as pagina) {
+    @if (actual(); as r) {
+      @if (ficha.datos(); as d) {
+        <g-indicadores [datos]="d.indicadores" />
+      }
+      <div class="rejilla-inversa">
+        <aside>
+          <g-tarjeta titulo="Mis recetas" [subtitulo]="pagina.totalItems + ' en la lista'">
+            <div class="recetas">
+              @for (item of pagina.items; track item.id) {
+                <button
+                  type="button"
+                  [attr.aria-pressed]="item.id === r.id"
+                  (click)="elegido.set(item.id)"
+                >
+                  <svg [lucideIcon]="iconos.receta"></svg>
+                  <span
+                    ><strong>{{ item.nombre }}</strong
+                    ><small
+                      >{{ item.numeroInsumos }} insumos · Rinde {{ item.rendimiento }} und</small
+                    ></span
+                  >
+                </button>
+              }
+            </div>
+            @if (pagina.totalPages > 1) {
+              <g-paginacion
+                [total]="pagina.totalItems"
+                [pagina]="pagina.page"
+                [tamano]="pagina.pageSize"
+                (cambiar)="cambiar({ page: $event })"
+              />
+            }
+          </g-tarjeta>
+        </aside>
+        <div class="pila">
+          @if (r.estado === 'Archivado') {
+            <g-tarjeta [titulo]="r.nombre" [subtitulo]="r.producto">
+              <g-boton [icono]="iconos.restaurar" (click)="archivo(r)" [cargando]="accion.ocupada()"
+                >Restaurar</g-boton
+              >
+            </g-tarjeta>
+          } @else if (ficha.datos(); as d) {
+            <g-tarjeta [titulo]="r.nombre" [subtitulo]="r.producto">
+              <g-insignia-estado accionesTarjeta [estado]="r.estado" />
+              <div class="acciones-ficha">
+                @if (r.estado === 'Activo') {
+                  <a class="boton" routerLink="/negocio/lotes/nuevo" [queryParams]="{ recetaId: r.id }"
+                    ><svg [lucideIcon]="iconos.producir"></svg>Producir</a
+                  >
+                }
+                <g-boton variante="secundario" [icono]="iconos.editar" (click)="editar(d.receta)"
+                  >Editar receta</g-boton
+                >
+                <g-boton-icono
+                  etiqueta="Exportar costeo"
+                  [icono]="iconos.descargar"
+                  (click)="exportar(r.id)"
+                />
+                <g-boton-icono
+                  etiqueta="Archivar"
+                  [icono]="iconos.archivar"
+                  [deshabilitado]="accion.ocupada()"
+                  (click)="archivo(r)"
+                />
+              </div>
+              <g-tabla-insumos [insumos]="d.c.insumos" />
+            </g-tarjeta>
+            <div class="analisis">
+              <g-tarjeta titulo="Distribución del costo"
+                ><g-grafico
+                  [configuracion]="d.grafico"
+                  etiqueta="Costos por lote"
+                  tamano="sm" /><g-lista-detalle [datos]="d.desglose"
+              /></g-tarjeta>
+              <g-simulador-precio [recetaId]="r.id" [inicial]="d.c.precio" />
+            </div>
+          } @else {
+            <g-estado-consulta [fallo]="ficha.fallo()" (reintentar)="ficha.recargar()" />
+          }
+          @if (accion.error()) {
+            <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+          }
+        </div>
+      </div>
+    } @else {
+      <g-tarjeta
+        ><g-estado-vacio
+          titulo="Sin recetas"
+          texto="Crea una receta o prueba otra búsqueda."
+          [filtrado]="filtrado()"
+          (limpiar)="limpiar()"
+      /></g-tarjeta>
+    }
+  } @else {
+    <g-estado-consulta [fallo]="lista.fallo()" (reintentar)="lista.recargar()" />
+  }
+</div>

@@ -1,0 +1,55 @@
+<g-encabezado-pagina
+  titulo="Registrar compra"
+  [migas]="[{ nombre: 'Compras', ruta: '/negocio/compras' }]"
+  subtitulo="Ingresa los productos o insumos recibidos y define cómo pagarás."
+/>
+@if (consulta.datos(); as d) {
+  @if (!d.proveedores.length || !d.catalogo.articulos.length) {
+    <g-alerta tono="aviso"
+      >Necesitas <a routerLink="/negocio/proveedores">proveedores</a> y
+      <a routerLink="/negocio/productos">productos</a> o
+      <a routerLink="/negocio/materias-primas">materias primas</a> activos.</g-alerta
+    >
+  } @else {
+    <form class="rejilla-doble" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+      <div class="pila">
+        <g-tarjeta titulo="Datos de la compra"
+          ><g-formulario-dinamico [formulario]="formulario" [campos]="campos()"
+        /></g-tarjeta>
+        <g-tarjeta titulo="Artículos" subtitulo="Ingresa el costo por unidad con IGV incluido."
+          ><g-editor-costos [articulos]="d.catalogo.articulos" [modelo]="lineas"
+        /></g-tarjeta>
+      </div>
+      <aside>
+        <g-tarjeta titulo="Resumen de compra"
+          ><div class="pila">
+            <g-resumen-importes [datos]="resumen()" />
+            <g-formulario-dinamico [formulario]="formulario" [campos]="pago()" />
+            @if (insuficiente()) {
+              <g-alerta tono="peligro">Saldo insuficiente en la cuenta de origen.</g-alerta>
+            } @else if (contado() && !d.cuentas.length) {
+              <g-alerta tono="aviso">Necesitas una cuenta activa para pagar al contado.</g-alerta>
+            }
+            @if (vence()) {
+              <g-alerta>Se generará una cuenta por pagar con vencimiento el {{ vence() }}.</g-alerta>
+            }
+            @if (accion.error()) {
+              <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+            }
+            <g-boton
+              tipo="submit"
+              [bloque]="true"
+              [icono]="icono"
+              [cargando]="accion.ocupada()"
+              [deshabilitado]="!lineas.valida() || insuficiente()"
+              >Registrar compra</g-boton
+            >
+            <a class="boton secundario" routerLink="/negocio/compras">Cancelar</a>
+          </div></g-tarjeta
+        >
+      </aside>
+    </form>
+  }
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

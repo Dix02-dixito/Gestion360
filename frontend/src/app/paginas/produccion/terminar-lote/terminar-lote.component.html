@@ -1,0 +1,21 @@
+<g-modal titulo="Terminar lote" [icono]="icono">
+  <form id="terminar" class="pila" [formGroup]="resultado.formulario" (ngSubmit)="guardar()" novalidate>
+    <p>
+      Se agregarán al inventario las unidades obtenidas de <strong>{{ lote.producto }}</strong>. Los
+      insumos ya se descontaron al iniciar la producción.
+    </p>
+    <g-resultado-produccion [resultado]="resultado" [planificadas]="lote.unidadesPlanificadas" />
+    @if (accion.error()) {
+      <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+    }
+  </form>
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">Cancelar</g-boton>
+  <g-boton
+    pie
+    tipo="submit"
+    formulario="terminar"
+    [cargando]="accion.ocupada()"
+    [deshabilitado]="accion.conflicto()"
+    >Terminar lote</g-boton
+  ></g-modal
+>

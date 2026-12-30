@@ -1,0 +1,22 @@
+<g-panel-lateral titulo="Detalle de lote" [subtitulo]="consulta.datos()?.lote?.receta ?? ''">
+  @if (consulta.datos(); as d) {
+    <div class="pila">
+      <g-insignia-estado [estado]="d.lote.estado" />
+      <g-lista-detalle [datos]="d.datos" />
+      <h3>Consumo de insumos</h3>
+      <g-tabla-insumos [insumos]="d.lote.consumos" />
+      <h3>Costos del lote</h3>
+      <g-lista-detalle [datos]="d.costos" />
+    </div>
+  } @else {
+    <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+  }
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">Cerrar</g-boton>
+  <ng-container pie>
+    @if (consulta.datos()?.lote; as lote) {
+      @if (lote.estado === 'EnProceso') {
+        <g-boton (click)="terminar(lote)">Terminar lote</g-boton>
+      }
+    }
+  </ng-container></g-panel-lateral
+>

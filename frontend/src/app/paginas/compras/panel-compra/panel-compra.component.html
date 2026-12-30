@@ -1,0 +1,77 @@
+<g-panel-lateral titulo="Detalle de compra" [subtitulo]="consulta.datos()?.compra?.comprobante ?? ''">
+  @if (consulta.datos(); as d) {
+    @let c = d.compra;
+    <div class="pila">
+      <g-insignia-estado [estado]="c.estado" />
+      <g-lista-detalle [datos]="d.datos" />
+      <section>
+        <h3>Artículos recibidos</h3>
+        <g-lineas-documento [lineas]="d.lineas" /><g-resumen-importes [datos]="d.resumen" />
+      </section>
+      @if (c.pagos.length) {
+        <section>
+          <h3>Historial de pagos</h3>
+          @for (p of c.pagos; track p.id) {
+            <g-elemento-lista
+              [titulo]="p.anuladoEn ? 'Pago anulado' : 'Pago a proveedor'"
+              [subtitulo]="fecha(p.fecha)"
+              [valor]="dinero(p.monto)"
+            />
+          }
+        </section>
+      }
+      <h3>Comprobante adjunto</h3>
+      <div class="acciones-ficha">
+        @if (c.adjuntoId; as id) {
+          <g-boton
+            variante="secundario"
+            [icono]="iconos.descargar"
+            [cargando]="descarga.ocupada()"
+            textoCarga="Descargando…"
+            (click)="descargar(id)"
+            >Descargar</g-boton
+          >
+        }
+        @if (c.estado === 'Registrada') {
+          <input
+            #archivo
+            hidden
+            type="file"
+            accept="application/pdf,image/jpeg,image/png,image/webp"
+            (change)="adjuntar(archivo, c)"
+          />
+          <g-boton
+            variante="secundario"
+            [icono]="iconos.adjuntar"
+            [deshabilitado]="accion.ocupada()"
+            (click)="archivo.click()"
+            >{{ c.adjuntoId ? 'Reemplazar' : 'Adjuntar comprobante' }}</g-boton
+          >
+        } @else if (!c.adjuntoId) {
+          <p class="detalle">Sin adjunto</p>
+        }
+      </div>
+      @if (c.estado === 'Registrada') {
+        <p class="detalle">PDF, JPG, PNG o WebP de hasta 5 MB.</p>
+      }
+      @if (progreso()) {
+        <g-barra-progreso etiqueta="Subiendo comprobante" [valor]="progreso()" />
+      }
+      @if (aviso() || accion.error()) {
+        <g-alerta tono="peligro">{{ aviso() || accion.error() }}</g-alerta>
+      }
+    </div>
+  } @else {
+    <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+  }
+  <ng-container pie>
+    @if (consulta.datos()?.compra; as c) {
+      @if (c.estado === 'Registrada') {
+        <g-boton variante="peligro" [deshabilitado]="accion.ocupada()" (click)="anular(c)"
+          >Anular compra</g-boton
+        >
+      }
+    }
+    <g-boton variante="secundario" (click)="capa.cancelar()">Cerrar</g-boton>
+  </ng-container></g-panel-lateral
+>

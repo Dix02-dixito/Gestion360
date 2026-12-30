@@ -1,0 +1,86 @@
+@if (!modelo().receta) {
+  <g-control-segmentado
+    etiqueta="Tipo de artículo"
+    [opciones]="[
+      { valor: 'Producto', etiqueta: 'Producto' },
+      { valor: 'MateriaPrima', etiqueta: 'Materia prima' },
+    ]"
+    [valor]="tipo.value"
+    (valorChange)="tipo.setValue($event === 'Producto' ? 'Producto' : 'MateriaPrima')"
+  />
+}
+<div class="editor" [class.receta]="modelo().receta">
+  <label>
+    {{ modelo().receta ? 'Insumo' : 'Artículo' }}
+    <select class="control" [formControl]="id">
+      <option value="">Selecciona una opción</option>
+      @for (a of lista(); track a.id) {
+        <option [value]="a.id">{{ a.nombre }} · {{ a.unidad }}</option>
+      }
+    </select></label
+  >
+  <label
+    >Cantidad<input
+      type="number"
+      class="control mono"
+      [formControl]="unidades"
+      min="0.01"
+      [step]="articulo()?.unidad === 'und' ? 1 : 0.01"
+  /></label>
+  @if (!modelo().receta) {
+    <label
+      >Costo unitario (S/)<input
+        class="control mono"
+        type="number"
+        min="0.01"
+        step="0.01"
+        [formControl]="costo"
+    /></label>
+  }
+  <g-boton
+    [icono]="editando() ? iconos.guardar : iconos.agregar"
+    variante="secundario"
+    (click)="agregar()"
+    >{{ editando() ? 'Aplicar' : 'Agregar' }}</g-boton
+  >
+</div>
+@if (ayuda() || editando()) {
+  <div class="info">
+    <span class="detalle">{{ ayuda() }}</span><g-boton
+      variante="fantasma"
+      tamano="sm"
+      (click)="limpiar()"
+      >{{ editando() ? 'Cancelar edición' : 'Limpiar' }}</g-boton
+    >
+  </div>
+}
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@for (l of modelo().lineas(); track l.articulo.id) {
+  <div class="linea">
+    <div>
+      <strong>{{ l.articulo.nombre }}</strong>
+      <p class="detalle mono">{{ cantidad(l.cantidad, l.articulo.unidad) }} × {{ dinero(l.costo) }}</p>
+    </div>
+    <strong class="mono">{{ dinero(l.importe) }}</strong>
+    <g-boton-icono
+      [icono]="iconos.editar"
+      [etiqueta]="'Editar ' + l.articulo.nombre"
+      (click)="editar(l)"
+    />
+    <g-boton-icono
+      [icono]="iconos.quitar"
+      [etiqueta]="'Quitar ' + l.articulo.nombre"
+      [peligro]="true"
+      (click)="quitar(l.articulo.id)"
+    />
+  </div>
+} @empty {
+  <p class="detalle vacio">
+    Agrega al menos {{ modelo().receta ? 'un insumo' : 'un artículo' }} para continuar.
+  </p>
+}
+@if (modelo().pendiente()) {
+  <p class="detalle">Aplica o descarta la línea en edición antes de guardar.</p>
+}

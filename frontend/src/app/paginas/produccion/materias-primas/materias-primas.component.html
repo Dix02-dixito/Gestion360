@@ -1,0 +1,5 @@
+@if (proveedores.datos()) {
+  <g-pagina-mantenimiento [configuracion]="config()" />
+} @else {
+  <g-estado-consulta [fallo]="proveedores.fallo()" (reintentar)="proveedores.recargar()" />
+}

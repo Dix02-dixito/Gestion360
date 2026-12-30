@@ -1,0 +1,8 @@
+<div class="pila">
+  <g-formulario-dinamico [formulario]="resultado().formulario" [campos]="resultado().campos()" />
+  <g-elemento-lista
+    titulo="Rendimiento"
+    [subtitulo]="planificadas() + ' unidades planificadas'"
+    [valor]="tasa()"
+  />
+</div>

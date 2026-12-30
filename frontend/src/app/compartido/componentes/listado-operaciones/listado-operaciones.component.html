@@ -1,0 +1,35 @@
+<g-encabezado-pagina [titulo]="titulo()" [subtitulo]="subtitulo()">
+  <ng-container acciones>
+    @if (alta(); as enlace) {
+      <a class="boton" [routerLink]="enlace.ruta"><svg [lucideIcon]="nuevo"></svg>{{ enlace.texto }}</a>
+    }
+  </ng-container>
+</g-encabezado-pagina>
+<div class="pila">
+  @if (indicadores().length && lista.estado() === 'datos') {
+    <g-indicadores [datos]="indicadores()" />
+  }
+  @if (falloFiltros()) {
+    <g-alerta tono="aviso"
+      >No se pudieron cargar todos los filtros.
+      <g-boton variante="secundario" tamano="sm" (click)="reintentar.emit()"
+        >Reintentar</g-boton
+      ></g-alerta
+    >
+  }
+  <g-tarjeta>
+    <g-tabla-datos
+      #lista
+      [clave]="clave()"
+      [titulo]="titulo()"
+      [buscar]="buscar()"
+      [filtros]="filtros()"
+      [columnas]="columnas()"
+      [acciones]="acciones()"
+      [fuente]="fuente()"
+      [exportar]="exportar()"
+      [tamano]="8"
+      (seleccionar)="seleccionar.emit($event)"
+    />
+  </g-tarjeta>
+</div>

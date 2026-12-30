@@ -1,0 +1,36 @@
+<g-panel-lateral
+  [titulo]="original ? 'Editar receta' : 'Nueva receta'"
+  subtitulo="Calcula el costo de producir un lote."
+>
+  @if (consulta.datos(); as d) {
+    @if (d.vacio) {
+      <g-alerta tono="aviso">Registra un producto final y al menos una materia prima activa.</g-alerta>
+    } @else if (d.faltantes) {
+      <g-alerta tono="aviso"
+        >Reactiva estos insumos antes de editar la receta para conservar su composición.
+        {{ d.faltantes }}</g-alerta
+      >
+    } @else {
+      <form class="pila" id="receta" [formGroup]="formulario" (ngSubmit)="guardar()">
+        <g-formulario-dinamico [formulario]="formulario" [campos]="d.campos" />
+        <h3>Insumos por lote</h3>
+        <g-editor-costos [articulos]="d.activos" [modelo]="lineas" />
+        <g-elemento-lista titulo="Costo del lote" [valor]="dinero(total())" />
+        @if (accion.error()) {
+          <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+        }
+      </form>
+    }
+  } @else {
+    <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+  }
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">Cancelar</g-boton>
+  <g-boton
+    pie
+    tipo="submit"
+    formulario="receta"
+    [deshabilitado]="!lineas.valida() || !!consulta.datos()?.faltantes"
+    [cargando]="accion.ocupada()"
+    >{{ original ? 'Guardar cambios' : 'Guardar receta' }}</g-boton
+  >
+</g-panel-lateral>

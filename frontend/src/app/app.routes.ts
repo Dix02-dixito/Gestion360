@@ -1,3 +1,5 @@
+import { rutasCompras } from './paginas/compras/compras.routes';
+import { rutasProduccion } from './paginas/produccion/produccion.routes';
 import { rutasVentas } from './paginas/ventas/ventas.routes';
 import { rutasInventario } from './paginas/inventario/inventario.routes';
 import { inject, isDevMode } from '@angular/core';
@@ -101,8 +103,15 @@ export const rutas: Routes = [
       },
       ...rutasInventario,
       ...rutasVentas,
+      ...rutasCompras,
+      ...rutasProduccion,
       ...pantallas
-        .filter((p) => ![...rutasInventario, ...rutasVentas].some((r) => '/' + r.path === p.ruta))
+        .filter(
+          (p) =>
+            ![...rutasInventario, ...rutasVentas, ...rutasCompras, ...rutasProduccion].some(
+              (r) => '/' + r.path === p.ruta,
+            ),
+        )
         .filter(
           (p) =>
             !['/seleccionar-espacio', '/perfil', '/configuracion-inicial', '/notificaciones'].includes(

@@ -1,0 +1,36 @@
+<g-tarjeta titulo="Simulador de precio" subtitulo="Prueba un precio sin cambiar el catálogo.">
+  <g-boton-icono
+    accionesTarjeta
+    etiqueta="Exportar simulación"
+    [icono]="descargar"
+    [deshabilitado]="!consulta.datos()"
+    (click)="exportar()"
+  />
+  <g-campo-formulario
+    identificador="precio-simulado"
+    etiqueta="Precio de venta (S/)"
+    [control]="control"
+    [obligatorio]="true"
+    [enviado]="true"
+  >
+    <input
+      class="control mono"
+      id="precio-simulado"
+      [formControl]="control"
+      type="number"
+      min="0.01"
+      step="0.01"
+      [attr.aria-invalid]="control.invalid"
+  /></g-campo-formulario>
+  @if (precio()) {
+    @if (consulta.datos(); as s) {
+      <div class="margen mono" [class.perdida]="s.margen < 0">
+        <span>Margen</span><strong>{{ porcentaje(s.margen) }}</strong>
+      </div>
+      <g-elemento-lista titulo="Ganancia por unidad" [valor]="dinero(s.gananciaUnidad)" />
+      <g-elemento-lista titulo="Ganancia por lote" [valor]="dinero(s.gananciaLote)" />
+    } @else {
+      <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+    }
+  }
+</g-tarjeta>

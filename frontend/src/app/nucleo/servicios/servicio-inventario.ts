@@ -24,9 +24,13 @@ export class ServicioInventario {
       }),
     );
   }
-  proveedores() {
+  proveedores(soloActivos = true) {
     return todasLasPaginas((page) =>
-      this.proveedoresApi.proveedoresListar({ page, pageSize: 100, estado: 'Activo' }),
+      this.proveedoresApi.proveedoresListar({
+        page,
+        pageSize: 100,
+        estado: soloActivos ? 'Activo' : undefined,
+      }),
     );
   }
   productos(soloActivos = false) {

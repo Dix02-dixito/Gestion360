@@ -1,0 +1,22 @@
+<div class="marco" tabindex="0" role="region" aria-label="Insumos y costos">
+  <table>
+    <thead>
+      <tr>
+        <th>Insumo</th>
+        <th>Cantidad</th>
+        <th>Costo unitario</th>
+        <th>Importe</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (i of filas(); track i.materiaPrimaId) {
+        <tr>
+          <td>{{ i.nombre }}</td>
+          <td>{{ cantidad(i.cantidad, i.unidad) }}</td>
+          <td>{{ dinero(i.costoUnitario) }}</td>
+          <td>{{ dinero(i.importe) }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

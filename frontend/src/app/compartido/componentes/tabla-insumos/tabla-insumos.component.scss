@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.marco {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: right;
+  padding: 12px;
+  border-bottom: 1px solid var(--borde-2);
+  white-space: nowrap;
+  &:first-child {
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+th {
+  font-size: 12px;
+  font-weight: 600;
+  background: #fafbfc;
+  color: var(--apagado);
+}
+tr:hover {
+  background: #fafbfc;
+}
