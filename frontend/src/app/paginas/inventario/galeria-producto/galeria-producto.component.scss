@@ -1,0 +1,30 @@
+:host {
+  min-width: 0;
+}
+.grande {
+  --lado: min(100%, 240px);
+  margin: auto;
+  background: var(--fondo);
+}
+.miniaturas,
+.operaciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.miniaturas button {
+  border-radius: 10px;
+  padding: 2px;
+  background: transparent;
+  border: 2px solid transparent;
+  &[aria-pressed='true'] {
+    border-color: var(--acento);
+  }
+}
+.operaciones {
+  justify-content: space-between;
+  color: var(--acento);
+  font-size: 13px;
+}

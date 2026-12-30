@@ -1,0 +1,9 @@
+<section>
+  <div><svg [lucideIcon]="icono()" [size]="25"></svg></div>
+  <h2>{{ titulo() }}</h2>
+  <p>{{ texto() }}</p>
+  @if (filtrado()) {
+    <g-boton variante="secundario" tamano="sm" (click)="limpiar.emit()">Limpiar filtros</g-boton>
+  }
+  <ng-content />
+</section>

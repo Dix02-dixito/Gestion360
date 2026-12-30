@@ -1,0 +1,23 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 155px;
+  overflow-wrap: anywhere;
+}
+span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-size: 12px;
+  font-weight: 600;
+  width: 34px;
+  height: 34px;
+}
+strong {
+  color: var(--texto);
+  font-weight: 600;
+}

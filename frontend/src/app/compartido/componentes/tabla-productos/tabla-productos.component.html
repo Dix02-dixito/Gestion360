@@ -1,0 +1,73 @@
+@if (indicadores().length) {
+  <g-indicadores [datos]="indicadores()" />
+}
+@if (categorias.fallo()) {
+  <g-alerta tono="aviso"
+    >No se pudo cargar el filtro de categorías.
+    <g-boton tamano="sm" variante="secundario" (click)="categorias.recargar()"
+      >Reintentar</g-boton
+    ></g-alerta
+  >
+}
+<ng-template #nombre let-p
+  ><div class="producto">
+    <g-miniatura-producto [archivo]="p.miniaturaId" [nombre]="p.nombre" />
+    <div>
+      <strong>{{ p.nombre }}</strong>
+      <div class="detalle">{{ p.sku }}</div>
+    </div>
+  </div></ng-template
+>
+<ng-template #nivel let-p
+  ><div class="nivel">
+    <g-barra-progreso
+      [valor]="proporcion(p)"
+      [etiqueta]="'Nivel de stock de ' + p.nombre"
+      [tono]="p.situacion === 'Normal' ? 'normal' : p.situacion === 'Agotado' ? 'peligro' : 'aviso'"
+    /></div
+></ng-template>
+<ng-template #acciones let-p>
+  @if (p.estado === 'Archivado') {
+    <g-boton-icono
+      etiqueta="Restaurar"
+      [icono]="iconos.restaurar"
+      [deshabilitado]="pendiente()"
+      (click)="cambiarEstado(p)"
+    />
+  } @else if (existencias() && p.estado === 'Activo') {
+    @if (p.situacion !== 'Normal') {
+      <a
+        class="boton sm"
+        routerLink="/negocio/ajustes"
+        [queryParams]="{ productoId: p.id, accion: 'reponer' }"
+        >Reponer</a
+      >
+    }
+    <a class="boton secundario sm" routerLink="/negocio/ajustes" [queryParams]="{ productoId: p.id }"
+      >Ajustar</a
+    >
+  } @else {
+    <g-boton-icono etiqueta="Ver detalle" [icono]="iconos.ver" (click)="abrir(p)" />
+    <g-boton-icono etiqueta="Editar" [icono]="iconos.editar" (click)="abrir(p, true)" />
+    <g-boton-icono
+      etiqueta="Archivar"
+      [icono]="iconos.archivar"
+      [peligro]="true"
+      [deshabilitado]="pendiente()"
+      (click)="cambiarEstado(p)"
+    />
+  }
+</ng-template>
+<g-tarjeta
+  ><g-tabla-datos
+    [clave]="titulo()"
+    [titulo]="titulo()"
+    [columnas]="columnas()"
+    [fuente]="fuente"
+    [filtros]="filtros()"
+    [acciones]="acciones"
+    [exportar]="exportar"
+    [tamano]="8"
+    buscar="Buscar por nombre o SKU…"
+    (seleccionar)="abrir($event)"
+/></g-tarjeta>

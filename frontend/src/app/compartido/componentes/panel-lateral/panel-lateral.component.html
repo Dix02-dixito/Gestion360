@@ -1,0 +1,25 @@
+<section
+  class="panel-lateral"
+  role="dialog"
+  [attr.aria-label]="titulo()"
+  aria-modal="true"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="true"
+>
+  <header>
+    <div>
+      <h2>{{ titulo() }}</h2>
+      @if (subtitulo()) {
+        <p class="detalle">{{ subtitulo() }}</p>
+      }
+    </div>
+    <g-boton-icono
+      [icono]="cerrar"
+      [deshabilitado]="capa.ocupada()"
+      etiqueta="Cerrar panel"
+      (click)="capa.cancelar()"
+    />
+  </header>
+  <div class="cuerpo"><ng-content /></div>
+  <footer><ng-content select="[pie]" /></footer>
+</section>

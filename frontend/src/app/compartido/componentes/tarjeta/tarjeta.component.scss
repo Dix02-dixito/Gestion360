@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.tarjeta {
+  height: 100%;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  div:empty {
+    display: none;
+  }
+  &:has(> div:only-child:empty) {
+    display: none;
+  }
+  p {
+    margin-top: 4px;
+  }
+}

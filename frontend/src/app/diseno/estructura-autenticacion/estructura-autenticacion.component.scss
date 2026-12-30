@@ -1,0 +1,130 @@
+:host {
+  display: grid;
+  background: white;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+}
+aside {
+  color: white;
+  background: var(--texto);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 6vh, 64px) 11% 36px;
+  gap: 36px;
+  position: relative;
+  overflow: hidden;
+  &::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    background-image: radial-gradient(#7fbfbc36 0.85px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(140deg, transparent 10%, #000 72%, transparent 95%);
+  }
+  small {
+    font-size: 12px;
+    color: #a1b9bd;
+  }
+}
+.portada {
+  position: relative;
+  max-width: 600px;
+  p {
+    font-size: clamp(30px, 3.05vw, 50px);
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -0.043em;
+  }
+  strong {
+    color: #72e1c6;
+  }
+}
+figure {
+  width: 112%;
+  position: relative;
+  margin: clamp(24px, 5vh, 50px) -6% 0;
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+.dato {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 16px;
+  color: #d2e4e5;
+  border-radius: 12px;
+  background: #20444df5;
+  box-shadow: 0 14px 32px #081e2640;
+  border: 1px solid #9dbdbc45;
+  font-size: clamp(10px, 0.85vw, 13px);
+  b {
+    display: block;
+    color: white;
+    font-size: clamp(15px, 1.26vw, 20px);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    margin-top: 2px;
+  }
+}
+.venta {
+  left: 2%;
+  top: 13%;
+}
+.ahorro {
+  right: 2%;
+  bottom: 7%;
+}
+.indicador {
+  background: #315e60;
+  color: #74efc2;
+  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.ahorro .indicador {
+  background: #494c6c;
+  color: #d6c7ff;
+}
+main {
+  display: grid;
+  place-items: center;
+  padding: 52px 28px;
+}
+.acceso {
+  width: min(100%, 394px);
+}
+.compacta {
+  display: none;
+}
+.seguro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #597178;
+  font-size: 12.5px;
+  margin-top: 27px;
+}
+@media (max-width: 960px) {
+  :host {
+    grid-template-columns: 100%;
+  }
+  aside {
+    display: none;
+  }
+  .compacta {
+    display: inline-flex;
+    margin-bottom: 44px;
+  }
+  main {
+    padding: 40px 24px;
+  }
+}

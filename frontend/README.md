@@ -1,0 +1,173 @@
+# Gestión360 · Frontend
+
+Las fases 1 a 5 incluyen la navegación entre espacios, la biblioteca de componentes y las primeras 22 vistas conectadas a la API ASP.NET Core. Ya puedes configurar tu negocio, consultar el inventario, vender, preparar pedidos, gestionar cobros y devoluciones y mantener el directorio de clientes. Las rutas de las fases 6 a 9 aún muestran vistas previas.
+
+## Instalación
+
+Necesitas Node.js 22.22.3 o posterior de la rama 22, 24.15 o posterior de la rama 24, o 26 en adelante. El proyecto se comprobó con Node.js 24.22.3 y npm 11. Los archivos del cliente están incluidos. Java solo se necesita al regenerarlos.
+
+1. Inicia la API siguiendo el README del backend. El proxy de desarrollo apunta al puerto 5260. Para probar con NeoGear Perú usa una base aislada de desarrollo con el seed de demostración. La recuperación por correo requiere SMTP.
+2. Desde la carpeta `frontend`, instala las versiones fijadas e inicia Angular.
+
+```bash
+npm ci
+npm start
+```
+
+Abre `http://localhost:4200` en tu equipo. Con el seed de desarrollo puedes entrar con `jesus.rivera@neogear.pe` y `Demo2026!`. Las tarjetas de la ilustración de acceso muestran cifras de ejemplo. Los importes de los paneles provienen de la API.
+
+## Configuración de la API
+
+| Archivo                       | Uso                                                                                                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/entornos/environment.ts` | `environment.apiUrl` vale `/api/v1` para el mismo origen. Para una API externa, usa el origen HTTPS seguido de `/api/v1` y habilita el dominio de Angular en el CORS de la API. |
+| `proxy.conf.json`             | Destino de desarrollo para `/api/**`. Reinicia Angular al cambiarlo.                                                                                                            |
+| `openapi/gestion360.json`     | Contrato versionado con 248 operaciones. Cada ruta ya contiene `/api/v1`.                                                                                                       |
+
+En producción sirve el contenido de `dist/gestion360/browser/` sobre HTTPS. Configura el servidor para reenviar las rutas de la aplicación a `index.html` y reserva `/api/` para el backend si comparten origen. Nunca incluyas claves JWT, credenciales de SQL Server ni secretos SMTP en la aplicación web.
+
+## Cliente generado
+
+Para regenerar el cliente con OpenAPI Generator 7.15.0, usa Java 17 o superior. El script descarga el JAR de Maven Central y comprueba su SHA-256. Si ya lo tienes, define la variable de entorno `OPENAPI_JAR` con su ruta.
+
+```bash
+npm run api
+```
+
+Para actualizar el contrato desde una instancia local, primero guarda su documento y después vuelve a generar.
+
+```bash
+curl --fail --silent --show-error http://127.0.0.1:5260/swagger/v1/swagger.json -o openapi/gestion360.json
+npm run api
+npm run verificar
+```
+
+El generador `typescript-angular` utiliza las plantillas ajustadas por `herramientas/generar-api.mjs` para generar servicios inyectables con parámetros nombrados y tipos estrictos. La carpeta `src/app/nucleo/api` se sustituye al regenerar. Mantén los cambios de integración fuera de esa carpeta.
+
+## Estructura
+
+- `src/app/nucleo` contiene el cliente, guards, interceptores, servicios de sesión, notificaciones y búsqueda, signals y utilidades.
+- `src/app/diseno` reúne las estructuras de acceso y navegación, el menú y la barra superior.
+- `src/app/compartido` agrupa componentes de interfaz, formularios, modelos, directivas y pipes.
+- `src/app/paginas` reúne las vistas de acceso, configuración, inventario y ventas, el resumen de navegación y la galería de desarrollo.
+- `src/estilos` reúne los tokens, estilos base, animaciones, reglas responsive y tamaños de gráficos.
+
+La aplicación usa Angular 22 con componentes standalone, OnPush y TypeScript estricto. Inter se sirve localmente. Los íconos provienen de `@lucide/angular`, sucesor oficial de `lucide-angular` compatible con Angular 22. Los menús y la confirmación usan CDK Overlay. Los gráficos usan Chart.js 4 y ng2-charts en las vistas que los necesitan.
+
+## Vistas y rutas disponibles hasta la fase 5
+
+Los endpoints de la tabla son relativos a `/api/v1`.
+
+| Vista                        | Ruta                                                        | Componente                                                                   | Endpoints                                                                                                                                                                                                                                                                                                 |
+| ---------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01 Inicio de sesión          | `/iniciar-sesion`                                           | InicioSesionComponent                                                        | POST `/auth/login`, `/auth/refresh`, GET `/negocio/setup-status`, `/perfil`                                                                                                                                                                                                                               |
+| 02 Recuperar contraseña      | `/recuperar-contrasena`                                     | RecuperarContrasenaComponent                                                 | POST `/auth/forgot-password`, `/auth/verify-code`, `/auth/reset-password`                                                                                                                                                                                                                                 |
+| 03 Configuración del negocio | `/configuracion-inicial`                                    | ConfiguracionInicialComponent, ModalCuentaComponent                          | GET `/negocio/setup-status`, GET y PUT `/negocio`, POST `/negocio/logo`, GET y POST `/cuentas`, GET `/archivos/{id}`                                                                                                                                                                                      |
+| 04 Selección de espacio      | `/seleccionar-espacio`                                      | SeleccionEspacioComponent                                                    | GET `/espacios/resumen`, `/perfil`, PUT `/perfil/preferencias`                                                                                                                                                                                                                                            |
+| 05 Mi perfil                 | `/perfil`                                                   | PerfilComponent, DatosPerfilComponent                                        | GET y PUT `/perfil`, PUT `/perfil/password`, `/perfil/preferencias`, POST `/perfil/avatar`, `/productos/importar`, GET `/archivos/{id}`, `/perfil/backup`, `/productos/plantilla-importacion`, POST `/auth/logout`                                                                                        |
+| 06 Notificaciones            | `/notificaciones`                                           | NotificacionesComponent                                                      | GET `/notificaciones`, `/notificaciones/exportar`, PATCH `/notificaciones/{id}/leer`, `/notificaciones/leer-todas`, DELETE `/notificaciones/{id}`, GET y PUT `/notificaciones/preferencias`                                                                                                               |
+| 07 Dashboard del negocio     | `/negocio/panel`                                            | PanelNegocioComponent                                                        | GET `/negocio/dashboard`, `/negocio/dashboard/exportar`                                                                                                                                                                                                                                                   |
+| 08 Productos                 | `/negocio/productos`                                        | ListadoProductosComponent                                                    | GET `/productos`, `/categorias`, `/productos/exportar`, `/archivos/{id}`, PATCH `/productos/{id}/archivar` y `/restaurar`                                                                                                                                                                                 |
+| 09 Detalle de producto       | `/negocio/productos/:id`                                    | DetalleProductoComponent, GaleriaProductoComponent                           | GET `/productos/{id}`, `/proveedores/{id}`, `/inventario/movimientos`, `/inventario/movimientos/exportar`, `/archivos/{id}`, GET y POST `/productos/{id}/imagenes`, PATCH `/productos/{id}/imagenes/{imagenId}/principal`, DELETE `/productos/{id}/imagenes/{imagenId}`, PATCH `/productos/{id}/archivar` |
+| 10 Crear o editar producto   | `/negocio/productos/nuevo`, `/negocio/productos/:id/editar` | FormularioProductoComponent                                                  | GET `/categorias`, `/proveedores`, `/negocio`, GET y PUT `/productos/{id}`, POST `/productos`, `/productos/{id}/imagenes`                                                                                                                                                                                 |
+| 11 Categorías                | `/negocio/categorias`                                       | CategoriasProductosComponent                                                 | GET y POST `/categorias`, PUT `/categorias/{id}`, PATCH `/categorias/{id}/archivar` y `/restaurar`, GET `/categorias/exportar`                                                                                                                                                                            |
+| 12 Existencias               | `/negocio/existencias`                                      | ExistenciasComponent                                                         | GET `/inventario/existencias`, `/inventario/existencias/exportar`, `/categorias`, `/archivos/{id}`, PATCH `/productos/{id}/restaurar`                                                                                                                                                                     |
+| 13 Movimientos               | `/negocio/movimientos`                                      | MovimientosInventarioComponent                                               | GET `/inventario/movimientos`, `/inventario/movimientos/exportar`                                                                                                                                                                                                                                         |
+| 14 Ajustes                   | `/negocio/ajustes`                                          | AjustesInventarioComponent                                                   | GET `/productos?estado=Activo`, `/archivos/{id}`, POST `/inventario/ajustes`                                                                                                                                                                                                                              |
+| 15 Punto de venta            | `/negocio/punto-venta`                                      | PuntoVentaComponent, ModalVentaComponent                                     | GET `/pos/productos`, `/pos/productos/exportar`, `/negocio`, `/clientes`, `/categorias`, `/archivos/{id}`, `/cuentas`, `/ventas/{id}/comprobante`, POST `/ventas`                                                                                                                                         |
+| 16 Historial de ventas       | `/negocio/ventas`                                           | HistorialVentasComponent, PanelVentaComponent                                | GET `/ventas`, `/ventas/exportar`, `/ventas/{id}`, `/ventas/{id}/comprobante`, `/clientes`, `/cuentas`, POST `/ventas/{id}/anular`, `/cobros`                                                                                                                                                             |
+| 17 Pedidos                   | `/negocio/pedidos?vista=tablero`, `?vista=tabla`            | PedidosComponent, TableroPedidosComponent                                    | GET `/pedidos`, `/pedidos/kanban`, `/pedidos/exportar`, `/pedidos/kanban/exportar`, `/clientes`, PATCH `/pedidos/{id}/estado`, `/pedidos/{id}/archivar`, `/pedidos/{id}/restaurar`                                                                                                                        |
+| 18 Formulario de pedido      | `/negocio/pedidos/nuevo`, `/negocio/pedidos/:id/editar`     | FormularioPedidoComponent                                                    | GET `/clientes`, `/productos`, `/archivos/{id}`, `/cuentas`, `/negocio`, `/pedidos/{id}`, POST `/pedidos`, PUT `/pedidos/{id}`                                                                                                                                                                            |
+| 19 Detalle de pedido         | `/negocio/pedidos/:id`                                      | DetallePedidoComponent                                                       | GET `/pedidos/{id}`, `/ventas/{id}`, `/cuentas`, PATCH `/pedidos/{id}/estado`, POST `/pedidos/{id}/cancelar`, `/cobros`                                                                                                                                                                                   |
+| 20 Cobros                    | `/negocio/cuentas-por-cobrar`                               | CobrosComponent, ModalOperacionComponent                                     | GET `/cuentas-por-cobrar`, `/cuentas-por-cobrar/exportar`, `/clientes`, `/cuentas`, `/ventas/{id}`, POST `/cobros`                                                                                                                                                                                        |
+| 21 Devoluciones              | `/negocio/devoluciones`                                     | DevolucionesComponent, EditorDevolucionComponent, AprobarDevolucionComponent | GET `/ventas`, `/ventas/{id}`, `/pedidos/{id}`, `/cuentas`, `/devoluciones/exportar`, GET y POST `/devoluciones`, PUT `/devoluciones/{id}`, POST `/devoluciones/{id}/aprobar` y `/rechazar`, PATCH `/devoluciones/{id}/archivar` y `/restaurar`                                                           |
+| 22 Clientes                  | `/negocio/clientes`, `/negocio/clientes/:id`                | ClientesComponent, PaginaMantenimientoComponent                              | GET y POST `/clientes`, GET `/clientes/exportar`, GET y PUT `/clientes/{id}`, PATCH `/clientes/{id}/archivar`, `/clientes/{id}/restaurar`                                                                                                                                                                 |
+| Navegación protegida         | Rutas con sesión                                            | EstructuraPrincipalComponent, MenuLateralComponent, BarraSuperiorComponent   | GET `/perfil`, GET `/notificaciones`, PATCH `/notificaciones/{id}/leer`, POST `/auth/logout`                                                                                                                                                                                                              |
+| Buscador global              | Barra superior                                              | BarraSuperiorComponent                                                       | GET `/productos`, `/clientes`, `/pedidos`                                                                                                                                                                                                                                                                 |
+| Resumen de Mi día a día      | `/personal/panel`                                           | ResumenComponent                                                             | GET `/personal/dashboard?periodo=…`, `/personal/dashboard/exportar`                                                                                                                                                                                                                                       |
+| Galería de desarrollo        | `/componentes`                                              | ComponentesComponent, PaginaMantenimientoComponent                           | GET y POST `/clientes`, PUT `/clientes/{id}`, PATCH `/clientes/{id}/archivar` y `/restaurar`, GET `/clientes/exportar`                                                                                                                                                                                    |
+| Controles de la galería      | `/componentes`                                              | ModalOperacionComponent, SubidaImagenComponent                               | GET `/cuentas-por-cobrar`, `/cuentas-por-pagar`, `/cuentas`, `/archivos/{id}`, POST `/cobros`, `/pagos-proveedor`, `/perfil/avatar`                                                                                                                                                                       |
+
+## Inventario
+
+Los ocho indicadores del dashboard, el desglose semanal, las categorías y las clasificaciones corresponden al período elegido. Las series mensuales muestran seis meses, con cierre en el mes anterior cuando se elige ese período. La descarga del dashboard usa el período elegido. El gráfico de cada producto permite alternar entre soles y unidades.
+
+Las tablas de productos y existencias comparten filtros por categoría, situación y estado. En Existencias, las tarjetas suman todas las páginas filtradas. La barra de nivel se llena al alcanzar la mayor de dos referencias, el stock inicial y el doble del mínimo, con una base mínima de una unidad. La insignia refleja la situación calculada por la API. Para restaurar un producto o una categoría, filtra por «Archivado».
+
+El margen se calcula sobre el precio de venta. El alta utiliza el stock mínimo del negocio como valor inicial. Si falla la carga de una imagen tras guardar, puedes reintentar la subida sin repetir el alta. Desde la ficha puedes añadir imágenes, elegir la principal y eliminar una imagen previa confirmación.
+
+«Reponer» abre un ajuste positivo para corregir un conteo. Una compra a proveedor se registra por separado en el módulo de compras de la fase 6. Los ajustes manuales requieren un producto activo, una cantidad entera positiva, un motivo y confirmación. Al editar o ajustar se envía `rowVersion`. Si la API devuelve 409, vuelve a cargar los valores antes de confirmar un nuevo cambio.
+
+El historial de movimientos es de solo lectura. Al abrir una fila puedes ver el documento de origen. Las fechas explícitas reemplazan el período global para la consulta y la exportación.
+
+## Ventas y pedidos
+
+### Venta directa
+
+Busca un producto activo por nombre o SKU o elige una categoría. Cada clic agrega una unidad hasta agotar las existencias. El carrito agrupa las líneas del mismo producto. El resumen descuenta la rebaja antes de calcular el IGV del 18 % y respeta la configuración de precios del negocio.
+
+En «Cobrar» elige la cuenta del negocio, el medio de pago y el importe recibido. Solo el efectivo admite vuelto. Para dejar saldo pendiente, selecciona un cliente y habilita las ventas al crédito en la configuración del negocio. Si omites el vencimiento, la API aplica 30 días. Tras el registro puedes descargar el comprobante PDF. También está disponible en el panel de detalle del historial, donde puedes cobrar el saldo o solicitar la anulación con confirmación.
+
+### Preparación y entrega
+
+1. En «Nuevo pedido» elige cliente, canal y entrega en hora de Lima. Agrega los productos. La aplicación avisa si faltan unidades para entregar. El descuento de stock se realiza en la entrega.
+2. Si recibes un anticipo, selecciona la cuenta y el método de pago. El importe está limitado al total. Solo puedes editar un pedido pendiente. El anticipo original se conserva y, si ya existen pagos, el cliente queda bloqueado. Registra los abonos posteriores desde el detalle o desde Cobros.
+3. Arrastra la tarjeta por el asa o usa el botón de avance. El orden es Pendiente → En preparación → Listo → Entregado. La entrega requiere confirmación y genera una venta vinculada. El detalle muestra la línea de tiempo y toma el saldo de la venta al entregar.
+4. Para cancelar un pedido abierto, confirma la operación en el detalle. Si tenía pagos, la API genera una devolución pendiente. Usa la vista de tabla para consultar también los pedidos cancelados, archivar pedidos cerrados o restaurarlos.
+
+### Cobros, devoluciones y clientes
+
+El modal de cobro valida el importe frente al saldo del documento. En una devolución, busca la venta y elige un producto. El selector muestra las unidades disponibles después de descontar solicitudes pendientes, en revisión y aprobadas, incluidas las aprobadas archivadas. Al editar, excluye la propia solicitud del cálculo. Para aprobar un reembolso positivo elige una cuenta del negocio con saldo suficiente.
+
+Las búsquedas de clientes y pedidos de la barra superior abren sus fichas directamente. Las tablas conservan los filtros. Las fechas explícitas tienen prioridad sobre el período global, también al exportar. Las miniaturas usan las imágenes de la API y muestran un ícono según el producto cuando no tiene imagen.
+
+## Acceso y configuración
+
+Tras el inicio de sesión, `/inicio` consulta el avance del asistente y las preferencias del administrador. Si falta algún paso, abre la configuración del negocio. Cuando el asistente está completo, conserva un enlace interno válido o abre el panel preferido. Si no hay una preferencia guardada, muestra la selección de espacio. El menú del avatar permite volver a la selección. El interruptor «Usar este espacio al iniciar sesión» guarda la elección en la API.
+
+La configuración guarda los pasos de forma consecutiva. El primero valida el RUC de 11 dígitos. El segundo configura soles, IGV, stock mínimo, avisos y crédito. El logo se sube al seleccionarlo y se vuelve a consultar la versión del negocio. El tercero permite registrar cuentas. El botón «Guardar cuenta» las crea en la API inmediatamente.
+
+Desde Perfil puedes cambiar el correo con la contraseña actual, actualizar la foto y elegir idioma, zona horaria, avisos y espacio de inicio. Después de cambiar la contraseña debes volver a iniciar sesión. Los importes se presentan en soles y las fechas de negocio en horario de Lima.
+
+En Datos puedes descargar un respaldo de 15 hojas e importar productos con una plantilla XLSX de hasta 5 MB. Las categorías y proveedores admitidos están en la hoja Referencias. «Borrar datos locales» requiere confirmación, cierra la sesión y limpia filtros, espacio y estado del menú en este navegador. Los registros del servidor se conservan. El contrato OpenAPI actual carece de una operación de borrado general de la cuenta.
+
+La bandeja y la campana comparten el estado de lectura. Al filtrar por espacio, «Marcar todas como leídas» se aplica a ese espacio. Al abrir un aviso, la aplicación usa el destino devuelto por la API. Las preferencias de los avisos y del perfil comparten versión en el servidor.
+
+## Uso de la biblioteca de componentes
+
+Ejecuta `npm start` y visita `http://localhost:4200/componentes`. La ruta requiere autenticación y solo se registra en desarrollo. Usa la cuenta demo en una base de pruebas. Las altas, ediciones, cambios de estado, cobros, pagos y cargas de avatar modifican los datos de esa API. Los seis gráficos de la galería, los eventos del calendario y la línea de tiempo usan ejemplos locales.
+
+### Tablas y mantenimiento
+
+La pestaña Mantenimiento usa `ConfiguracionClientes` como ejemplo completo de `Mantenimiento<ClienteDto>`. Define columnas, filtros, campos, indicadores, detalle y funciones del cliente OpenAPI. La plantilla de la primera columna añade las iniciales del cliente. La cantidad de clientes incluye todos los resultados filtrados. Los otros indicadores se calculan con los registros de la página indicada.
+
+- Usa `g-pagina-mantenimiento` con `[configuracion]` para combinar la tabla, el panel de detalle o edición, las acciones adicionales y la confirmación al archivar o restaurar. El adaptador de clientes conserva `rowVersion` al editar.
+- Para un listado independiente, pasa a `g-tabla-datos` una `clave` única, `titulo`, `columnas` y una `fuente` que convierta `ConsultaTabla` en un observable de `PaginaResultado<T>`. Puedes añadir `filtros`, `acciones` y `exportar`. Una columna personalizada acepta una plantilla con `let-fila` y `let-valor="valor"`. El evento `seleccionar` se activa al pulsar la fila o presionar Intro.
+- La búsqueda espera 300 ms y descarta respuestas anteriores. El estado de página, orden y filtros se conserva en memoria por sesión, espacio y tabla al navegar. El período global forma parte de la consulta y se envía a los endpoints que lo admiten. Los clientes se filtran por tipo, estado y búsqueda.
+- `crearFormulario(campos, valores)` genera un formulario reactivo para `g-formulario-dinamico`. La configuración permite campos de texto, teléfono, correo, contraseña, fecha, color, área de texto, selectores, números e interruptores, con valores iniciales y validadores propios.
+
+### Modales y paneles
+
+`ServicioModal.confirmar({ titulo, texto, peligro })` devuelve una `Promise<boolean>`. Al cancelar, pulsar Escape o hacer clic en el fondo devuelve `false`. El foco queda dentro del diálogo y vuelve al elemento de origen al cerrar. `ServicioModal.cobrar(deuda)` y `ServicioModal.pagar(cuentaPorPagar)` consultan cuentas activas del negocio y envían el monto, la cuenta y la versión del documento. El pago valida además el saldo disponible.
+
+Para abrir un panel, usa `ServicioPanelLateral.abrir(Componente, datos)`. El componente implementa `ContenidoCapa<D, R>` con `readonly capa = inyectarCapa<D, R>()`. Lee la entrada con `capa.datos` y termina con `capa.cerrar(resultado)` o `capa.cancelar()`. Los selectores `[pie]`, `[accionesTarjeta]` y `[acciones]` colocan los controles en el pie del diálogo o panel, la cabecera de una tarjeta y el encabezado de la página, respectivamente.
+
+### Archivos y gráficos
+
+- `ServicioExportacion.abrir({ titulo, descargar })` recibe una función por formato que devuelve `Observable<HttpResponse<Blob>>`. La tabla conserva los filtros y el orden al exportar todas las páginas. La vista previa lee las primeras cinco filas y seis columnas del CSV. «Copiar para Excel» usa todas las filas, separa los campos con tabulaciones y protege las celdas que podrían ejecutar fórmulas. Las descargas XLSX, CSV y PDF toman el nombre de `Content-Disposition`. Si la API está en otro origen, expón esa cabecera mediante CORS.
+- `g-subida-imagen` recibe un destino de tipo `avatar`, `logo` o `producto` con su identificador. Acepta PNG, JPEG y WebP de hasta 5 MB. Comprueba la firma y la decodificación antes de mostrar la vista previa. El evento `cambio` entrega el archivo y `subida` devuelve el DTO guardado. Usa `[inmediata]="true"` para subir al seleccionar. Con la opción predeterminada se espera al botón de subida o a la llamada `subir(destino)`. El cliente usa FormData y eventos de progreso. La miniatura WebP se obtiene con autenticación.
+- `g-grafico` acepta `configuracion`, `etiqueta` accesible y `tamano` de valor `sm`, `normal` o `lg`. Los tipos son `linea`, `barras`, `horizontales`, `dona`, `burbuja` y `combinado`. Al cambiar de período, espacio o tipo se crea un nuevo gráfico. Si solo cambian los datos se actualiza el existente. Se respeta la preferencia del sistema para reducir animaciones.
+
+## Sesión y errores
+
+«Recordarme» utiliza `localStorage`. Sin esa opción, la sesión se guarda en `sessionStorage`. El interceptor envía el token solo a las rutas privadas del origen configurado. Ante varios 401 comparte una renovación y reintenta cada solicitud una vez. Cuando hay Web Locks, las pestañas coordinan la rotación de sesiones persistentes. Si la renovación falla, se descarta la sesión. Usa HTTPS y protege la aplicación frente a la ejecución de scripts de terceros, ya que el almacenamiento web es accesible desde JavaScript del mismo origen.
+
+Para asignar errores de validación, pasa `{ context: contextoFormulario(formulario) }` como opciones del método generado. El interceptor admite campos anidados y listas, por ejemplo `items[0].cantidad`. La vista puede leer `control.getError('servidor')`. Las notificaciones de error generales se muestran durante 3,2 segundos.
+
+## Comprobaciones
+
+```bash
+npm run verificar
+```
+
+Este comando ejecuta Prettier en modo de comprobación, ESLint, la revisión de tipos y plantillas de toda la biblioteca con `npm run tipos`, las pruebas de Vitest y la compilación optimizada. Para formatear los archivos propios, usa `npm run formato`. Para compilar por separado, usa `npm run build`.

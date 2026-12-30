@@ -1,0 +1,29 @@
+:host {
+  position: fixed;
+  z-index: 1200;
+  bottom: 20px;
+  right: 20px;
+  width: min(370px, calc(100vw - 40px));
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 6px 10px 14px;
+  border-radius: 11px;
+  background: white;
+  border-left: 4px solid currentColor;
+  box-shadow: var(--sombra-2);
+  color: var(--ok);
+  margin-top: 10px;
+  &.fallo {
+    color: var(--peligro);
+  }
+  span {
+    flex: 1;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+}

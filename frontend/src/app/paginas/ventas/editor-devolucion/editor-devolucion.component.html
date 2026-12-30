@@ -1,0 +1,38 @@
+@if (!fila()) {
+  <g-barra-filtros
+    [seleccion]="{}"
+    [texto]="busqueda()"
+    ejemplo="Buscar venta por número o cliente…"
+    [activo]="!!busqueda()"
+    (buscar)="paginar(1, $event)"
+    (limpiar)="paginar(1, '')"
+  />
+  @if (ventasConsulta.datos(); as lista) {
+    <g-formulario-dinamico [formulario]="formulario()" [campos]="campoVenta()" [enviado]="enviado()" />
+    @if (lista.totalItems > 8) {
+      <g-paginacion
+        [total]="lista.totalItems"
+        [pagina]="pagina()"
+        [tamano]="8"
+        (cambiar)="paginar($event)"
+      />
+    }
+    @if (!lista.totalItems) {
+      <p class="detalle">No se encontraron ventas.</p>
+    }
+  } @else {
+    <g-estado-consulta [fallo]="ventasConsulta.fallo()" (reintentar)="ventasConsulta.recargar()" />
+  }
+}
+@if (detalle.datos(); as d) {
+  <p class="referencia">{{ d.titulo }}</p>
+  @if (fila()) {
+    <strong>{{ producto()?.etiqueta }}</strong>
+  }
+  <g-formulario-dinamico [formulario]="formulario()" [campos]="entradas()" [enviado]="enviado()" />
+  @if (producto()?.disponibles === 0) {
+    <g-alerta tono="aviso">Esta línea ya no tiene unidades disponibles para devolver.</g-alerta>
+  }
+} @else if (ventaId()) {
+  <g-estado-consulta [fallo]="detalle.fallo()" (reintentar)="detalle.recargar()" />
+}

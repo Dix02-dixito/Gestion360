@@ -1,0 +1,11 @@
+<button
+  type="button"
+  role="switch"
+  [attr.aria-checked]="valor()"
+  [attr.aria-label]="etiqueta()"
+  [disabled]="bloqueado() || deshabilitado()"
+  (click)="actualizar(!valor())"
+  (blur)="tocar()"
+>
+  <span></span>
+</button>

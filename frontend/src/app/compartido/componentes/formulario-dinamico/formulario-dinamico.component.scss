@@ -1,0 +1,22 @@
+.ancho {
+  grid-column: 1/-1;
+}
+textarea.control {
+  height: auto;
+  min-height: 94px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.opcion {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+strong {
+  font-weight: 600;
+}
+input[type='color'] {
+  padding: 4px;
+}

@@ -1,0 +1,94 @@
+<g-encabezado-pagina
+  [migas]="[{ nombre: 'Productos', ruta: '/negocio/productos' }]"
+  [titulo]="id() ? 'Editar producto' : 'Nuevo producto'"
+  subtitulo="Define los datos del catálogo, el precio y las existencias."
+/>
+@if (consulta.datos(); as datos) {
+  @if (!datos.hayCategorias) {
+    <g-alerta tono="aviso"
+      >Primero necesitas una categoría activa.
+      <a routerLink="/negocio/categorias">Crear categoría</a></g-alerta
+    >
+  } @else {
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+      <div class="rejilla-doble">
+        <fieldset [disabled]="!!guardado() || accion.ocupada()">
+          <g-tarjeta titulo="Información del producto">
+            @if (datos.proveedorInactivo) {
+              <g-alerta tono="aviso"
+                >El proveedor anterior ya no está activo. Selecciona otro o guarda sin
+                proveedor.</g-alerta
+              >
+            }
+            <g-formulario-dinamico [formulario]="formulario" [campos]="datos.campos"
+          /></g-tarjeta>
+          <g-tarjeta titulo="Costos y precios"
+            ><g-formulario-dinamico [formulario]="formulario" [campos]="precios"
+          /></g-tarjeta>
+          <g-tarjeta titulo="Inventario"
+            ><g-formulario-dinamico [formulario]="formulario" [campos]="stock"
+          /></g-tarjeta>
+        </fieldset>
+        <aside>
+          <g-tarjeta
+            titulo="Imagen del producto"
+            [subtitulo]="
+              id() ? 'Agrega una imagen a la galería.' : 'Opcional · Será la imagen principal.'
+            "
+            ><fieldset [disabled]="accion.ocupada()"><g-subida-imagen (subida)="ver()" /></fieldset
+          ></g-tarjeta>
+          <g-tarjeta titulo="Rentabilidad" subtitulo="Ganancia por cada unidad vendida">
+            <div aria-live="polite">
+              @if (beneficio(); as b) {
+                <strong class="mono" [class.negativo]="!b.viable">{{ b.importe }}</strong>
+                @if (b.viable) {
+                  <g-barra-progreso etiqueta="Margen de rentabilidad" [valor]="b.margen" />
+                  <p class="detalle">Margen de {{ b.porcentaje }}</p>
+                } @else {
+                  <g-alerta tono="peligro">El precio debe ser mayor que el costo.</g-alerta>
+                }
+              } @else {
+                <p class="detalle">Ingresa el costo y el precio para calcular el margen.</p>
+              }
+            </div></g-tarjeta
+          >
+          @if (accion.error()) {
+            <g-alerta tono="peligro"
+              >{{ accion.error() }}
+              @if (accion.conflicto()) {
+                <g-boton tamano="sm" variante="secundario" (click)="consulta.recargar()"
+                  >Recargar producto</g-boton
+                >
+              }
+            </g-alerta>
+          }
+          @if (guardado() && !imagen()?.ocupado()) {
+            <g-alerta tono="aviso"
+              >Producto guardado. Puedes reintentar la subida o continuar sin la imagen.</g-alerta
+            >
+          }
+          <div class="acciones">
+            @if (guardado()) {
+              <g-boton variante="secundario" [deshabilitado]="!!imagen()?.ocupado()" (click)="ver()"
+                >Ver producto</g-boton
+              >
+            } @else {
+              <a routerLink="/negocio/productos" class="boton secundario">Cancelar</a>
+            }
+            <g-boton
+              tipo="submit"
+              [icono]="icono"
+              [cargando]="accion.ocupada()"
+              [deshabilitado]="!!imagen()?.ocupado() || accion.conflicto()"
+              >{{
+                guardado() ? 'Reintentar subida' : id() ? 'Guardar cambios' : 'Guardar producto'
+              }}</g-boton
+            >
+          </div>
+        </aside>
+      </div>
+    </form>
+  }
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

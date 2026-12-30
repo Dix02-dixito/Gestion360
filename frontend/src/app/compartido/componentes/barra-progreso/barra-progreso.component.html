@@ -1,0 +1,9 @@
+<div
+  role="progressbar"
+  [attr.aria-label]="etiqueta()"
+  [attr.aria-valuenow]="nivel()"
+  aria-valuemin="0"
+  aria-valuemax="100"
+>
+  <span [class]="tono()" [style.width.%]="nivel()" [style.background-color]="color()"></span>
+</div>

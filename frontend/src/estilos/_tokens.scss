@@ -1,0 +1,42 @@
+:root {
+  --fondo: #f5f7fa;
+  --tarjeta: #ffffff;
+  --texto: #132f38;
+  --texto-2: #3e5860;
+  --apagado: #6b7f86;
+  --borde: #e4e9ee;
+  --borde-2: #eef2f5;
+  --negocio: #006d5f;
+  --negocio-2: #00897a;
+  --negocio-suave: #e4f2ef;
+  --personal: #554294;
+  --personal-2: #6e58b5;
+  --personal-suave: #eeeaf7;
+  --peligro: #c2412d;
+  --peligro-suave: #fbece8;
+  --aviso: #a86a12;
+  --aviso-suave: #fbf1df;
+  --ok: #23845a;
+  --ok-suave: #e5f4ec;
+  --acento: var(--negocio);
+  --acento-2: var(--negocio-2);
+  --acento-suave: var(--negocio-suave);
+  --radio: 12px;
+  --radio-control: 10px;
+  --radio-sm: 8px;
+  --radio-modal: 14px;
+  --radio-icono: 9px;
+  --sombra: 0 1px 2px rgba(19, 47, 56, 0.05), 0 4px 16px rgba(19, 47, 56, 0.05);
+  --sombra-2: 0 12px 40px rgba(19, 47, 56, 0.16);
+  --overlay: rgba(19, 47, 56, 0.36);
+  --ancho-menu: 264px;
+  --ancho-plegado: 76px;
+  --alto-barra: 68px;
+  --espacio-contenido: 24px 28px 48px;
+  --separacion: 16px;
+}
+body[data-espacio='personal'] {
+  --acento: var(--personal);
+  --acento-2: var(--personal-2);
+  --acento-suave: var(--personal-suave);
+}

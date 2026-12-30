@@ -1,0 +1,15 @@
+.producto {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  & + .producto {
+    border-top: 1px solid var(--borde-2);
+  }
+}
+strong {
+  font-weight: 600;
+}

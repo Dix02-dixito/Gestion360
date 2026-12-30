@@ -1,0 +1,70 @@
+<form [formGroup]="formulario" (ngSubmit)="enviar()" class="formulario-acceso" novalidate>
+  <div class="presentacion">
+    <h1>Iniciar sesión</h1>
+    <p>Ingresa tus datos para acceder a tu cuenta.</p>
+  </div>
+  <div class="campo">
+    <label class="obligatorio" for="correo">Correo electrónico</label>
+    <div class="con-icono">
+      <svg [lucideIcon]="iconos.correo"></svg>
+      <input
+        id="correo"
+        type="email"
+        class="control"
+        formControlName="correo"
+        autocomplete="username"
+        placeholder="nombre@correo.com"
+        required
+        [attr.aria-invalid]="campos.correo.touched && campos.correo.invalid"
+        [attr.aria-describedby]="campos.correo.touched && campos.correo.invalid ? 'error-correo' : null"
+      />
+    </div>
+    @if (campos.correo.touched && campos.correo.invalid) {
+      <span class="error-campo" id="error-correo">{{
+        campos.correo.getError('servidor') || 'Ingresa un correo electrónico válido.'
+      }}</span>
+    }
+  </div>
+  <div class="campo">
+    <label class="obligatorio" for="password">Contraseña</label>
+    <div class="con-icono">
+      <svg [lucideIcon]="iconos.clave"></svg>
+      <input
+        id="password"
+        [type]="mostrar() ? 'text' : 'password'"
+        formControlName="password"
+        class="control"
+        autocomplete="current-password"
+        placeholder="Ingresa tu contraseña"
+        required
+        [attr.aria-invalid]="campos.password.touched && campos.password.invalid"
+        [attr.aria-describedby]="
+          campos.password.touched && campos.password.invalid ? 'error-password' : null
+        "
+      />
+      <button
+        type="button"
+        class="icono-boton"
+        (click)="mostrar.set(!mostrar())"
+        [attr.aria-label]="mostrar() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+      >
+        <svg [lucideIcon]="mostrar() ? iconos.ocultar : iconos.ver"></svg>
+      </button>
+    </div>
+    @if (campos.password.touched && campos.password.invalid) {
+      <span class="error-campo" id="error-password">{{
+        campos.password.getError('servidor') || 'Ingresa tu contraseña.'
+      }}</span>
+    }
+  </div>
+  <div class="opciones">
+    <label><input type="checkbox" formControlName="recordar" /> Recordarme</label>
+    <a routerLink="/recuperar-contrasena">¿Olvidaste tu contraseña?</a>
+  </div>
+  @if (error()) {
+    <p role="alert" class="error">{{ error() }}</p>
+  }
+  <g-boton tipo="submit" [bloque]="true" [cargando]="ocupado()" textoCarga="Iniciando sesión…"
+    >Iniciar sesión <svg [lucideIcon]="iconos.entrar" [size]="16"></svg
+  ></g-boton>
+</form>

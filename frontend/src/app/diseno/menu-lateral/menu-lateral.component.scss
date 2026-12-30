@@ -1,0 +1,122 @@
+:host {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--borde);
+  overflow: hidden;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: 0 23px;
+  a {
+    display: flex;
+  }
+}
+.espacio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 11px;
+  margin: 4px 16px 0;
+  border-radius: 9px;
+}
+nav {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  min-height: 0;
+  overscroll-behavior: contain;
+  padding: 0 14px 12px;
+}
+section {
+  margin-top: 22px;
+}
+h2 {
+  margin: 0 10px 7px;
+  color: var(--apagado);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.opcion,
+.hijos a {
+  font-weight: 500;
+  color: var(--texto-2);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13.5px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  width: 100%;
+  margin: 2px 0;
+  &:hover {
+    background: var(--borde-2);
+  }
+  &[aria-current] {
+    background: var(--acento-suave);
+    color: var(--acento);
+    font-weight: 600;
+  }
+}
+.flecha {
+  margin-left: auto;
+  transition: transform 0.2s;
+  &.abierto {
+    transform: rotate(90deg);
+  }
+}
+.hijos {
+  margin: 5px 0 7px 18px;
+  border-left: 1px solid var(--borde);
+  a {
+    border-radius: 0 9px 9px 0;
+    font-size: 13px;
+    padding: 7px 0 7px 18px;
+    &[aria-current] {
+      box-shadow: inset 2px 0 var(--acento);
+    }
+  }
+}
+footer {
+  border-top: 1px solid var(--borde);
+  padding: 11px 14px;
+}
+.movil {
+  display: none;
+}
+:host(.plegado) {
+  header {
+    padding: 0;
+    justify-content: center;
+  }
+  .opcion,
+  .espacio {
+    justify-content: center;
+  }
+  section + section {
+    border-top: 1px solid var(--borde);
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+}
+@media (max-width: 960px) {
+  .movil {
+    display: flex;
+  }
+  footer {
+    display: none;
+  }
+}

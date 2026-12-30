@@ -1,0 +1,35 @@
+<g-modal titulo="Aprobar devolución" [icono]="icono">
+  <g-lista-detalle [datos]="datos" />
+  <form id="aprobar" [formGroup]="formulario" (ngSubmit)="aprobar()">
+    @if (reembolso) {
+      @if (cuentas.datos(); as lista) {
+        @if (lista.length) {
+          <g-formulario-dinamico [formulario]="formulario" [campos]="opciones()" />
+        } @else {
+          <g-alerta tono="aviso">No hay cuentas activas en el negocio.</g-alerta>
+        }
+        @if (insuficiente()) {
+          <g-alerta tono="peligro">Saldo insuficiente para este reembolso.</g-alerta>
+        }
+      } @else {
+        <g-estado-consulta [fallo]="cuentas.fallo()" (reintentar)="cuentas.recargar()" />
+      }
+    } @else if (d.solucion === 'Cambio') {
+      <g-alerta>Se entregarán {{ d.cantidad }} unidades de reemplazo.</g-alerta>
+    } @else if (d.solucion === 'NotaCredito') {
+      <g-alerta>La nota se aplicará primero al saldo pendiente de la venta.</g-alerta>
+    }
+    @if (accion.error()) {
+      <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+    }
+  </form>
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">Cancelar</g-boton>
+  <g-boton
+    pie
+    tipo="submit"
+    formulario="aprobar"
+    [cargando]="accion.ocupada()"
+    [deshabilitado]="insuficiente() || !cuentas.datos()"
+    >Aprobar</g-boton
+  >
+</g-modal>

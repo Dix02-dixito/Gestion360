@@ -1,0 +1,27 @@
+div {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  overflow: hidden;
+  background: white;
+}
+button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--acento);
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+  &:hover:not(:disabled) {
+    background: var(--acento-suave);
+  }
+}
+output {
+  text-align: center;
+  min-width: 29px;
+  font-size: 13px;
+  font-weight: 600;
+}

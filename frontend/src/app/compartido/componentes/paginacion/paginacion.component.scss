@@ -1,0 +1,34 @@
+:host {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  font-size: 12.5px;
+  color: var(--texto-2);
+}
+nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+button {
+  border: 1px solid var(--borde);
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  &:hover:not(:disabled) {
+    background: var(--borde-2);
+  }
+  &[aria-current],
+  &[aria-current]:hover {
+    background: var(--acento);
+    color: white;
+    border-color: var(--acento);
+  }
+}

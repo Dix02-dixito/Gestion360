@@ -1,0 +1,54 @@
+<g-encabezado-pagina titulo="Pedidos" subtitulo="Organiza la preparación y entrega de tus pedidos.">
+  <g-control-segmentado
+    acciones
+    etiqueta="Vista de pedidos"
+    [opciones]="opciones"
+    [valor]="vista()"
+    (valorChange)="cambiar($event)"
+  />
+  <a acciones class="boton" routerLink="/negocio/pedidos/nuevo"
+    ><svg [lucideIcon]="iconos.nuevo"></svg>Nuevo pedido</a
+  >
+</g-encabezado-pagina>
+@if (cliente.fallo()) {
+  <g-alerta tono="aviso"
+    >No se pudo cargar el filtro de clientes.
+    <g-boton variante="secundario" tamano="sm" (click)="cliente.recargar()"
+      >Reintentar</g-boton
+    ></g-alerta
+  >
+}
+@if (servicio.error()) {
+  <g-alerta tono="peligro">{{ servicio.error() }}</g-alerta>
+}
+@if (vista() === 'tablero') {
+  <g-tablero-pedidos [filtros]="comunes()" />
+} @else {
+  <ng-template #acciones let-p>
+    @if (!archivados()) {
+      <g-boton-icono [icono]="iconos.ver" etiqueta="Ver pedido" (click)="ver(p)" />
+    }
+    @if (archivados() || cerrado(p)) {
+      <g-boton-icono
+        [icono]="archivados() ? iconos.restaurar : iconos.archivar"
+        [etiqueta]="archivados() ? 'Restaurar' : 'Archivar'"
+        [deshabilitado]="servicio.ocupada()"
+        (click)="archivo(p)"
+      />
+    }
+  </ng-template>
+  <g-tarjeta
+    ><g-tabla-datos
+      clave="pedidos"
+      titulo="Pedidos"
+      buscar="Buscar por pedido o cliente…"
+      [filtros]="filtros()"
+      [columnas]="columnas"
+      [fuente]="fuente"
+      [acciones]="acciones"
+      [clicable]="!archivados()"
+      [exportar]="exportar"
+      [tamano]="8"
+      (seleccionar)="ver($event)"
+  /></g-tarjeta>
+}

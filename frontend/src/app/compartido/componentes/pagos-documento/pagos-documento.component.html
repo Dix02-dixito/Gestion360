@@ -1,0 +1,16 @@
+@if (!cancelado()) {
+  <div class="resumen mono">
+    <strong>Cobrado {{ pagado() }}</strong
+    ><span>Saldo {{ dinero(saldo()) }}</span>
+  </div>
+  <g-barra-progreso [valor]="progreso()" etiqueta="Porcentaje cobrado" />
+}
+@for (c of pagos(); track c.id) {
+  <g-elemento-lista
+    [titulo]="(c.esAnticipo ? 'Anticipo' : 'Cobro') + ' · ' + c.metodo"
+    [subtitulo]="fecha(c.fecha) + (c.anuladoEn ? ' · Anulado' : '')"
+    [valor]="dinero(c.monto)"
+  />
+} @empty {
+  <p class="detalle">Sin cobros registrados.</p>
+}

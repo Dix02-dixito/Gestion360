@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+.con-icono {
+  min-width: min(210px, 100%);
+  flex: 1;
+}
+.control {
+  font-size: 13px;
+}
+select {
+  width: auto;
+  max-width: 100%;
+  color: var(--texto-2);
+}
+label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  min-width: 0;
+}
+label input {
+  flex: 1;
+}
+@media (max-width: 640px) {
+  .con-icono {
+    flex-basis: 100%;
+  }
+  select,
+  label {
+    flex: 1 1 166px;
+  }
+  select.control {
+    padding-inline: 7px;
+  }
+}

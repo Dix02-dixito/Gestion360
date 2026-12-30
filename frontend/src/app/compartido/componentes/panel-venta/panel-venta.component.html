@@ -1,0 +1,44 @@
+<g-panel-lateral titulo="Detalle de venta" [subtitulo]="consulta.datos()?.venta?.numero ?? ''">
+  @if (consulta.datos(); as ficha) {
+    @let v = ficha.venta;
+    <g-insignia-estado [estado]="v.estado" />
+    @if (v.pedidoId) {
+      <a [routerLink]="['/negocio/pedidos', v.pedidoId]">Ver pedido de origen</a>
+    }
+    <g-lista-detalle [datos]="ficha.datos" />
+    <h3>Productos</h3>
+    <g-lineas-documento [lineas]="v.items" /><g-resumen-importes [datos]="v" />
+    <h3>Cobros</h3>
+    <g-pagos-documento
+      [total]="v.total"
+      [saldo]="v.saldoPendiente"
+      [pagos]="v.cobros"
+      [cancelado]="v.estado === 'Anulada'"
+    />
+    @if (anulacion.error()) {
+      <g-alerta tono="peligro">{{ anulacion.error() }}</g-alerta>
+    }
+  } @else {
+    <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+  }
+  <ng-container pie>
+    @if (consulta.datos()?.venta; as venta) {
+      @if (venta.estado !== 'Anulada') {
+        <g-boton variante="peligro" [cargando]="anulacion.ocupada()" (click)="anular(venta)"
+          >Anular venta</g-boton
+        >
+      }
+      <g-boton
+        variante="secundario"
+        [icono]="icono"
+        [cargando]="descarga.ocupada()"
+        textoCarga="Descargando…"
+        (click)="descargar(venta)"
+        >Comprobante</g-boton
+      >
+      @if (venta.estado === 'Parcial') {
+        <g-boton [deshabilitado]="anulacion.ocupada()" (click)="cobrar(venta)">Cobrar</g-boton>
+      }
+    }
+  </ng-container>
+</g-panel-lateral>

@@ -1,0 +1,46 @@
+<input
+  #selector
+  hidden
+  type="file"
+  accept="image/png,image/jpeg,image/webp"
+  (change)="elegir(selector.files?.[0]); selector.value = ''"
+/>
+<button
+  type="button"
+  class="zona"
+  [disabled]="ocupado() || deshabilitado()"
+  [class.sobre]="arrastrando()"
+  (click)="selector.click()"
+  (dragover)="$event.preventDefault(); arrastrando.set(true)"
+  (dragleave)="arrastrando.set(false)"
+  (drop)="soltar($event)"
+>
+  @if (vista()) {
+    <img [src]="vista()" alt="Vista previa de la imagen" />
+  } @else {
+    <svg [lucideIcon]="iconos.elegir" [size]="26"></svg>
+  }
+  <strong>{{ archivo()?.name || (vista() ? 'Cambiar imagen' : encabezado()) }}</strong><span
+    class="detalle"
+    >PNG, JPG o WebP · Máximo 5 MB</span
+  >
+</button>
+@if (ocupado()) {
+  <div class="progreso">
+    <g-barra-progreso [valor]="progreso()" etiqueta="Subiendo imagen" /><span class="mono"
+      >{{ progreso() }} %</span
+    >
+  </div>
+} @else if (archivo()) {
+  <div class="acciones">
+    <g-boton-icono etiqueta="Quitar imagen" [icono]="iconos.cerrar" (click)="limpiar()" />
+    @if (destino()) {
+      <g-boton [icono]="iconos.subir" tamano="sm" [deshabilitado]="deshabilitado()" (click)="subir()"
+        >Subir imagen</g-boton
+      >
+    }
+  </div>
+}
+@if (error()) {
+  <p class="error-campo" role="alert">{{ error() }}</p>
+}

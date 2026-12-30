@@ -1,0 +1,83 @@
+<g-modal [titulo]="titulo" [icono]="icono">
+  <p>{{ referencia }}</p>
+  <div class="saldo">
+    Saldo pendiente <strong class="mono">{{ dinero(saldo) }}</strong>
+  </div>
+  <form id="operacion" [formGroup]="formulario" (ngSubmit)="guardar()">
+    <g-campo-formulario
+      etiqueta="Monto (S/)"
+      identificador="monto"
+      [control]="campos.monto"
+      [obligatorio]="true"
+    >
+      <input
+        id="monto"
+        type="number"
+        class="control"
+        formControlName="monto"
+        step="0.01"
+        min="0.01"
+        [max]="saldo"
+        required
+        cdkFocusInitial
+        aria-describedby="monto-mensaje"
+        [attr.aria-invalid]="campos.monto.invalid && campos.monto.touched"
+      />
+    </g-campo-formulario>
+    @if (cobro) {
+      <g-campo-formulario etiqueta="Método de pago" identificador="metodo" [control]="campos.metodo"
+        ><select id="metodo" formControlName="metodo" class="control">
+          @for (m of metodos; track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select></g-campo-formulario
+      >
+    }
+    <g-campo-formulario
+      [etiqueta]="cobro ? 'Cuenta de destino' : 'Cuenta de origen'"
+      identificador="cuentaId"
+      [control]="campos.cuentaId"
+      [obligatorio]="true"
+    >
+      <select
+        id="cuentaId"
+        class="control"
+        formControlName="cuentaId"
+        required
+        aria-describedby="cuentaId-mensaje"
+        [attr.aria-invalid]="campos.cuentaId.invalid && campos.cuentaId.touched"
+      >
+        <option value="">
+          {{ estado() === 'cargando' ? 'Cargando cuentas…' : 'Selecciona una cuenta' }}
+        </option>
+        @for (c of cuentas(); track c.id) {
+          <option [value]="c.id">{{ c.nombre }} · {{ dinero(c.saldo) }}</option>
+        }
+      </select>
+    </g-campo-formulario>
+    @if (estado() === 'error') {
+      <g-boton variante="secundario" (click)="cargar()">Reintentar</g-boton>
+    }
+    @if (estado() === 'listo' && !cuentas().length) {
+      <p class="error">Necesitas una cuenta activa del negocio.</p>
+    }
+    @if (insuficiente()) {
+      <p class="error" role="alert">Saldo insuficiente en la cuenta de origen.</p>
+    }
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <div class="saldo">
+      Saldo restante <strong class="mono">{{ restante() }}</strong>
+    </div>
+  </form>
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">Cancelar</g-boton
+  ><g-boton
+    pie
+    formulario="operacion"
+    tipo="submit"
+    [cargando]="capa.ocupada()"
+    [deshabilitado]="insuficiente() || !cuentas().length"
+    >{{ titulo }}</g-boton
+  >
+</g-modal>

@@ -1,0 +1,10 @@
+@if (icono(); as imagen) {
+  <span><svg [lucideIcon]="imagen"></svg></span>
+}
+<div>
+  <strong>{{ titulo() }}</strong>
+  @if (subtitulo()) {
+    <p class="detalle">{{ subtitulo() }}</p>
+  }
+</div>
+<b class="mono">{{ valor() }}</b><ng-content />

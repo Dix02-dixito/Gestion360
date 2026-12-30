@@ -1,0 +1,7 @@
+<g-modal [grande]="true" [titulo]="cuenta ? 'Editar cuenta' : 'Nueva cuenta'" [icono]="icono">
+  <form id="cuenta" [formGroup]="formulario" (ngSubmit)="guardar()">
+    <g-formulario-dinamico [formulario]="formulario" [campos]="campos" />
+  </form>
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">Cancelar</g-boton>
+  <g-boton pie tipo="submit" formulario="cuenta" [cargando]="capa.ocupada()">Guardar cuenta</g-boton>
+</g-modal>

@@ -1,0 +1,64 @@
+<section>
+  <g-elemento-lista
+    titulo="Copia de seguridad"
+    subtitulo="Descarga tus datos en un libro de Excel con varias hojas."
+    [icono]="iconos.descargar"
+  />
+  <g-boton
+    variante="secundario"
+    [icono]="iconos.descargar"
+    [deshabilitado]="accion.ocupada()"
+    (click)="descargar(false)"
+    >Descargar copia</g-boton
+  >
+</section>
+<section>
+  <g-elemento-lista
+    titulo="Importar productos"
+    subtitulo="Completa la plantilla y selecciona un archivo XLSX de hasta 5 MB."
+    [icono]="iconos.excel"
+  />
+  <input
+    #selector
+    type="file"
+    hidden
+    accept=".xlsx"
+    (change)="seleccionar(selector.files?.[0]); selector.value = ''"
+  />
+  <div class="acciones">
+    <g-boton variante="secundario" [deshabilitado]="accion.ocupada()" (click)="descargar(true)"
+      >Descargar plantilla</g-boton
+    >
+    <g-boton [icono]="iconos.subir" [deshabilitado]="accion.ocupada()" (click)="selector.click()"
+      >Elegir archivo</g-boton
+    >
+  </div>
+  @if (archivo(); as seleccionado) {
+    <div class="acciones">
+      <span>{{ seleccionado.name }}</span><g-boton
+        tamano="sm"
+        [cargando]="accion.ocupada()"
+        textoCarga="Procesando…"
+        (click)="importar()"
+        >Importar productos</g-boton
+      >
+    </div>
+  }
+  @if (error() || accion.error()) {
+    <g-alerta tono="peligro">{{ error() || accion.error() }}</g-alerta>
+  }
+</section>
+<section>
+  <g-elemento-lista
+    titulo="Datos de este dispositivo"
+    subtitulo="Cierra la sesión y borra las preferencias locales. Tu cuenta y el historial del servidor se conservan."
+    [icono]="iconos.borrar"
+  />
+  <g-boton
+    variante="peligro"
+    [icono]="iconos.borrar"
+    [deshabilitado]="accion.ocupada()"
+    (click)="borrar()"
+    >Borrar datos locales</g-boton
+  >
+</section>

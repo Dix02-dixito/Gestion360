@@ -1,0 +1,11 @@
+:host {
+  display: inline-flex;
+  max-width: 100%;
+}
+:host(.bloque) {
+  display: flex;
+  width: 100%;
+}
+button {
+  max-width: 100%;
+}

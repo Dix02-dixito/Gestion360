@@ -1,0 +1,96 @@
+<g-encabezado-pagina
+  [titulo]="reponer() ? 'Reponer stock' : 'Ajustes de inventario'"
+  subtitulo="Corrige diferencias de stock y deja constancia del motivo."
+  ><a acciones routerLink="/negocio/movimientos" class="boton secundario"
+    >Ver movimientos</a
+  ></g-encabezado-pagina
+>
+@if (consulta.datos(); as productos) {
+  @if (productos.length) {
+    <form [formGroup]="formulario" class="rejilla-doble" (ngSubmit)="guardar()" novalidate>
+      <g-tarjeta titulo="Datos del ajuste">
+        <div class="datos">
+          @if (reponer()) {
+            <g-alerta tono="acento"
+              >Esta entrada manual solo modifica el stock. Si recibiste mercadería de un proveedor,
+              <a routerLink="/negocio/compras/nueva">registra una compra</a> para incluir su costo y
+              pago.</g-alerta
+            >
+          }
+          <g-formulario-dinamico [campos]="seleccion()" [formulario]="formulario" />
+          @if (!reponer()) {
+            <div>
+              <p>Tipo de ajuste</p>
+              <g-control-segmentado etiqueta="Tipo de ajuste" [opciones]="tipos" [(valor)]="direccion" />
+            </div>
+          }
+          <g-formulario-dinamico [campos]="campos" [formulario]="formulario" />
+        </div>
+      </g-tarjeta>
+      <aside>
+        <g-tarjeta titulo="Vista previa">
+          @if (producto(); as p) {
+            <div class="producto">
+              <g-miniatura-producto [nombre]="p.nombre" [archivo]="p.miniaturaId" />
+              <div>
+                <strong>{{ p.nombre }}</strong>
+                <div class="detalle">{{ p.sku }}</div>
+              </div>
+            </div>
+            <div class="stock mono" aria-live="polite">
+              <div>
+                Stock actual<strong>{{ p.stock }}</strong>
+              </div>
+              <svg [lucideIcon]="iconos.flecha"></svg>
+              <div>
+                Nuevo stock<strong>{{ nuevo() ?? '—' }}</strong>
+              </div>
+            </div>
+            <div class="situacion">
+              <g-insignia-estado [estado]="situacion()" /><span class="detalle"
+                >Mínimo de {{ p.stockMinimo }} unidades</span
+              >
+            </div>
+            @if (insuficiente()) {
+              <g-alerta tono="peligro"
+                >Stock insuficiente. Puedes retirar hasta {{ p.stock }} unidades.</g-alerta
+              >
+            } @else if (nuevo() === 0) {
+              <g-alerta tono="aviso">El producto quedará agotado.</g-alerta>
+            }
+          } @else {
+            <p class="detalle">Elige un producto para ver cómo cambiarán sus existencias.</p>
+          }
+          @if (accion.error()) {
+            <g-alerta tono="peligro"
+              >{{ accion.error() }}
+              @if (accion.conflicto()) {
+                <g-boton variante="secundario" tamano="sm" (click)="consulta.recargar()"
+                  >Recargar stock</g-boton
+                >
+              }
+            </g-alerta>
+          }
+          <g-boton
+            [bloque]="true"
+            [icono]="iconos.guardar"
+            tipo="submit"
+            [cargando]="accion.ocupada()"
+            [deshabilitado]="nuevo() === null || confirmando() || accion.conflicto()"
+            >Registrar ajuste</g-boton
+          >
+        </g-tarjeta>
+      </aside>
+    </form>
+  } @else {
+    <g-tarjeta
+      ><g-estado-vacio
+        titulo="Sin productos activos"
+        texto="Registra o activa un producto para ajustar las existencias."
+        ><a class="boton" routerLink="/negocio/productos">Ver productos</a></g-estado-vacio
+      ></g-tarjeta
+    >
+  }
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

@@ -1,0 +1,37 @@
+<g-panel-lateral [titulo]="titulo()" [subtitulo]="config.titulo">
+  @if (edicion()) {
+    <form id="registro" [formGroup]="formulario" (ngSubmit)="guardar()">
+      @if (config.editor) {
+        <ng-container
+          *ngComponentOutlet="
+            config.editor;
+            inputs: { formulario: formulario, fila: fila, campos: config.campos, enviado: enviado() }
+          "
+        />
+      } @else {
+        <g-formulario-dinamico
+          [formulario]="formulario"
+          [campos]="config.campos"
+          [enviado]="enviado()"
+        />
+      }
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+    </form>
+  } @else {
+    <g-lista-detalle [datos]="detalle" />
+  }
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">{{
+    edicion() ? 'Cancelar' : 'Cerrar'
+  }}</g-boton>
+  <ng-container pie>
+    @if (edicion()) {
+      <g-boton tipo="submit" formulario="registro" [cargando]="capa.ocupada()">{{
+        fila ? 'Guardar cambios' : 'Guardar'
+      }}</g-boton>
+    } @else if (!archivado && fila && (!config.editable || config.editable(fila))) {
+      <g-boton [icono]="icono" (click)="edicion.set(true)">Editar</g-boton>
+    }
+  </ng-container></g-panel-lateral
+>

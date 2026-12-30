@@ -1,0 +1,22 @@
+section {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 40px 12px;
+  gap: 8px;
+}
+div {
+  width: 52px;
+  height: 52px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 5px;
+}
+p {
+  color: var(--texto-2);
+  font-size: 13px;
+  margin-bottom: 5px;
+}

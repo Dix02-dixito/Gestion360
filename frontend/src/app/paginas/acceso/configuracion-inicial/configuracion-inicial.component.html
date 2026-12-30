@@ -1,0 +1,87 @@
+<g-encabezado-pagina
+  titulo="Configuración del negocio"
+  subtitulo="Administra los datos, las preferencias y las cuentas de tu negocio."
+/>
+@if (consulta.ocupada() || consulta.error()) {
+  <g-estado-consulta [fallo]="!!consulta.error()" (reintentar)="cargar()" />
+} @else {
+  <div class="asistente">
+    <g-pasos [nombres]="pasos" [actual]="paso()" />
+    @if (paso() < 2) {
+      <div class="campos-paso" [class.con-logo]="paso() === 1">
+        <g-tarjeta
+          [titulo]="paso() === 0 ? 'Datos del negocio' : 'Preferencias del negocio'"
+          [subtitulo]="
+            paso() === 0
+              ? 'Esta información aparecerá en tus comprobantes.'
+              : 'Puedes cambiar estos valores cuando lo necesites.'
+          "
+        >
+          <form id="negocio" [formGroup]="actual()" (ngSubmit)="guardar()">
+            <g-formulario-dinamico [formulario]="actual()" [campos]="campos()" />
+          </form>
+        </g-tarjeta>
+        @if (paso() === 1) {
+          <g-tarjeta titulo="Logo del negocio" subtitulo="Opcional. Se guarda al elegir una imagen.">
+            @if (logo() && !subida.vista()) {
+              <img [src]="logo()" alt="Logo actual" />
+            }
+            <g-subida-imagen
+              #subida
+              [destino]="{ tipo: 'logo' }"
+              [inmediata]="true"
+              [deshabilitado]="guardado.ocupada() || recargaLogo.ocupada()"
+              (subida)="actualizarLogo()"
+            />
+            @if (recargaLogo.error()) {
+              <g-boton variante="secundario" (click)="actualizarLogo()">Reintentar</g-boton>
+            }
+          </g-tarjeta>
+        }
+      </div>
+    } @else {
+      <g-tarjeta titulo="Cuentas activas" subtitulo="Registra las cuentas que usarás en cada espacio.">
+        <g-boton accionesTarjeta [icono]="iconos.agregar" (click)="agregar()" [deshabilitado]="ocupado()"
+          >Nueva cuenta</g-boton
+        >
+        <g-tabla-datos
+          clave="cuentas-iniciales"
+          titulo="Cuentas activas"
+          [columnas]="columnas"
+          [fuente]="listar"
+          [clicable]="false"
+          [tamano]="6"
+          buscar="Buscar cuenta o banco…"
+        />
+      </g-tarjeta>
+    }
+    @if (guardado.error()) {
+      <div class="error" role="alert">
+        {{ guardado.error() }}
+        @if (guardado.conflicto()) {
+          <button type="button" (click)="cargar()">Recargar datos</button>
+        }
+      </div>
+    }
+    <footer>
+      @if (paso() > 0) {
+        <g-boton variante="secundario" [deshabilitado]="ocupado()" (click)="anterior()"
+          >Anterior</g-boton
+        >
+      }
+      @if (paso() < 2) {
+        <g-boton
+          tipo="submit"
+          formulario="negocio"
+          [deshabilitado]="ocupado() || !!recargaLogo.error()"
+          [cargando]="guardado.ocupada()"
+          >Guardar y continuar</g-boton
+        >
+      } @else {
+        <g-boton [icono]="iconos.listo" (click)="guardar()" [cargando]="guardado.ocupada()"
+          >Finalizar</g-boton
+        >
+      }
+    </footer>
+  </div>
+}

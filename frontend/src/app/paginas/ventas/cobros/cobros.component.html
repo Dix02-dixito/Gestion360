@@ -1,0 +1,45 @@
+<g-encabezado-pagina
+  titulo="Cuentas por cobrar"
+  subtitulo="Controla los saldos pendientes de ventas y pedidos."
+/>
+<div class="contenido">
+  @if (indicadores().length && tabla.estado() === 'datos') {
+    <g-indicadores [datos]="indicadores()" />
+  }
+  @if (cliente.fallo()) {
+    <g-alerta tono="aviso"
+      >No se pudo cargar el filtro de clientes.
+      <g-boton variante="secundario" tamano="sm" (click)="cliente.recargar()"
+        >Reintentar</g-boton
+      ></g-alerta
+    >
+  }
+  <ng-template #acciones let-d><g-boton tamano="sm" (click)="cobrar(d)">Cobrar</g-boton></ng-template>
+  <g-tarjeta
+    ><g-tabla-datos
+      #tabla
+      clave="cobros"
+      titulo="Cuentas por cobrar"
+      [columnas]="columnas"
+      [filtros]="filtros()"
+      [fuente]="fuente"
+      [tamano]="8"
+      [acciones]="acciones"
+      [exportar]="exportar"
+      buscar="Buscar documento o cliente…"
+      (seleccionar)="ver($event)"
+  /></g-tarjeta>
+  @if (tabla.estado() === 'datos') {
+    <g-tarjeta titulo="Clientes con mayor deuda" subtitulo="Saldo acumulado de los documentos filtrados">
+      <div class="ranking">
+        @for (c of ranking(); track c.clienteId) {
+          <div>
+            <g-persona [nombre]="c.cliente" /><strong class="mono">{{ dinero(c.deuda) }}</strong>
+          </div>
+        } @empty {
+          <g-estado-vacio titulo="Sin deudas" texto="No hay saldos pendientes con estos filtros." />
+        }
+      </div>
+    </g-tarjeta>
+  }
+</div>

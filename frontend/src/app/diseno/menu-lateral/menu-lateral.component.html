@@ -1,0 +1,87 @@
+<header>
+  <a [routerLink]="espacio.panel()" (click)="cerrar.emit()" aria-label="Gestión360, ir al panel"
+    ><g-marca [compacta]="plegado()"
+  /></a>
+  <button type="button" class="icono-boton movil" aria-label="Cerrar menú" (click)="cerrar.emit()">
+    <svg [lucideIcon]="iconos.cerrar"></svg>
+  </button>
+</header>
+<div class="espacio">
+  <svg [lucideIcon]="iconos[espacio.actual()]" [size]="16"></svg>
+  @if (!plegado()) {
+    {{ espacio.titulo() }}
+  }
+</div>
+<nav aria-label="Menú principal">
+  @for (grupo of grupos(); track grupo.titulo) {
+    <section>
+      @if (!plegado()) {
+        <h2>{{ grupo.titulo }}</h2>
+      }
+      @for (entrada of grupo.entradas; track entrada.nombre) {
+        @if (entrada.hijos) {
+          @let abierto = abiertos().includes(entrada.nombre) && !plegado();
+          <button
+            type="button"
+            class="opcion"
+            [attr.aria-expanded]="abierto"
+            [attr.aria-current]="!abierto && grupoActivo() === entrada.nombre ? 'true' : null"
+            [attr.aria-label]="entrada.nombre"
+            [title]="entrada.nombre"
+            (click)="desplegar(entrada)"
+          >
+            <svg [lucideIcon]="entrada.icono"></svg>
+            @if (!plegado()) {
+              {{ entrada.nombre }}
+              <svg
+                class="flecha"
+                [class.abierto]="abierto"
+                [lucideIcon]="iconos.flecha"
+                [size]="15"
+              ></svg>
+            }
+          </button>
+          @if (abierto) {
+            <div class="hijos">
+              @for (hijo of entrada.hijos; track hijo.ruta) {
+                <a
+                  [routerLink]="hijo.ruta"
+                  [attr.aria-current]="activo() === hijo.ruta ? 'page' : null"
+                  (click)="cerrar.emit()"
+                  >{{ hijo.nombre }}</a
+                >
+              }
+            </div>
+          }
+        } @else {
+          <a
+            class="opcion"
+            [routerLink]="entrada.ruta"
+            [attr.aria-current]="activo() === entrada.ruta ? 'page' : null"
+            [attr.aria-label]="entrada.nombre"
+            [title]="entrada.nombre"
+            (click)="cerrar.emit()"
+          >
+            <svg [lucideIcon]="entrada.icono"></svg>
+            @if (!plegado()) {
+              {{ entrada.nombre }}
+            }
+          </a>
+        }
+      }
+    </section>
+  }
+</nav>
+<footer>
+  <button
+    type="button"
+    class="opcion"
+    (click)="alternar.emit()"
+    [attr.aria-label]="plegado() ? 'Expandir menú' : 'Plegar menú'"
+  >
+    <svg [lucideIcon]="plegado() ? iconos.abrir : iconos.plegar"></svg>
+    @if (!plegado()) {
+      Plegar menú
+    }
+  </button>
+</footer>

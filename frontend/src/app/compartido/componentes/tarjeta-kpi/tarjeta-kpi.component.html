@@ -1,0 +1,14 @@
+@let k = dato();
+<section class="tarjeta">
+  <div class="etiqueta">
+    {{ k.nombre }}<span [class]="k.tono ?? 'acento'"><svg [lucideIcon]="k.icono"></svg></span>
+  </div>
+  <strong class="mono">{{ k.valor }}</strong>
+  @if (variacion(); as cambio) {
+    <div class="detalle">
+      <b [class]="cambio.tono">{{ cambio.texto }}</b> {{ k.detalle ?? 'vs. período anterior' }}
+    </div>
+  } @else if (k.detalle) {
+    <p class="detalle">{{ k.detalle }}</p>
+  }
+</section>

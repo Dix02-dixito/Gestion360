@@ -1,0 +1,132 @@
+:host {
+  --acento: var(--negocio);
+  --acento-2: var(--negocio-2);
+  --acento-suave: var(--negocio-suave);
+}
+header,
+.nombre,
+.recordar,
+header span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  justify-content: space-between;
+  padding: 16px 4%;
+  background: white;
+  border-bottom: 1px solid var(--borde);
+  span {
+    font-size: 13px;
+    color: var(--texto-2);
+    overflow-wrap: anywhere;
+  }
+}
+main {
+  max-width: 935px;
+  margin: clamp(40px, 9vh, 100px) auto;
+  padding: 0 24px 36px;
+}
+.presentacion {
+  text-align: center;
+  margin-bottom: 30px;
+  h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+  }
+}
+p {
+  font-size: 13px;
+  color: var(--texto-2);
+}
+.espacios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+g-tarjeta {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  border-radius: var(--radio);
+  &:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--acento);
+  }
+}
+.personal {
+  --acento: var(--personal);
+  --acento-2: var(--personal-2);
+  --acento-suave: var(--personal-suave);
+}
+.nombre {
+  gap: 14px;
+  margin: 6px 0 22px;
+  span {
+    flex: none;
+    color: var(--acento);
+    background: var(--acento-suave);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  h2 {
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    margin-bottom: 3px;
+  }
+}
+.saldo {
+  font-size: 13px;
+  background: var(--acento-suave);
+  padding: 16px 18px;
+  border-radius: 10px;
+  color: var(--acento);
+  strong {
+    font-size: 26px;
+    display: block;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+}
+g-lista-detalle {
+  display: block;
+  margin: 12px 0 22px;
+}
+.recordar {
+  justify-content: center;
+  margin: 26px 0;
+  font-size: 13px;
+}
+button {
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  main {
+    margin: 26px auto;
+    padding-inline: 14px;
+    max-width: 475px;
+  }
+  .espacios {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .presentacion {
+    margin-bottom: 20px;
+    h1 {
+      font-size: 25px;
+    }
+  }
+  header span {
+    display: none;
+  }
+  .nombre {
+    margin-bottom: 14px;
+  }
+}

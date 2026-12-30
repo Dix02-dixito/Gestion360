@@ -1,0 +1,45 @@
+<div class="con-icono">
+  <svg [lucideIcon]="lupa"></svg
+  ><input
+    type="search"
+    class="control"
+    [attr.aria-label]="ejemplo()"
+    [placeholder]="ejemplo()"
+    [formControl]="control"
+  />
+</div>
+@for (f of filtros(); track f.clave) {
+  @if (f.tipo === 'fecha' || f.tipo === 'texto') {
+    <label
+      >{{ f.titulo
+      }}<input
+        class="control"
+        [type]="f.tipo === 'fecha' ? 'date' : 'text'"
+        #filtro
+        [value]="seleccion()[f.clave] ?? ''"
+        (change)="filtrar.emit({ clave: f.clave, valor: filtro.value })"
+    /></label>
+  } @else {
+    <select
+      #opciones
+      class="control"
+      [attr.aria-label]="f.titulo"
+      (change)="filtrar.emit({ clave: f.clave, valor: opciones.value })"
+    >
+      <option value="" [selected]="!seleccion()[f.clave]">{{ f.titulo }}</option>
+      @for (opcion of f.opciones; track opcion.valor) {
+        <option
+          [value]="opcion.valor"
+          [selected]="opcion.valor === seleccion()[f.clave]"
+          [disabled]="opcion.deshabilitada"
+        >
+          {{ opcion.etiqueta }}
+        </option>
+      }
+    </select>
+  }
+}
+@if (activo()) {
+  <g-boton-icono etiqueta="Limpiar filtros" [icono]="cerrar" (click)="reiniciar()" />
+}
+<ng-content />

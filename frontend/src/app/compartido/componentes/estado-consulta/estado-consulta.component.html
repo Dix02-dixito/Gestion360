@@ -1,0 +1,9 @@
+@if (fallo()) {
+  <g-estado-vacio
+    titulo="No se pudo cargar la información"
+    texto="Comprueba tu conexión e inténtalo de nuevo."
+    ><g-boton (click)="reintentar.emit()">Reintentar</g-boton></g-estado-vacio
+  >
+} @else {
+  <g-esqueleto-carga tipo="bloque" />
+}

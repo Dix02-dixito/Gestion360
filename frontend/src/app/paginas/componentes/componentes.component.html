@@ -1,0 +1,64 @@
+<g-pestanas etiqueta="Componentes" [opciones]="opciones" [(valor)]="pestana" />
+<ng-template #cliente let-fila
+  ><g-persona [nombre]="fila.nombre" [detalle]="fila.telefono"
+/></ng-template>
+@switch (pestana()) {
+  @case ('tabla') {
+    <g-pagina-mantenimiento [configuracion]="config()" />
+  }
+  @case ('controles') {
+    <g-alerta tono="aviso"
+      >Los cobros, pagos y cambios de avatar se guardan en la cuenta activa. El calendario y los pasos
+      son ejemplos.</g-alerta
+    >
+    <div class="rejilla-doble">
+      <g-tarjeta titulo="Calendario de pagos"
+        ><g-calendario-mensual
+          [eventos]="eventos"
+          [seleccionado]="fecha()"
+          (elegir)="fecha.set($event)" /><g-elemento-lista
+          titulo="Fecha seleccionada"
+          [valor]="fecha()"
+          [icono]="iconos.dia"
+      /></g-tarjeta>
+      <g-tarjeta titulo="Operaciones" subtitulo="Primer documento pendiente">
+        <div class="operaciones">
+          <g-boton [icono]="iconos.cobro" [deshabilitado]="ocupado()" (click)="abrir('cobro')"
+            >Cobrar</g-boton
+          ><g-boton
+            variante="secundario"
+            [icono]="iconos.pago"
+            [deshabilitado]="ocupado()"
+            (click)="abrir('pago')"
+            >Pagar</g-boton
+          >
+        </div>
+        <h3>Avatar de la cuenta</h3>
+        <g-subida-imagen [destino]="{ tipo: 'avatar' }" />
+        <g-elemento-lista titulo="Unidades" subtitulo="Máximo 8"
+          ><g-selector-cantidad [(valor)]="cantidad" [maximo]="8"
+        /></g-elemento-lista>
+        <g-elemento-lista titulo="Alertas de ejemplo"
+          ><g-interruptor etiqueta="Alertas de ejemplo" [(valor)]="avisar"
+        /></g-elemento-lista>
+      </g-tarjeta>
+      <g-tarjeta titulo="Configuración"
+        ><g-pasos [nombres]="pasos" [actual]="indice()" /><g-control-segmentado
+          etiqueta="Pasos"
+          [opciones]="elecciones"
+          [(valor)]="paso"
+      /></g-tarjeta>
+      <g-tarjeta titulo="Historial de ejemplo"><g-linea-tiempo [eventos]="historial" /></g-tarjeta>
+    </div>
+  }
+  @case ('graficos') {
+    <g-alerta>Datos ilustrativos para comparar los seis tipos de gráfico.</g-alerta>
+    <div class="visualizaciones">
+      @for (grafico of graficos; track grafico.titulo) {
+        <g-tarjeta [titulo]="grafico.titulo"
+          ><g-grafico [configuracion]="grafico.config" [etiqueta]="grafico.titulo" tamano="sm"
+        /></g-tarjeta>
+      }
+    </div>
+  }
+}

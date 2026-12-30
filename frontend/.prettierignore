@@ -1,0 +1,6 @@
+src/app/nucleo/api
+openapi
+package-lock.json
+coverage
+dist
+.angular

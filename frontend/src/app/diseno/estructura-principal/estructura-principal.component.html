@@ -1,0 +1,22 @@
+<button type="button" class="saltar" (click)="contenido.focus()">Saltar al contenido</button>
+@if (movil() && abierto()) {
+  <button
+    type="button"
+    aria-label="Ocultar menú"
+    class="fondo"
+    (click)="abierto.set(false)"
+    tabindex="-1"
+  ></button>
+}
+<g-menu-lateral
+  [attr.inert]="movil() && !abierto() ? '' : null"
+  [cdkTrapFocus]="movil() && abierto()"
+  [cdkTrapFocusAutoCapture]="movil() && abierto()"
+  [plegado]="!movil() && plegado()"
+  (alternar)="alternar()"
+  (cerrar)="abierto.set(false)"
+/>
+<div class="zona" [attr.inert]="movil() && abierto() ? '' : null">
+  <g-barra-superior (abrirMovil)="abierto.set(true)" (salir)="confirmarSalida()" />
+  <main #contenido id="contenido" tabindex="-1"><router-outlet /></main>
+</div>

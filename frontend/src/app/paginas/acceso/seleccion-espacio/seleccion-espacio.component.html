@@ -1,0 +1,45 @@
+<header>
+  <g-marca />
+  @if (datos(); as d) {
+    <span><svg [lucideIcon]="usuario" [size]="16"></svg>{{ d.perfil.nombre }}</span>
+  }
+</header>
+<main>
+  <div class="presentacion">
+    <h1>¿Dónde quieres empezar?</h1>
+    <p>Puedes cambiar de espacio en cualquier momento desde la barra superior.</p>
+  </div>
+  @if (datos()) {
+    <div class="espacios">
+      @for (t of tarjetas(); track t.id) {
+        <g-tarjeta [class.personal]="t.id === 'Personal'">
+          <div class="nombre">
+            <span><svg [lucideIcon]="t.icono" [size]="25"></svg></span>
+            <div>
+              <h2>{{ t.nombre }}</h2>
+              <p>{{ t.detalle }}</p>
+            </div>
+          </div>
+          <div class="saldo">
+            Saldo en cuentas<strong class="mono">{{ t.saldo }}</strong>
+          </div>
+          <g-lista-detalle [datos]="t.indicadores" />
+          <g-boton [bloque]="true" [deshabilitado]="guardado.ocupada()" (click)="elegir(t.id)"
+            >Entrar a {{ t.nombre }}<svg [lucideIcon]="flecha" [size]="16"></svg
+          ></g-boton>
+        </g-tarjeta>
+      }
+    </div>
+    <div class="recordar">
+      <g-interruptor etiqueta="Usar este espacio al iniciar sesión" [(valor)]="recordar" />Usar este
+      espacio al iniciar sesión
+    </div>
+    @if (guardado.error()) {
+      <p role="alert" class="error">
+        {{ guardado.error() }} <button type="button" (click)="cargar()">Recargar datos</button>
+      </p>
+    }
+  } @else {
+    <g-estado-consulta [fallo]="!!carga.error()" (reintentar)="cargar()" />
+  }
+</main>

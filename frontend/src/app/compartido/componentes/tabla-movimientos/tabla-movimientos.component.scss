@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+strong {
+  color: var(--ok);
+  font-weight: 600;
+}
+.salida {
+  color: var(--peligro);
+}

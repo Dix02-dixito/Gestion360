@@ -1,0 +1,17 @@
+@if (migas().length) {
+  <nav aria-label="Migas de pan">
+    @for (m of migas(); track m.ruta) {
+      <a [routerLink]="m.ruta">{{ m.nombre }}</a><svg [lucideIcon]="flecha" [size]="14"></svg>
+    }
+    <span aria-current="page">{{ titulo() }}</span>
+  </nav>
+}
+<header>
+  <div>
+    <h1>{{ titulo() }}</h1>
+    @if (subtitulo()) {
+      <p>{{ subtitulo() }}</p>
+    }
+  </div>
+  <div class="acciones"><ng-content select="[acciones]" /></div>
+</header>

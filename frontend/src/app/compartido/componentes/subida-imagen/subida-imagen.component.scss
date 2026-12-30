@@ -1,0 +1,48 @@
+.zona {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 146px;
+  width: 100%;
+  padding: 16px;
+  color: var(--acento);
+  border: 1px dashed var(--acento);
+  background: var(--fondo);
+  border-radius: 12px;
+  &.sobre,
+  &:hover {
+    background: var(--acento-suave);
+  }
+  > * {
+    pointer-events: none;
+  }
+  strong {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+}
+img {
+  width: 92px;
+  height: 92px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.progreso,
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+g-barra-progreso {
+  flex: 1;
+}
+.error-campo {
+  margin-top: 8px;
+}

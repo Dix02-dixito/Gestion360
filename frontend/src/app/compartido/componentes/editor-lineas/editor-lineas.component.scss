@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-height: 46vh;
+  overflow: auto;
+}
+.linea {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--borde-2);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+g-selector-cantidad {
+  grid-column: 1/3;
+  grid-row: 2;
+  justify-self: start;
+}
+.mono {
+  grid-column: 2/4;
+  grid-row: 2;
+  justify-self: end;
+  pointer-events: none;
+  max-width: 50%;
+  text-align: right;
+}
+.nombre strong {
+  font-weight: 600;
+}

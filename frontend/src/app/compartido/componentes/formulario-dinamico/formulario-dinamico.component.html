@@ -1,0 +1,96 @@
+<div class="campos">
+  @for (campo of campos(); track campo.clave) {
+    @let control = formulario().controls[campo.clave];@let id = prefijo + '-' + campo.clave;
+    @if (campo.tipo === 'interruptor') {
+      <div class="opcion" [class.ancho]="campo.ancho !== 'mitad'">
+        <div>
+          <strong>{{ campo.etiqueta }}</strong>
+          <p class="detalle">{{ campo.ayuda }}</p>
+        </div>
+        <g-interruptor [etiqueta]="campo.etiqueta" [formControl]="control" />
+      </div>
+    } @else {
+      <g-campo-formulario
+        [class.ancho]="campo.ancho !== 'mitad'"
+        [identificador]="id"
+        [control]="control"
+        [etiqueta]="campo.etiqueta"
+        [obligatorio]="!!campo.obligatorio"
+        [ayuda]="campo.ayuda ?? ''"
+        [enviado]="enviado()"
+      >
+        @switch (campo.tipo) {
+          @case ('selector') {
+            <select
+              class="control"
+              [id]="id"
+              [formControl]="control"
+              [attr.aria-required]="!!campo.obligatorio"
+              [attr.aria-invalid]="control.invalid && (control.touched || enviado())"
+              [attr.aria-describedby]="id + '-mensaje'"
+            >
+              <option value="">{{ campo.ejemplo ?? 'Selecciona una opción' }}</option>
+              @for (opcion of campo.opciones; track opcion.valor) {
+                <option [value]="opcion.valor" [disabled]="opcion.deshabilitada">
+                  {{ opcion.etiqueta }}
+                </option>
+              }
+            </select>
+          }
+          @case ('ruc') {
+            <input
+              class="control mono"
+              type="text"
+              gSoloNumeros
+              maxlength="11"
+              [id]="id"
+              [formControl]="control"
+              [attr.aria-describedby]="id + '-mensaje'"
+              [attr.aria-required]="!!campo.obligatorio"
+              [attr.aria-invalid]="control.invalid && (control.touched || enviado())"
+              [placeholder]="campo.ejemplo ?? ''"
+            />
+          }
+          @case ('numero') {
+            <input
+              class="control mono"
+              type="number"
+              [id]="id"
+              [formControl]="control"
+              [attr.aria-describedby]="id + '-mensaje'"
+              [attr.aria-required]="!!campo.obligatorio"
+              [attr.aria-invalid]="control.invalid && (control.touched || enviado())"
+              [attr.min]="campo.min"
+              [attr.max]="campo.max"
+              [attr.step]="campo.paso ?? 0.01"
+              [placeholder]="campo.ejemplo ?? ''"
+            />
+          }
+          @case ('area') {
+            <textarea
+              class="control"
+              [id]="id"
+              [formControl]="control"
+              [attr.aria-describedby]="id + '-mensaje'"
+              [attr.aria-required]="!!campo.obligatorio"
+              [attr.aria-invalid]="control.invalid && (control.touched || enviado())"
+              [placeholder]="campo.ejemplo ?? ''"
+            ></textarea>
+          }
+          @default {
+            <input
+              class="control"
+              [type]="tipos[campo.tipo ?? 'texto'] ?? 'text'"
+              [id]="id"
+              [formControl]="control"
+              [attr.aria-describedby]="id + '-mensaje'"
+              [attr.aria-required]="!!campo.obligatorio"
+              [attr.aria-invalid]="control.invalid && (control.touched || enviado())"
+              [placeholder]="campo.ejemplo ?? ''"
+            />
+          }
+        }
+      </g-campo-formulario>
+    }
+  }
+</div>

@@ -1,0 +1,149 @@
+<button type="button" class="icono-boton movil" aria-label="Abrir menú" (click)="abrirMovil.emit()">
+  <svg [lucideIcon]="iconos.menu" [size]="22"></svg>
+</button>
+<div class="con-icono buscador">
+  <svg [lucideIcon]="iconos.buscar"></svg>
+  <input
+    #busqueda
+    type="search"
+    class="control"
+    aria-label="Buscar productos, clientes, pedidos y pantallas"
+    placeholder="Buscar productos, clientes, pedidos…"
+    [formControl]="consulta"
+    (input)="buscar(busqueda)"
+    (focus)="buscar(busqueda)"
+    (keydown.escape)="cerrar()"
+    (keydown.arrowdown)="desplegable().enfocarPrimera()"
+  />
+</div>
+<div class="espacios" role="group" aria-label="Espacio de trabajo">
+  @for (opcion of espacios; track opcion.id) {
+    <button
+      type="button"
+      [attr.aria-pressed]="espacio.actual() === opcion.id"
+      (click)="cerrar(); espacio.cambiar(opcion.id)"
+    >
+      <svg [lucideIcon]="iconos[opcion.id]" [size]="16"></svg>{{ opcion.texto }}
+    </button>
+  }
+</div>
+<button
+  #periodos
+  type="button"
+  class="periodo"
+  (click)="abrir('periodo', periodos)"
+  [attr.aria-expanded]="menu() === 'periodo'"
+>
+  <svg [lucideIcon]="iconos.calendario" [size]="16"></svg>{{ periodo.seleccionado().nombre
+  }}<svg [lucideIcon]="iconos.flecha" [size]="14"></svg>
+</button>
+<div class="acciones">
+  <button
+    #campana
+    type="button"
+    class="icono-boton"
+    aria-label="Notificaciones"
+    [attr.aria-expanded]="menu() === 'avisos'"
+    (click)="abrir('avisos', campana)"
+  >
+    <svg [lucideIcon]="iconos.avisos"></svg>
+    @if (avisos.pendientes()) {
+      <i></i><span class="solo-lector">{{ avisos.total() }} sin leer</span>
+    }
+  </button>
+  <a
+    class="icono-boton ajustes"
+    aria-label="Configuración del negocio"
+    routerLink="/configuracion-inicial"
+    ><svg [lucideIcon]="iconos.config"></svg
+  ></a>
+</div>
+<button
+  #avatar
+  class="avatar"
+  type="button"
+  aria-label="Menú de usuario"
+  [attr.aria-expanded]="menu() === 'avatar'"
+  (click)="abrir('avatar', avatar)"
+>
+  @if (usuario.foto()) {
+    <img [src]="usuario.foto()" alt="" />
+  } @else {
+    {{ usuario.letras() }}
+  }
+</button>
+<g-menu-desplegable
+  [origen]="origen()"
+  [abierto]="!!menu()"
+  [izquierda]="menu() === 'busqueda'"
+  [autoenfocar]="menu() !== 'busqueda'"
+  [ancho]="menu() === 'busqueda' || menu() === 'avisos'"
+  (cerrar)="cerrar()"
+>
+  @switch (menu()) {
+    @case ('avatar') {
+      <div class="usuario">
+        <strong>{{ perfil()?.nombre || 'Administrador' }}</strong><span class="detalle">{{
+          perfil()?.correo
+        }}</span>
+      </div>
+      <a routerLink="/perfil" (click)="cerrar()"><svg [lucideIcon]="iconos.perfil"></svg>Perfil</a>
+      <a routerLink="/seleccionar-espacio" (click)="cerrar()">
+        <svg [lucideIcon]="iconos.cambiar"></svg>Cambiar de espacio
+      </a>
+      <a routerLink="/indice" (click)="cerrar()"
+        ><svg [lucideIcon]="iconos.indice"></svg>Índice de vistas</a
+      >
+      <button type="button" class="salir" (click)="avatar.focus(); cerrar(); salir.emit()">
+        <svg [lucideIcon]="iconos.salir"></svg>Cerrar sesión
+      </button>
+    }
+    @case ('periodo') {
+      <span class="rotulo">Período</span>
+      @for (opcion of periodo.opciones; track opcion.id) {
+        <button
+          type="button"
+          [class.elegido]="opcion.id === periodo.seleccionado().id"
+          (click)="periodo.seleccionado.set(opcion); cerrar()"
+        >
+          {{ opcion.nombre }}
+          @if (opcion.id === periodo.seleccionado().id) {
+            <svg [lucideIcon]="iconos.check" [size]="16"></svg>
+          }
+        </button>
+      }
+    }
+    @case ('avisos') {
+      <span class="rotulo">Notificaciones sin leer ({{ avisos.total() }})</span>
+      @if (avisos.fallo()) {
+        <button type="button" (click)="actualizarAvisos()">Reintentar</button>
+      } @else {
+        @for (aviso of avisos.avisos(); track aviso.id) {
+          <button type="button" class="aviso" (click)="abrirAviso(aviso)">
+            <strong>{{ aviso.titulo }}</strong><span>{{ aviso.detalle }}</span>
+          </button>
+        } @empty {
+          <span class="rotulo">Estás al día.</span>
+        }
+      }
+      <a routerLink="/notificaciones" class="enlace" (click)="cerrar()">Ver todas las notificaciones</a>
+    }
+    @case ('busqueda') {
+      @let hallados = resultados();
+      @if (hallados === null) {
+        <div class="esqueleto" aria-label="Buscando"></div>
+      } @else if (hallados === 'error') {
+        <span class="rotulo">No se pudo completar la búsqueda.</span>
+      } @else {
+        @for (grupo of hallados; track grupo.titulo) {
+          <span class="rotulo">{{ grupo.titulo }}</span>
+          @for (resultado of grupo.enlaces; track resultado.ruta) {
+            <a [routerLink]="resultado.ruta" (click)="cerrar()">{{ resultado.nombre }}</a>
+          }
+        } @empty {
+          <span class="rotulo">Sin resultados para esta búsqueda.</span>
+        }
+      }
+    }
+  }
+</g-menu-desplegable>

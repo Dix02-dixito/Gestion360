@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="icono-boton"
+  [class.peligro-icono]="peligro()"
+  [title]="etiqueta()"
+  [attr.aria-label]="etiqueta()"
+  [disabled]="deshabilitado()"
+>
+  <svg [lucideIcon]="icono()"></svg>
+</button>

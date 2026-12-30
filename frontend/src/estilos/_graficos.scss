@@ -1,0 +1,15 @@
+.grafico {
+  position: relative;
+  min-width: 0;
+  height: 260px;
+  &.sm {
+    height: 210px;
+  }
+  &.lg {
+    height: 300px;
+  }
+  canvas {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}

@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+div,
+span {
+  display: block;
+  height: 7px;
+  border-radius: 8px;
+}
+div {
+  background: var(--borde-2);
+  overflow: hidden;
+}
+span {
+  background: var(--acento);
+  transition: width 0.2s;
+}
+.aviso {
+  background: var(--aviso);
+}
+.peligro {
+  background: var(--peligro);
+}

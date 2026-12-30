@@ -1,0 +1,9 @@
+.contenido {
+  display: grid;
+  gap: var(--separacion);
+  grid-template-columns: minmax(0, 1fr);
+}
+g-alerta a {
+  text-decoration: underline;
+  font-weight: 600;
+}

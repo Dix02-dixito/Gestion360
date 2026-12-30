@@ -1,0 +1,113 @@
+<g-encabezado-pagina titulo="Notificaciones" subtitulo="Revisa las novedades de tus dos espacios.">
+  <g-boton
+    acciones
+    variante="secundario"
+    [icono]="iconos.descarga"
+    [deshabilitado]="!resultado().pagina?.totalItems"
+    (click)="exportar()"
+    >Exportar</g-boton
+  >
+  <g-boton
+    acciones
+    [icono]="iconos.todas"
+    [deshabilitado]="accion.ocupada() || !avisos.pendientes() || !resultado().pagina?.totalItems"
+    (click)="todas()"
+    >Marcar todas como leídas</g-boton
+  >
+</g-encabezado-pagina>
+<div class="bandeja">
+  <g-tarjeta>
+    <g-pestanas
+      etiqueta="Filtrar notificaciones"
+      [opciones]="opciones"
+      [valor]="filtro()"
+      (valorChange)="filtrar($event)"
+    />
+    @if (resultado().pagina; as paginaActual) {
+      @for (aviso of paginaActual.items; track aviso.id) {
+        <article [class.pendiente]="!aviso.leidaEn" [class.personal]="aviso.espacio === 'Personal'">
+          <button
+            type="button"
+            class="mensaje"
+            (click)="leer(aviso, true)"
+            [disabled]="accion.ocupada()"
+          >
+            <span class="icono"><svg [lucideIcon]="tipos[aviso.tipo]"></svg></span>
+            <span class="detalle-aviso">
+              <strong
+                >{{ aviso.titulo }}
+                @if (!aviso.leidaEn) {
+                  <i></i><span class="solo-lector">Sin leer</span>
+                }
+              </strong>
+              <span>{{ aviso.detalle }}</span>
+              <small
+                ><b>{{ aviso.espacio === 'Personal' ? 'Mi día a día' : 'Mi negocio' }}</b> ·
+                {{ aviso.createdAt | fechaCorta }}</small
+              >
+            </span>
+          </button>
+          <div class="acciones">
+            @if (!aviso.leidaEn) {
+              <g-boton-icono
+                [icono]="iconos.leer"
+                etiqueta="Marcar como leída"
+                [deshabilitado]="accion.ocupada()"
+                (click)="leer(aviso)"
+              />
+            }
+            <g-boton-icono
+              [icono]="iconos.eliminar"
+              etiqueta="Eliminar notificación"
+              [deshabilitado]="accion.ocupada()"
+              (click)="eliminar(aviso)"
+            />
+          </div>
+        </article>
+      } @empty {
+        <g-estado-vacio
+          titulo="Estás al día"
+          texto="No hay notificaciones para mostrar."
+          [filtrado]="filtro() !== 'todas'"
+          (limpiar)="filtrar('todas')"
+        />
+      }
+      @if (paginaActual.totalItems) {
+        <g-paginacion
+          [pagina]="pagina()"
+          [tamano]="tamano"
+          [total]="paginaActual.totalItems"
+          (cambiar)="pagina.set($event)"
+        />
+      }
+    } @else {
+      <g-estado-consulta [fallo]="resultado().error" (reintentar)="avisos.actualizar()" />
+    }
+  </g-tarjeta>
+  <g-tarjeta titulo="Preferencias" subtitulo="Elige qué avisos quieres recibir.">
+    @if (preferencias() && !carga.ocupada() && !carga.error()) {
+      <form [formGroup]="formulario" (ngSubmit)="guardar()">
+        @for (c of controles; track c.clave) {
+          <div class="opcion" [class.maestra]="$first" [class.apagada]="!$first && !activo()">
+            {{ c.nombre
+            }}<g-interruptor
+              [formControlName]="c.clave"
+              [etiqueta]="c.nombre"
+              [deshabilitado]="guardado.ocupada() || (!$first && !activo())"
+            />
+          </div>
+        }
+        @if (guardado.error()) {
+          <p class="error" role="alert">
+            {{ guardado.error() }} <button type="button" (click)="cargar()">Recargar datos</button>
+          </p>
+        }
+        <g-boton [bloque]="true" variante="secundario" tipo="submit" [cargando]="guardado.ocupada()"
+          >Guardar preferencias</g-boton
+        >
+      </form>
+    } @else {
+      <g-estado-consulta [fallo]="!!carga.error()" (reintentar)="cargar()" />
+    }
+  </g-tarjeta>
+</div>

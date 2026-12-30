@@ -1,0 +1,38 @@
+.grupo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+aside {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  min-width: 0;
+}
+.selector,
+.saldo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.selector select {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+.saldo {
+  background: var(--acento-suave);
+  color: var(--acento);
+  justify-content: space-between;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.saldo strong {
+  font-size: 17px;
+}
+@media (max-width: 960px) {
+  aside {
+    position: static;
+  }
+}

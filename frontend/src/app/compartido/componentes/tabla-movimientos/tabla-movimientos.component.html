@@ -1,0 +1,16 @@
+<ng-template #cantidad let-m
+  ><strong class="mono" [class.salida]="m.cantidad < 0"
+    >{{ m.cantidad > 0 ? '+' : '' }}{{ m.cantidad }}</strong
+  ></ng-template
+>
+<g-tabla-datos
+  [clave]="'movimientos-' + (productoId() ?? 'todos')"
+  titulo="Movimientos de inventario"
+  [columnas]="columnas()"
+  [fuente]="fuente()"
+  [filtros]="filtros"
+  [exportar]="exportar"
+  [tamano]="8"
+  buscar="Buscar movimientos…"
+  (seleccionar)="ver($event)"
+/>

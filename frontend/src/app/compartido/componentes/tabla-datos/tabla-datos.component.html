@@ -1,0 +1,129 @@
+@let actual = seleccion();
+<g-barra-filtros
+  [filtros]="filtros()"
+  [seleccion]="actual.filtros"
+  [texto]="actual.search ?? ''"
+  [ejemplo]="buscar()"
+  [activo]="filtrado()"
+  (buscar)="cambiar({ search: $event || undefined })"
+  (filtrar)="filtrar($event)"
+  (limpiar)="limpiar()"
+>
+  @if (exportar()) {
+    <g-boton
+      variante="secundario"
+      [icono]="iconos.exportar"
+      [deshabilitado]="estado() !== 'datos' || !filas().length"
+      (click)="descargar()"
+      >Exportar</g-boton
+    >
+  }
+  <ng-content select="[filtrosExtra]" />
+</g-barra-filtros>
+@switch (estado()) {
+  @case ('error') {
+    <g-estado-vacio
+      titulo="No se pudieron cargar los datos"
+      texto="Revisa tu conexión y vuelve a intentarlo."
+      ><g-boton variante="secundario" (click)="recargar()">Reintentar</g-boton></g-estado-vacio
+    >
+  }
+  @case ('cargando') {
+    <g-esqueleto-carga tipo="tabla" />
+  }
+  @case ('datos') {
+    @if (filas().length) {
+      <div class="tabla-contenedor" tabindex="0" role="region" [attr.aria-label]="titulo()">
+        <table [attr.aria-label]="titulo()">
+          <thead>
+            <tr>
+              @for (col of vistaColumnas(); track col.clave) {
+                @let activa = actual.sortBy === col.orden;
+                <th
+                  scope="col"
+                  [class]="col.alinear"
+                  [attr.aria-sort]="
+                    !col.ordenable
+                      ? null
+                      : !activa
+                        ? 'none'
+                        : actual.sortDir === 'asc'
+                          ? 'ascending'
+                          : 'descending'
+                  "
+                >
+                  @if (col.ordenable) {
+                    <button type="button" (click)="ordenar(col.orden)">
+                      {{ col.titulo
+                      }}<svg
+                        [lucideIcon]="
+                          !activa ? iconos.ordenar : actual.sortDir === 'asc' ? iconos.az : iconos.za
+                        "
+                        [size]="14"
+                      ></svg>
+                    </button>
+                  } @else {
+                    {{ col.titulo }}
+                  }
+                </th>
+              }
+              @if (acciones()) {
+                <th class="derecha" scope="col">Acciones</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (fila of filas(); track fila.id) {
+              <tr
+                [class.clicable]="clicable()"
+                [attr.tabindex]="clicable() ? 0 : null"
+                (click)="abrir($event, fila.dato)"
+                (keydown.enter)="abrir($event, fila.dato)"
+              >
+                @for (celda of fila.celdas; track celda.col.clave) {
+                  <td
+                    [class]="celda.col.alinear"
+                    [class.monto]="celda.col.tipo === 'moneda' || celda.col.tipo === 'porcentaje'"
+                  >
+                    @if (celda.col.plantilla; as plantilla) {
+                      <ng-container
+                        [ngTemplateOutlet]="plantilla"
+                        [ngTemplateOutletContext]="{ $implicit: fila.dato, valor: celda.valor }"
+                      />
+                    } @else if (celda.col.tipo === 'estado') {
+                      <g-insignia-estado [estado]="celda.texto" />
+                    } @else {
+                      {{ celda.texto }}
+                    }
+                  </td>
+                }
+                @if (acciones(); as botones) {
+                  <td data-acciones class="derecha">
+                    <div class="acciones">
+                      <ng-container
+                        [ngTemplateOutlet]="botones"
+                        [ngTemplateOutletContext]="{ $implicit: fila.dato }"
+                      />
+                    </div>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <g-paginacion
+        [pagina]="actual.page"
+        [tamano]="actual.pageSize"
+        [total]="pagina()?.totalItems ?? 0"
+        (cambiar)="cambiar({ page: $event })"
+      />
+    } @else {
+      <g-estado-vacio
+        [filtrado]="filtrado()"
+        [texto]="filtrado() ? 'Prueba otra búsqueda o cambia los filtros.' : 'Todavía no hay registros.'"
+        (limpiar)="limpiar()"
+      />
+    }
+  }
+}

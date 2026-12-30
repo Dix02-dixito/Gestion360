@@ -1,0 +1,40 @@
+<g-modal titulo="Cobrar venta" [icono]="icono">
+  <div class="importe">
+    <span>{{ datos.cliente }}</span><strong class="mono">{{ dinero(datos.total) }}</strong>
+  </div>
+  @if (consulta.datos(); as cuenta) {
+    @if (cuenta.opciones?.length) {
+      <form id="cobrar-venta" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+        <g-formulario-dinamico [campos]="campos()" [formulario]="formulario" />
+        @let r = resumen();
+        <div aria-live="polite">
+          @if (r.error) {
+            <g-alerta tono="peligro">{{ r.error }}</g-alerta>
+          } @else {
+            <div class="importe">
+              <span>{{ r.saldo ? 'Saldo por cobrar' : 'Vuelto' }}</span><strong class="mono">{{
+                dinero(r.saldo || r.vuelto)
+              }}</strong>
+            </div>
+          }
+        </div>
+        @if (accion.error()) {
+          <g-alerta tono="peligro">{{ accion.error() }}</g-alerta>
+        }
+      </form>
+    } @else {
+      <g-alerta tono="aviso">Necesitas una cuenta activa del negocio para registrar la venta.</g-alerta>
+    }
+  } @else {
+    <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+  }
+  <g-boton pie variante="secundario" (click)="capa.cancelar()">Cancelar</g-boton>
+  <g-boton
+    pie
+    tipo="submit"
+    formulario="cobrar-venta"
+    [cargando]="accion.ocupada()"
+    [deshabilitado]="!consulta.datos()?.opciones?.length || !!resumen().error"
+    >Confirmar venta</g-boton
+  >
+</g-modal>

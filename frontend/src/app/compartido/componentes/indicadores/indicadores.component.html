@@ -1,0 +1,5 @@
+<div class="rejilla-kpi" [class.rejilla-triple]="datos().length === 3">
+  @for (dato of datos(); track dato.nombre) {
+    <g-tarjeta-kpi [dato]="dato" />
+  }
+</div>

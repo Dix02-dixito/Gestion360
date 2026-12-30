@@ -1,0 +1,25 @@
+:host {
+  display: inline-flex;
+}
+button {
+  width: 40px;
+  height: 22px;
+  border-radius: 12px;
+  padding: 3px;
+  background: #819198;
+  transition: background 0.2s;
+  span {
+    display: block;
+    background: white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s;
+  }
+  &[aria-checked='true'] {
+    background: var(--acento);
+    span {
+      transform: translateX(18px);
+    }
+  }
+}

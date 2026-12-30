@@ -1,0 +1,29 @@
+<span class="mono" aria-live="polite">Mostrando {{ desde() }}–{{ hasta() }} de {{ total() }}</span>
+<nav aria-label="Paginación">
+  <button
+    type="button"
+    aria-label="Página anterior"
+    [disabled]="pagina() <= 1"
+    (click)="ir(pagina() - 1)"
+  >
+    <svg [lucideIcon]="anterior" [size]="16"></svg>
+  </button>
+  @for (n of numeros(); track n) {
+    <button
+      type="button"
+      [attr.aria-current]="n === pagina() ? 'page' : null"
+      [attr.aria-label]="'Página ' + n"
+      (click)="ir(n)"
+    >
+      {{ n }}
+    </button>
+  }
+  <button
+    type="button"
+    aria-label="Página siguiente"
+    [disabled]="pagina() >= paginas()"
+    (click)="ir(pagina() + 1)"
+  >
+    <svg [lucideIcon]="siguiente" [size]="16"></svg>
+  </button>
+</nav>

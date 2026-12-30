@@ -1,0 +1,112 @@
+<g-encabezado-pagina titulo="Punto de venta" subtitulo="Selecciona los productos y registra el cobro.">
+  <a acciones class="boton secundario" routerLink="/negocio/ventas"
+    ><svg [lucideIcon]="iconos.historial"></svg>Historial de ventas</a
+  >
+</g-encabezado-pagina>
+@if (datos.datos()) {
+  @if (ultima(); as v) {
+    <div class="ultima">
+      <g-alerta tono="ok"
+        >Venta {{ v.numero }} registrada por {{ dinero(v.total) }}. Vuelto
+        {{ dinero(v.vuelto) }}.</g-alerta
+      ><g-boton
+        tamano="sm"
+        variante="secundario"
+        [icono]="iconos.descargar"
+        [cargando]="recibo.ocupada()"
+        textoCarga="Descargando…"
+        (click)="descargar(v)"
+        >Comprobante</g-boton
+      >
+    </div>
+  }
+  <div class="punto-venta">
+    <section aria-label="Catálogo de productos">
+      <g-barra-filtros
+        [seleccion]="filtros()"
+        [texto]="busqueda()"
+        [filtros]="categorias()"
+        [activo]="!!busqueda() || !!categoria()"
+        ejemplo="Buscar por nombre o SKU…"
+        (buscar)="filtrar($event, categoria())"
+        (filtrar)="filtrar(busqueda(), $event.valor)"
+        (limpiar)="filtrar('', '')"
+      >
+        <g-boton variante="secundario" [icono]="iconos.descargar" (click)="exportar()"
+          >Exportar</g-boton
+        ></g-barra-filtros
+      >
+      @if (productos.datos(); as paginaActual) {
+        @if (paginaActual.items.length) {
+          <div class="catalogo">
+            @for (p of paginaActual.items; track p.id) {
+              <button
+                class="tarjeta producto"
+                [disabled]="!carrito.admite(p)"
+                [attr.aria-label]="'Agregar ' + p.nombre"
+                (click)="carrito.agregar(p)"
+              >
+                <div class="imagen">
+                  <g-miniatura-producto [nombre]="p.nombre" [archivo]="p.miniaturaId" />
+                  @if (carrito.cantidad(p.id); as cantidad) {
+                    <b>{{ cantidad }}</b>
+                  }
+                </div>
+                <span class="detalle">{{ p.categoria }}</span><strong>{{ p.nombre }}</strong>
+                <span class="detalle" [class.bajo]="p.situacion === 'StockBajo'"
+                  >{{ p.stock }} disponibles</span
+                >
+                <span class="precio mono"
+                  >{{ dinero(p.precio) }}<svg [lucideIcon]="iconos.agregar"></svg
+                ></span>
+              </button>
+            }
+          </div>
+          <g-paginacion
+            [pagina]="paginaActual.page"
+            [tamano]="paginaActual.pageSize"
+            [total]="paginaActual.totalItems"
+            (cambiar)="pagina.set($event)"
+          />
+        } @else {
+          <g-tarjeta
+            ><g-estado-vacio
+              titulo="Sin productos disponibles"
+              texto="Solo se muestran productos activos con stock."
+              [filtrado]="!!busqueda() || !!categoria()"
+              (limpiar)="filtrar('', '')"
+          /></g-tarjeta>
+        }
+      } @else {
+        <g-estado-consulta [fallo]="productos.fallo()" (reintentar)="productos.recargar()" />
+      }
+    </section>
+    <aside>
+      <g-tarjeta [titulo]="'Carrito (' + carrito.unidades() + ')'">
+        @if (carrito.unidades()) {
+          <g-boton accionesTarjeta variante="fantasma" tamano="sm" (click)="vaciar()">Vaciar</g-boton>
+        }
+        <g-editor-lineas [carrito]="carrito" />
+        <div class="cobro">
+          <g-formulario-dinamico [campos]="campos()" [formulario]="formulario" />
+          @if (!totales().valido) {
+            <g-alerta tono="peligro"
+              >El descuento debe estar entre cero y el subtotal, con un máximo de dos
+              decimales.</g-alerta
+            >
+          }
+          <g-resumen-importes [datos]="totales()" />
+          <g-boton
+            [bloque]="true"
+            [deshabilitado]="!carrito.unidades() || !totales().valido"
+            [icono]="iconos.pagar"
+            (click)="cobrar()"
+            >Cobrar {{ dinero(totales().total) }}</g-boton
+          >
+        </div></g-tarjeta
+      >
+    </aside>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="datos.fallo()" (reintentar)="datos.recargar()" />
+}

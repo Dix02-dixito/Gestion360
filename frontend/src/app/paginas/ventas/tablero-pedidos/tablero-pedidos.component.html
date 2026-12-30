@@ -1,0 +1,88 @@
+<g-barra-filtros
+  [filtros]="filtros()"
+  [seleccion]="seleccion().filtros"
+  [texto]="seleccion().search ?? ''"
+  [activo]="activo()"
+  ejemplo="Buscar por pedido o cliente…"
+  (buscar)="cambiar({ search: $event || undefined })"
+  (filtrar)="filtrar($event)"
+  (limpiar)="limpiar()"
+>
+  <g-boton variante="secundario" [icono]="iconos.descargar" (click)="exportar()">Exportar</g-boton>
+</g-barra-filtros>
+@if (consulta.datos(); as tablero) {
+  @if (tablero.total) {
+    <div class="tablero" cdkDropListGroup role="region" aria-label="Tablero de pedidos" tabindex="0">
+      @for (c of tablero.columnas; track c.estado) {
+        <section
+          cdkDropList
+          [cdkDropListData]="c.estado"
+          [cdkDropListEnterPredicate]="permite"
+          [cdkDropListSortingDisabled]="true"
+          (cdkDropListDropped)="soltar($event)"
+          [attr.aria-label]="estados[c.estado]"
+        >
+          <header>
+            <g-insignia-estado [estado]="c.estado" /><b>{{ c.conteo }}</b
+            ><strong class="mono">{{ dinero(c.monto) }}</strong>
+          </header>
+          @for (p of c.pedidos.items; track p.id) {
+            <article
+              cdkDrag
+              [cdkDragData]="p"
+              [cdkDragDisabled]="!proximo[p.estado] || servicio.ocupada()"
+            >
+              <div class="fila">
+                <a [routerLink]="['/negocio/pedidos', p.id]">{{ p.numero }}</a>
+                @if (proximo[p.estado]) {
+                  <span cdkDragHandle class="agarre" title="Arrastrar al siguiente estado"
+                    ><svg [lucideIcon]="iconos.mover"></svg
+                  ></span>
+                }
+              </div>
+              <h3>{{ p.cliente }}</h3>
+              <p class="detalle">
+                <svg [lucideIcon]="iconos.fecha" [size]="14"></svg>{{ fecha(p.fechaEntrega) }} ·
+                {{ canal(p.canal) }}
+              </p>
+              <div class="fila">
+                <strong class="mono">{{ dinero(p.total) }}</strong>
+                @if (proximo[p.estado]; as estado) {
+                  <g-boton-icono
+                    [icono]="iconos.avanzar"
+                    [etiqueta]="'Pasar a ' + estados[estado]"
+                    [deshabilitado]="servicio.ocupada()"
+                    (click)="avanzar(p)"
+                  />
+                }
+              </div>
+            </article>
+          } @empty {
+            <p class="sin">Sin pedidos</p>
+          }
+          @if (c.pedidos.totalPages > 1) {
+            <g-paginacion
+              [total]="c.conteo"
+              [pagina]="c.pedidos.page"
+              [tamano]="c.pedidos.pageSize"
+              (cambiar)="paginar(c.estado, $event)"
+            />
+          }
+        </section>
+      }
+    </div>
+    <p class="detalle ayuda">
+      Arrastra el pedido a la columna siguiente o usa la flecha. Los cancelados y archivados se consultan
+      en Tabla.
+    </p>
+  } @else {
+    <g-estado-vacio
+      titulo="Sin pedidos en el tablero"
+      texto="Prueba otro período o revisa los pedidos cancelados en Tabla."
+      [filtrado]="activo()"
+      (limpiar)="limpiar()"
+    />
+  }
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

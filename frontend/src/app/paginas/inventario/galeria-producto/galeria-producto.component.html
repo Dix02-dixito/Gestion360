@@ -1,0 +1,54 @@
+<g-tarjeta titulo="Imágenes del producto">
+  @if (consulta.datos(); as imagenes) {
+    @if (elegida(); as actual) {
+      <g-miniatura-producto
+        class="grande"
+        [nombre]="producto().nombre"
+        [archivo]="actual.mediana?.id ?? actual.original.id"
+      />
+      <div class="miniaturas">
+        @for (i of imagenes; track i.id) {
+          <button
+            type="button"
+            [attr.aria-label]="'Ver imagen ' + ($index + 1)"
+            [attr.aria-pressed]="actual.id === i.id"
+            (click)="elegida.set(i)"
+          >
+            <g-miniatura-producto
+              [archivo]="i.miniatura?.id ?? i.original.id"
+              [nombre]="producto().nombre"
+            />
+          </button>
+        }
+      </div>
+      <div class="operaciones">
+        @if (actual.principal) {
+          <strong>Imagen principal</strong>
+        } @else {
+          <g-boton
+            variante="secundario"
+            tamano="sm"
+            [icono]="iconos.principal"
+            [deshabilitado]="bloqueado()"
+            (click)="principal()"
+            >Hacer principal</g-boton
+          >
+        }
+        <g-boton-icono
+          etiqueta="Eliminar imagen"
+          [icono]="iconos.eliminar"
+          [peligro]="true"
+          [deshabilitado]="bloqueado()"
+          (click)="eliminar()"
+        />
+      </div>
+    }
+  } @else {
+    <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+  }
+  <g-subida-imagen
+    [destino]="{ tipo: 'producto', id: producto().id }"
+    [deshabilitado]="accion.ocupada()"
+    (subida)="consulta.recargar()"
+  />
+</g-tarjeta>

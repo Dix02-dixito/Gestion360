@@ -1,0 +1,73 @@
+<g-encabezado-pagina titulo="Mi perfil" subtitulo="Administra tu cuenta, seguridad y preferencias." />
+@if (estado.datos(); as persona) {
+  <div class="perfil">
+    <g-tarjeta class="identidad">
+      <div class="centrado">
+        @if (estado.foto()) {
+          <img [src]="estado.foto()" alt="Foto de perfil" />
+        } @else {
+          <div class="iniciales">{{ estado.letras() }}</div>
+        }
+        <h2>{{ persona.nombre }}</h2>
+        <p>{{ persona.correo }}</p>
+        <span><svg [lucideIcon]="iconos.rol" [size]="15"></svg>{{ persona.rol }}</span>
+      </div>
+      <g-subida-imagen
+        [destino]="{ tipo: 'avatar' }"
+        encabezado="Cambiar foto de perfil"
+        [deshabilitado]="accion.ocupada() || estado.cargando()"
+        (subida)="estado.recargar()"
+      />
+      <a routerLink="/seleccionar-espacio"
+        >Cambiar de espacio <svg [lucideIcon]="iconos.flecha" [size]="16"></svg
+      ></a>
+    </g-tarjeta>
+    <g-tarjeta>
+      <g-pestanas
+        etiqueta="Opciones del perfil"
+        [opciones]="opciones"
+        [valor]="seccion()"
+        (valorChange)="cambiar($event)"
+      />
+      <div class="intro">
+        <h2>{{ pestana().titulo }}</h2>
+        <p>{{ pestana().texto }}</p>
+      </div>
+      @if (estado.fallo()) {
+        <g-alerta tono="aviso"
+          >No se pudo actualizar el perfil.
+          <button type="button" (click)="recargar()">Reintentar</button></g-alerta
+        >
+      }
+      @if (seccion() === 'datos') {
+        <g-datos-perfil />
+      } @else {
+        <form [formGroup]="formulario()" (ngSubmit)="guardar()">
+          <g-formulario-dinamico [campos]="campos()" [formulario]="formulario()" />
+          @if (accion.error()) {
+            <g-alerta tono="peligro"
+              >{{ accion.error() }}
+              @if (accion.conflicto()) {
+                <button type="button" (click)="recargar()">Recargar datos</button>
+              }
+            </g-alerta>
+          }
+          <footer>
+            @if (seccion() === 'preferencias') {
+              <a routerLink="/notificaciones">Configurar avisos</a>
+            }
+            <g-boton
+              [icono]="iconos.guardar"
+              tipo="submit"
+              [cargando]="accion.ocupada()"
+              [deshabilitado]="ocupado() || estado.fallo()"
+              >{{ seccion() === 'seguridad' ? 'Cambiar contraseña' : 'Guardar cambios' }}</g-boton
+            >
+          </footer>
+        </form>
+      }
+    </g-tarjeta>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="estado.fallo()" (reintentar)="recargar()" />
+}

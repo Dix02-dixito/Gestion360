@@ -1,0 +1,12 @@
+<ol>
+  @for (evento of eventos(); track evento.id) {
+    <li>
+      <strong>{{ evento.titulo }}</strong><span class="detalle">{{ evento.fecha }}</span>
+      @if (evento.detalle) {
+        <p>{{ evento.detalle }}</p>
+      }
+    </li>
+  } @empty {
+    <li>Sin actividad registrada.</li>
+  }
+</ol>

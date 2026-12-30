@@ -1,0 +1,8 @@
+<dl>
+  @for (par of datos(); track par.etiqueta) {
+    <div>
+      <dt>{{ par.etiqueta }}</dt>
+      <dd class="mono">{{ par.valor ?? '—' }}</dd>
+    </div>
+  }
+</dl>

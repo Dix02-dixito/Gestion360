@@ -1,0 +1,67 @@
+@if (consulta.datos(); as ficha) {
+  @let p = ficha.producto;
+  <g-encabezado-pagina
+    [migas]="[{ nombre: 'Productos', ruta: '/negocio/productos' }]"
+    [titulo]="p.nombre"
+    [subtitulo]="p.sku + ' · ' + p.categoria"
+  >
+    <g-boton
+      acciones
+      [icono]="iconos.archivar"
+      [deshabilitado]="archivando()"
+      variante="secundario"
+      (click)="archivar(p)"
+      >Archivar</g-boton
+    >
+    <a acciones class="boton" [routerLink]="['/negocio/productos', p.id, 'editar']"
+      ><svg [lucideIcon]="iconos.editar"></svg>Editar producto</a
+    >
+  </g-encabezado-pagina>
+  <div class="contenido">
+    @if (p.situacion !== 'Normal') {
+      <g-alerta [tono]="p.stock ? 'aviso' : 'peligro'"
+        ><strong>{{ p.stock ? 'Stock bajo' : 'Producto agotado' }}.</strong> Quedan
+        {{ p.stock }} unidades. El mínimo es {{ p.stockMinimo }}.
+        @if (p.estado === 'Activo') {
+          <a routerLink="/negocio/ajustes" [queryParams]="{ productoId: p.id, accion: 'reponer' }"
+            >Reponer stock</a
+          >
+        }
+      </g-alerta>
+    }
+    <g-indicadores [datos]="ficha.indicadores" />
+    <div class="rejilla-doble">
+      <g-tarjeta titulo="Ventas de los últimos 6 meses"
+        ><g-control-segmentado
+          accionesTarjeta
+          etiqueta="Unidad de ventas"
+          [opciones]="opciones"
+          [(valor)]="unidad" /><g-grafico
+          etiqueta="Ventas de los últimos 6 meses"
+          [configuracion]="grafico()"
+          tamano="lg"
+      /></g-tarjeta>
+      <g-tarjeta titulo="Información del producto"
+        ><g-insignia-estado accionesTarjeta [estado]="p.estado" /><g-lista-detalle
+          [datos]="ficha.informacion"
+      /></g-tarjeta>
+    </div>
+    <div class="rejilla-doble">
+      <g-tarjeta titulo="Movimientos" [subtitulo]="periodo().nombre">
+        @if (p.estado === 'Activo') {
+          <a
+            accionesTarjeta
+            class="boton secundario sm"
+            routerLink="/negocio/ajustes"
+            [queryParams]="{ productoId: p.id }"
+            >Ajustar stock</a
+          >
+        }
+        <g-tabla-movimientos [productoId]="p.id" [inicial]="ficha.movimientos"
+      /></g-tarjeta>
+      <g-galeria-producto [producto]="p" />
+    </div>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

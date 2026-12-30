@@ -1,0 +1,28 @@
+dl {
+  display: grid;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--texto-2);
+}
+div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+dd {
+  font-weight: 600;
+  color: var(--texto);
+}
+.total {
+  border-top: 1px solid var(--borde);
+  padding-top: 12px;
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  color: var(--texto);
+  font-weight: 700;
+  dd {
+    color: var(--acento);
+    font-weight: 700;
+  }
+}

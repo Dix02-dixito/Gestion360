@@ -1,0 +1,31 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 13px;
+}
+:host + :host {
+  border-top: 1px solid var(--borde-2);
+}
+div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+strong,
+b {
+  font-weight: 600;
+}
+b {
+  white-space: nowrap;
+}
+span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: var(--acento-suave);
+  color: var(--acento);
+  border-radius: 9px;
+}

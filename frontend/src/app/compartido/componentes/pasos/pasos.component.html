@@ -1,0 +1,13 @@
+<ol aria-label="Progreso">
+  @for (nombre of nombres(); track nombre; let i = $index) {
+    <li [class.activo]="i <= actual()" [attr.aria-current]="i === actual() ? 'step' : null">
+      <span>
+        @if (i < actual()) {
+          <svg [lucideIcon]="listo" [size]="15"></svg>
+        } @else {
+          {{ i + 1 }}
+        }</span
+      >{{ nombre }}
+    </li>
+  }
+</ol>

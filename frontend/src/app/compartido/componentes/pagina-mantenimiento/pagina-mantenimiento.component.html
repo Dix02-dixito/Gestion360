@@ -1,0 +1,58 @@
+@let config = configuracion();
+<g-encabezado-pagina [titulo]="config.titulo" [subtitulo]="config.subtitulo ?? ''"
+  ><g-boton acciones [icono]="iconos.nuevo" (click)="abrir()">{{
+    config.nuevo ?? 'Nuevo registro'
+  }}</g-boton></g-encabezado-pagina
+>
+@if (indicadores().length) {
+  <g-indicadores [datos]="indicadores()" />
+}
+<ng-template #acciones let-fila>
+  <g-boton-icono [icono]="iconos.ver" etiqueta="Ver detalle" (click)="abrir(fila, false)" />
+  @if (archivado(config, fila)) {
+    @if (config.restaurar) {
+      <g-boton-icono
+        [icono]="iconos.restaurar"
+        etiqueta="Restaurar"
+        [deshabilitado]="pendiente()"
+        (click)="cambiarEstado(fila)"
+      />
+    }
+  } @else {
+    @if (!config.editable || config.editable(fila)) {
+      <g-boton-icono [icono]="iconos.editar" etiqueta="Editar" (click)="abrir(fila)" />
+    }
+    @for (accion of config.acciones; track accion.etiqueta) {
+      @if (!accion.visible || accion.visible(fila)) {
+        <g-boton-icono
+          [icono]="accion.icono"
+          [etiqueta]="accion.etiqueta"
+          (click)="ejecutar(accion.ejecutar, fila)"
+        />
+      }
+    }
+    @if (config.archivar && (!config.archivable || config.archivable(fila))) {
+      <g-boton-icono
+        [icono]="iconos.archivar"
+        etiqueta="Archivar"
+        [peligro]="true"
+        [deshabilitado]="pendiente()"
+        (click)="cambiarEstado(fila)"
+      />
+    }
+  }
+</ng-template>
+<g-tarjeta>
+  <g-tabla-datos
+    [clave]="config.clave"
+    [titulo]="config.titulo"
+    [columnas]="config.columnas"
+    [filtros]="config.filtros ?? []"
+    [fuente]="config.listar"
+    [acciones]="acciones"
+    [exportar]="config.exportar"
+    [buscar]="config.buscar ?? 'Buscar…'"
+    [tamano]="config.tamano ?? 10"
+    (seleccionar)="abrir($event, false)"
+  />
+</g-tarjeta>

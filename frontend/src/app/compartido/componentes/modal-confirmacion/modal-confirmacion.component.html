@@ -1,0 +1,9 @@
+<g-modal [titulo]="datos.titulo" [icono]="icono" [peligro]="!!datos.peligro"
+  ><p>{{ datos.texto }}</p>
+  <g-boton pie variante="secundario" [focoInicial]="true" (click)="capa.cerrar(false)">{{
+    datos.cancelar ?? 'Cancelar'
+  }}</g-boton>
+  <g-boton pie [variante]="datos.peligro ? 'peligro' : 'primario'" (click)="capa.cerrar(true)">{{
+    datos.confirmar ?? 'Confirmar'
+  }}</g-boton>
+</g-modal>

@@ -1,0 +1,27 @@
+g-pestanas {
+  display: block;
+  margin-bottom: 20px;
+}
+g-alerta {
+  display: block;
+  margin-bottom: 16px;
+}
+.operaciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+h3 {
+  font-size: 13px;
+  margin: 20px 0 10px;
+}
+.visualizaciones {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 960px) {
+  .visualizaciones {
+    grid-template-columns: 100%;
+  }
+}

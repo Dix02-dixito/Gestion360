@@ -1,0 +1,24 @@
+@for (l of carrito().lineas(); track l.producto.id) {
+  <div class="linea">
+    <g-miniatura-producto [nombre]="l.producto.nombre" [archivo]="l.producto.miniaturaId" />
+    <div class="nombre">
+      <strong>{{ l.producto.nombre }}</strong>
+      <div class="detalle">{{ dinero(l.producto.precio) }} c/u · Stock {{ l.producto.stock }}</div>
+    </div>
+    <g-boton-icono
+      [icono]="quitar"
+      [etiqueta]="'Quitar ' + l.producto.nombre"
+      [peligro]="true"
+      (click)="carrito().quitar(l.producto.id)"
+    />
+    <g-selector-cantidad
+      [etiqueta]="'Cantidad de ' + l.producto.nombre"
+      [maximo]="l.maximo"
+      [valor]="l.cantidad"
+      (valorChange)="carrito().fijar(l.producto, $event)"
+    />
+    <strong class="mono">{{ dinero(l.importe) }}</strong>
+  </div>
+} @empty {
+  <g-estado-vacio [icono]="icono" titulo="Sin productos" texto="Agrega productos para empezar." />
+}

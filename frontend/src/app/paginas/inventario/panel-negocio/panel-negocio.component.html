@@ -1,0 +1,66 @@
+<g-encabezado-pagina
+  titulo="Dashboard del negocio"
+  [subtitulo]="'Resumen de tu negocio · ' + periodo().nombre"
+>
+  <g-boton
+    acciones
+    variante="secundario"
+    [icono]="descargar"
+    (click)="exportar()"
+    [deshabilitado]="!consulta.datos()"
+    >Exportar</g-boton
+  >
+</g-encabezado-pagina>
+@if (consulta.datos(); as panel) {
+  <g-indicadores [datos]="panel.indicadores" />
+  <nav class="acciones-rapidas" aria-label="Acciones rápidas">
+    @for (a of acciones; track a.ruta) {
+      <a [routerLink]="a.ruta" [queryParams]="a.parametros"
+        ><svg [lucideIcon]="a.icono"></svg>{{ a.nombre }}</a
+      >
+    }
+  </nav>
+  <div class="rejilla-doble">
+    <g-tarjeta titulo="Evolución de ventas" subtitulo="Importes en soles">
+      <g-control-segmentado
+        accionesTarjeta
+        etiqueta="Evolución de ventas"
+        [opciones]="opciones"
+        [(valor)]="frecuencia"
+      />
+      @if (ventas(); as serie) {
+        <g-grafico etiqueta="Evolución de ventas" [configuracion]="serie" />
+      }
+    </g-tarjeta>
+    @let categorias = panel.graficos.categorias;
+    <g-tarjeta [titulo]="categorias.titulo" [subtitulo]="categorias.subtitulo"
+      ><g-grafico [etiqueta]="categorias.titulo" [configuracion]="categorias.datos"
+    /></g-tarjeta>
+  </div>
+  <div class="analisis">
+    @for (g of panel.graficos.analisis; track g.titulo) {
+      <g-tarjeta [titulo]="g.titulo" [subtitulo]="g.subtitulo"
+        ><g-grafico [etiqueta]="g.titulo" [configuracion]="g.datos"
+      /></g-tarjeta>
+    }
+  </div>
+  <div class="rejilla-triple">
+    @for (lista of panel.listas; track lista.titulo) {
+      <g-tarjeta [titulo]="lista.titulo" [subtitulo]="lista.subtitulo"
+        ><div class="lista">
+          @for (p of lista.filas; track p.id) {
+            <a [routerLink]="['/negocio/productos', p.id]"
+              ><g-elemento-lista [titulo]="p.nombre" [subtitulo]="p.detalle" [valor]="p.valor"
+            /></a>
+          } @empty {
+            <g-estado-vacio
+              titulo="Sin productos"
+              texto="No se encontraron productos en este período."
+            />
+          }</div
+      ></g-tarjeta>
+    }
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

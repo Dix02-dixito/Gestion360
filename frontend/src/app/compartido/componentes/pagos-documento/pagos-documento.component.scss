@@ -1,0 +1,15 @@
+.resumen {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  strong {
+    color: var(--acento);
+  }
+}
+g-barra-progreso {
+  display: block;
+  margin-bottom: 12px;
+}

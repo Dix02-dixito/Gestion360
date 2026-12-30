@@ -1,0 +1,20 @@
+<button
+  [attr.cdkFocusInitial]="focoInicial() ? '' : null"
+  [type]="tipo()"
+  [attr.form]="formulario() ?? null"
+  class="boton"
+  [class]="variante()"
+  [class.sm]="tamano() === 'sm'"
+  [class.bloque]="bloque()"
+  [attr.aria-busy]="cargando()"
+  [disabled]="deshabilitado() || cargando()"
+>
+  @if (cargando()) {
+    {{ textoCarga() }}
+  } @else {
+    @if (icono(); as imagen) {
+      <svg [lucideIcon]="imagen" [size]="16"></svg>
+    }
+    <ng-content />
+  }
+</button>

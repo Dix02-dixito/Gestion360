@@ -1,0 +1,23 @@
+div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.aviso {
+  background: var(--aviso-suave);
+  color: #86520b;
+}
+.ok {
+  background: var(--ok-suave);
+  color: #1a704a;
+}
+.peligro {
+  background: var(--peligro-suave);
+  color: #a93626;
+}

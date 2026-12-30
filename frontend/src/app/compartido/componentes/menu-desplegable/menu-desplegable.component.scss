@@ -1,0 +1,6 @@
+:host {
+  display: contents;
+}
+.ancho {
+  width: min(360px, calc(100vw - 24px));
+}

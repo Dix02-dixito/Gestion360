@@ -1,0 +1,54 @@
+:host {
+  min-width: 0;
+}
+section {
+  height: 100%;
+}
+.etiqueta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--apagado);
+}
+span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  &.aviso {
+    background: var(--aviso-suave);
+    color: var(--aviso);
+  }
+  &.ok {
+    background: var(--ok-suave);
+  }
+  &.peligro {
+    background: var(--peligro-suave);
+  }
+}
+.ok {
+  color: var(--ok);
+}
+.peligro {
+  color: var(--peligro);
+}
+strong {
+  display: block;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.detalle {
+  margin-top: 5px;
+  b {
+    font-weight: 600;
+  }
+}

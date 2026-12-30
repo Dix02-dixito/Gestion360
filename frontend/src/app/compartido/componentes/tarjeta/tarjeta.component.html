@@ -1,0 +1,14 @@
+<section class="tarjeta">
+  <header>
+    <div>
+      @if (titulo()) {
+        <h2>{{ titulo() }}</h2>
+      }
+      @if (subtitulo()) {
+        <p class="detalle">{{ subtitulo() }}</p>
+      }
+    </div>
+    <ng-content select="[accionesTarjeta]" />
+  </header>
+  <ng-content />
+</section>

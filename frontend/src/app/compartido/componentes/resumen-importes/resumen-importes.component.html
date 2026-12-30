@@ -1,0 +1,25 @@
+@let d = datos();
+<dl class="mono">
+  <div>
+    <dt>Subtotal</dt>
+    <dd>{{ dinero(d.subtotal) }}</dd>
+  </div>
+  @if (d.descuento) {
+    <div>
+      <dt>Descuento</dt>
+      <dd>− {{ dinero(d.descuento) }}</dd>
+    </div>
+  }
+  <div>
+    <dt>Base imponible</dt>
+    <dd>{{ dinero(d.baseImponible) }}</dd>
+  </div>
+  <div>
+    <dt>IGV 18 % {{ d.preciosConIgv ? 'incluido' : '' }}</dt>
+    <dd>{{ dinero(d.igv) }}</dd>
+  </div>
+  <div class="total">
+    <dt>Total</dt>
+    <dd>{{ dinero(d.total) }}</dd>
+  </div>
+</dl>

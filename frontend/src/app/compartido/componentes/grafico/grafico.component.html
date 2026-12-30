@@ -1,0 +1,16 @@
+@if (hayDatos()) {
+  @for (clave of claves(); track clave) {
+    <div class="grafico" [class]="tamano()">
+      <canvas
+        baseChart
+        [type]="grafico().tipo"
+        [data]="grafico().datos"
+        [options]="grafico().opciones"
+        role="img"
+        [attr.aria-label]="etiqueta() + '. ' + alternativa()"
+      ></canvas>
+    </div>
+  }
+} @else {
+  <g-estado-vacio titulo="Sin datos" texto="No hay datos en este período." />
+}

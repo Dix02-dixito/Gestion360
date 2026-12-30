@@ -1,0 +1,9 @@
+:host {
+  display: inline-flex;
+}
+.peligro-icono {
+  color: var(--peligro);
+  &:hover:not(:disabled) {
+    background: var(--peligro-suave);
+  }
+}

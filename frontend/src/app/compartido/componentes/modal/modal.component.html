@@ -1,0 +1,24 @@
+<section
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="titulo()"
+  class="modal"
+  [class.lg]="grande()"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="true"
+>
+  <header>
+    @if (icono(); as imagen) {
+      <div [class.rojo]="peligro()"><svg [lucideIcon]="imagen" [size]="22"></svg></div>
+    }
+    <g-boton-icono
+      etiqueta="Cerrar"
+      [icono]="cerrar"
+      [deshabilitado]="capa.ocupada()"
+      (click)="capa.cancelar()"
+    />
+  </header>
+  <h2>{{ titulo() }}</h2>
+  <ng-content />
+  <footer><ng-content select="[pie]" /></footer>
+</section>

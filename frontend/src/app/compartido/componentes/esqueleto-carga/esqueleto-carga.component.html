@@ -1,0 +1,18 @@
+<div aria-busy="true" role="status">
+  <span class="solo-lector">Cargando datos…</span>
+  @if (tipo() === 'pagina') {
+    <div class="esqueleto titulo"></div>
+    <div class="rejilla-kpi">
+      @for (id of [1, 2, 3, 4]; track id) {
+        <div class="esqueleto indicador"></div>
+      }
+    </div>
+  }
+  @if (tipo() === 'tabla') {
+    @for (id of [1, 2, 3, 4, 5]; track id) {
+      <div class="esqueleto fila"></div>
+    }
+  } @else {
+    <div class="esqueleto grande"></div>
+  }
+</div>

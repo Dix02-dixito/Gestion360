@@ -1,0 +1,85 @@
+@if (consulta.datos(); as datos) {
+  @let p = datos.p;
+  <g-encabezado-pagina
+    [migas]="[{ nombre: 'Pedidos', ruta: '/negocio/pedidos' }]"
+    [titulo]="p.numero"
+    [subtitulo]="p.cliente"
+  >
+    @if (p.estado === 'Pendiente') {
+      <a acciones class="boton secundario" [routerLink]="['/negocio/pedidos', p.id, 'editar']"
+        >Editar pedido</a
+      >
+    }
+    @if (datos.accion) {
+      <ng-container acciones>
+        <g-boton
+          acciones
+          variante="secundario"
+          [deshabilitado]="servicio.ocupada()"
+          (click)="cancelar(p)"
+          >Cancelar pedido</g-boton
+        >
+        <g-boton
+          acciones
+          [icono]="iconos.siguiente"
+          [deshabilitado]="servicio.ocupada()"
+          (click)="avanzar(p)"
+          >{{ datos.accion }}</g-boton
+        >
+      </ng-container>
+    }
+  </g-encabezado-pagina>
+  @if (servicio.error()) {
+    <g-alerta tono="peligro">{{ servicio.error() }}</g-alerta>
+  }
+  @if (p.estado === 'Cancelado' && p.cobros.length) {
+    <g-alerta tono="aviso"
+      >Este pedido se canceló. Consulta el estado del reembolso en
+      <a routerLink="/negocio/devoluciones">Devoluciones</a>.</g-alerta
+    >
+  }
+  <div class="rejilla-doble">
+    <div class="grupo">
+      <g-tarjeta titulo="Productos del pedido"
+        ><g-insignia-estado accionesTarjeta [estado]="p.estado" />
+        <g-lineas-documento [lineas]="p.items" />
+        <div class="total">
+          Total del pedido<strong class="mono">{{ dinero(p.total) }}</strong>
+        </div>
+      </g-tarjeta>
+      <g-tarjeta titulo="Pagos">
+        @if (datos.saldo > 0 && !datos.cancelado) {
+          <g-boton
+            accionesTarjeta
+            [icono]="iconos.cobro"
+            (click)="cobrar(datos.venta ?? p)"
+            [deshabilitado]="servicio.ocupada()"
+            >Cobrar</g-boton
+          >
+        }
+        <g-pagos-documento
+          [pagos]="datos.venta?.cobros ?? p.cobros"
+          [saldo]="datos.saldo"
+          [total]="p.total"
+          [cancelado]="datos.cancelado"
+        />
+        @if (datos.venta; as venta) {
+          <div class="venta">
+            <g-insignia-estado [estado]="venta.estado" /><g-boton
+              variante="secundario"
+              tamano="sm"
+              (click)="verVenta(venta.id)"
+              >Ver venta {{ venta.numero }}</g-boton
+            >
+          </div>
+        }
+      </g-tarjeta>
+    </div>
+    <div class="grupo">
+      <g-tarjeta titulo="Datos del pedido"><g-lista-detalle [datos]="datos.informacion" /></g-tarjeta>
+      <g-tarjeta titulo="Historial del pedido"><g-linea-tiempo [eventos]="datos.eventos" /></g-tarjeta>
+    </div>
+  </div>
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

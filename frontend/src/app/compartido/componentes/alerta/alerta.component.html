@@ -1,0 +1,3 @@
+<div [class]="tono()" [attr.role]="tono() === 'peligro' ? 'alert' : 'status'">
+  <svg [lucideIcon]="iconos[tono()]"></svg><span><ng-content /></span>
+</div>

@@ -1,0 +1,19 @@
+<div role="group" [attr.aria-label]="etiqueta()">
+  <button
+    type="button"
+    aria-label="Disminuir cantidad"
+    [disabled]="bloqueado() || valor() <= minimo()"
+    (click)="cambiar(-1)"
+  >
+    <svg [lucideIcon]="menos" [size]="15"></svg>
+  </button>
+  <output class="mono">{{ valor() }}</output>
+  <button
+    type="button"
+    aria-label="Aumentar cantidad"
+    [disabled]="bloqueado() || valor() >= maximo()"
+    (click)="cambiar(1)"
+  >
+    <svg [lucideIcon]="mas" [size]="15"></svg>
+  </button>
+</div>

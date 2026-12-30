@@ -1,0 +1,10 @@
+@for (l of lineas(); track l.productoId) {
+  <div class="producto">
+    <g-miniatura-producto [nombre]="l.producto" />
+    <div>
+      <strong>{{ l.producto }}</strong>
+      <p class="detalle mono">{{ l.cantidad }} × {{ dinero(l.precioUnitario) }}</p>
+    </div>
+    <strong class="mono">{{ dinero(l.total) }}</strong>
+  </div>
+}

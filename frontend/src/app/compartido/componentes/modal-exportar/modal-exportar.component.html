@@ -1,0 +1,48 @@
+<g-modal [icono]="iconos.archivo" titulo="Exportar datos" [grande]="true">
+  <p>{{ capa.datos.titulo }} · Se aplicarán los filtros actuales.</p>
+  <g-control-segmentado etiqueta="Formato de archivo" [opciones]="formatos" [(valor)]="formato" />
+  <strong>{{ archivo() }}</strong>
+  <div class="muestra">
+    @switch (estado()) {
+      @case ('cargando') {
+        <g-esqueleto-carga tipo="tabla" />
+      }
+      @case ('error') {
+        <p>Vista previa no disponible.</p>
+        <g-boton variante="secundario" tamano="sm" (click)="preparar()">Reintentar</g-boton>
+      }
+      @case ('listo') {
+        <table aria-label="Vista previa de las primeras filas">
+          <tbody>
+            @for (fila of muestra(); track fila.id) {
+              <tr>
+                @for (celda of fila.celdas; track celda.id) {
+                  <td [title]="celda.texto">{{ celda.texto }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    }
+  </div>
+  @if (error()) {
+    <p role="alert" class="error">{{ error() }}</p>
+  }
+  <g-boton
+    pie
+    variante="fantasma"
+    [icono]="iconos.copiar"
+    [deshabilitado]="estado() !== 'listo' || capa.ocupada()"
+    (click)="copiar()"
+    >Copiar para Excel</g-boton
+  >
+  <g-boton
+    pie
+    [icono]="iconos.descargar"
+    [cargando]="capa.ocupada()"
+    textoCarga="Descargando…"
+    (click)="descargar()"
+    >Descargar</g-boton
+  >
+</g-modal>

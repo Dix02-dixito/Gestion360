@@ -1,0 +1,12 @@
+<g-panel-lateral titulo="Detalle del movimiento" [subtitulo]="movimiento.nombre">
+  <g-lista-detalle [datos]="detalles" />
+  @if (movimiento.productoId) {
+    <a
+      pie
+      class="boton"
+      [routerLink]="['/negocio/productos', movimiento.productoId]"
+      (click)="capa.cancelar()"
+      >Ver producto</a
+    >
+  }
+</g-panel-lateral>

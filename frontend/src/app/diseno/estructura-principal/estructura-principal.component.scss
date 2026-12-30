@@ -1,0 +1,55 @@
+:host {
+  display: grid;
+  grid-template-columns: var(--ancho-menu) minmax(0, 1fr);
+  transition: grid-template-columns 0.2s;
+  min-height: 100dvh;
+}
+:host(.plegado) {
+  grid-template-columns: var(--ancho-plegado) minmax(0, 1fr);
+}
+main {
+  margin: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding: var(--espacio-contenido);
+}
+.zona {
+  min-width: 0;
+}
+.saltar {
+  color: var(--acento);
+  position: fixed;
+  left: 15px;
+  top: -100px;
+  z-index: 99;
+  padding: 8px;
+  background: white;
+  &:focus {
+    top: 10px;
+  }
+}
+@media (max-width: 960px) {
+  :host,
+  :host(.plegado) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: var(--overlay);
+    animation: fundir 0.15s ease;
+  }
+  g-menu-lateral {
+    z-index: 20;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(280px, 92vw);
+    transform: translateX(-100%);
+    transition: transform 0.22s;
+  }
+  :host(.abierto) g-menu-lateral {
+    transform: none;
+  }
+}

@@ -1,0 +1,12 @@
+<div class="campo">
+  <label [attr.for]="identificador()" [class.obligatorio]="obligatorio()">{{
+    etiqueta()
+  }}</label><ng-content />
+  <span [id]="identificador() + '-mensaje'" aria-live="polite">
+    @if (error()) {
+      <span class="error-campo">{{ error() }}</span>
+    } @else if (ayuda()) {
+      <span class="detalle">{{ ayuda() }}</span>
+    }
+  </span>
+</div>

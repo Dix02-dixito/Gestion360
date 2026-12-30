@@ -1,0 +1,7 @@
+<ng-template #cliente let-fila
+  ><g-persona [nombre]="fila.nombre" [detalle]="fila.telefono"
+/></ng-template>
+@if (consulta.fallo()) {
+  <g-estado-consulta [fallo]="true" (reintentar)="consulta.recargar()" />
+}
+<g-pagina-mantenimiento #pagina [configuracion]="config()" />

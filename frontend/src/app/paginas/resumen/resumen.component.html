@@ -1,0 +1,54 @@
+@let vista = datos();
+@if (!panel) {
+  <a [routerLink]="espacio.panel()"><svg [lucideIcon]="volver" [size]="16"></svg>Volver al panel</a>
+}
+
+@if (vista === 'error') {
+  <g-tarjeta
+    ><g-estado-vacio
+      titulo="No pudimos cargar la información"
+      texto="Comprueba tu conexión e inténtalo de nuevo."
+      ><g-boton (click)="reintentar()">Reintentar</g-boton></g-estado-vacio
+    ></g-tarjeta
+  >
+} @else if (!vista) {
+  <g-esqueleto-carga />
+} @else {
+  <g-encabezado-pagina
+    [titulo]="titulo"
+    [subtitulo]="espacio.titulo() + ' · ' + periodo.seleccionado().nombre"
+  >
+    @if (panel) {
+      <g-boton acciones variante="secundario" [icono]="descarga" (click)="exportar()">Exportar</g-boton>
+    }
+  </g-encabezado-pagina>
+  @if (!panel) {
+    <g-alerta>Vista previa de navegación. Se muestra el resumen de {{ espacio.titulo() }}.</g-alerta>
+  }
+  <div class="rejilla-kpi">
+    @for (dato of vista.indicadores; track dato.nombre) {
+      <g-tarjeta-kpi [dato]="dato" />
+    }
+  </div>
+  <div class="rejilla-doble">
+    <g-tarjeta [titulo]="vista.titulo" [subtitulo]="vista.descripcion"
+      ><g-grafico [configuracion]="vista.grafico" [etiqueta]="vista.titulo"
+    /></g-tarjeta>
+    <g-tarjeta [titulo]="vista.grupo" [subtitulo]="periodo.seleccionado().nombre">
+      @for (categoria of vista.categorias; track categoria.nombre) {
+        <div class="grupo">
+          <p>
+            {{ categoria.nombre }}<strong class="mono">{{ categoria.monto }}</strong>
+          </p>
+          <g-barra-progreso
+            [etiqueta]="categoria.nombre"
+            [color]="categoria.color"
+            [valor]="categoria.porcentaje"
+          />
+        </div>
+      } @empty {
+        <g-estado-vacio titulo="Sin movimientos" texto="No hay movimientos en este período." />
+      }
+    </g-tarjeta>
+  </div>
+}

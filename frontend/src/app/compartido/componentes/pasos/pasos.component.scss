@@ -1,0 +1,47 @@
+ol {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  flex: 1;
+  text-align: center;
+  color: var(--apagado);
+  font-weight: 500;
+  font-size: 12px;
+  &:not(:first-child)::before {
+    content: '';
+    height: 2px;
+    width: 100%;
+    right: 50%;
+    top: 13px;
+    position: absolute;
+    background: var(--borde);
+  }
+  span {
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--borde-2);
+    box-shadow: 0 0 0 4px white;
+  }
+  &.activo {
+    color: var(--acento);
+    font-weight: 600;
+    &::before,
+    span {
+      background: var(--acento);
+      color: white;
+    }
+  }
+}

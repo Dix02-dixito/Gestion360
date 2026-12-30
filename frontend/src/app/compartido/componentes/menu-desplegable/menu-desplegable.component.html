@@ -1,0 +1,16 @@
+@if (origen(); as ancla) {
+  <ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOpen]="abierto()"
+    [cdkConnectedOverlayOrigin]="ancla"
+    [cdkConnectedOverlayPositions]="posiciones()"
+    [cdkConnectedOverlayViewportMargin]="12"
+    [cdkConnectedOverlayPush]="true"
+    (overlayOutsideClick)="fuera($event)"
+    (overlayKeydown)="teclado($event)"
+    (attach)="adjuntar()"
+    (detach)="cerrar.emit()"
+  >
+    <div #opciones class="desplegable" [class.ancho]="ancho()"><ng-content /></div>
+  </ng-template>
+}

@@ -1,0 +1,48 @@
+.asistente {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+g-pasos {
+  max-width: 660px;
+  width: 100%;
+  margin: 4px auto -12px;
+}
+.campos-paso {
+  max-width: 780px;
+  width: 100%;
+  margin: auto;
+}
+.con-logo {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(230px, 1fr);
+  gap: 16px;
+}
+img {
+  display: block;
+  object-fit: contain;
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 16px;
+  border-radius: 9px;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: end;
+}
+.asistente:has(.campos-paso:not(.con-logo)) {
+  max-width: 780px;
+}
+.error button {
+  font-weight: 600;
+}
+@media (max-width: 1080px) {
+  .con-logo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

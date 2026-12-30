@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+div {
+  display: flex;
+  overflow-x: auto;
+  align-items: stretch;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--borde-2);
+  scrollbar-width: thin;
+  width: fit-content;
+  max-width: 100%;
+}
+button {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 8px;
+  color: var(--texto-2);
+  white-space: nowrap;
+  flex: auto;
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+  &:hover {
+    color: var(--acento);
+  }
+  &.activa {
+    font-weight: 600;
+    background: white;
+    box-shadow: 0 1px 3px #132f3826;
+    color: var(--acento);
+  }
+}
+@media (max-width: 420px) {
+  button {
+    padding-inline: 9px;
+  }
+}
+.tabs {
+  width: 100%;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--borde);
+  gap: 22px;
+  button {
+    border-radius: 0;
+    flex: none;
+    font-size: 13.5px;
+    padding: 10px 2px 12px;
+    border-bottom: 2px solid transparent;
+    &.activa {
+      background: none;
+      box-shadow: none;
+      border-color: var(--acento);
+    }
+  }
+}
+@media (max-width: 460px) {
+  .tabs {
+    gap: 12px;
+    justify-content: space-between;
+    button {
+      font-size: 13px;
+      padding-inline: 0;
+    }
+  }
+}

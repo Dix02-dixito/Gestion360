@@ -1,0 +1,30 @@
+<header>
+  <g-boton-icono [icono]="anterior" etiqueta="Mes anterior" (click)="cambiar(-1)" />
+  <h2 aria-live="polite">{{ titulo() }}</h2>
+  <g-boton-icono [icono]="siguiente" etiqueta="Mes siguiente" (click)="cambiar(1)" />
+</header>
+<div class="calendario">
+  @for (nombre of semana; track nombre) {
+    <div class="semana">{{ nombre }}</div>
+  }
+  @for (dia of dias(); track dia.fecha) {
+    <button
+      type="button"
+      [disabled]="!dia.actual"
+      [attr.aria-current]="dia.hoy ? 'date' : null"
+      [attr.aria-label]="dia.etiqueta"
+      [attr.aria-pressed]="dia.fecha === seleccionado()"
+      (click)="elegir.emit(dia.fecha)"
+    >
+      <b>{{ dia.numero }}</b>
+      <div>
+        @for (evento of dia.eventos; track evento.id) {
+          <span [class]="evento.tipo">{{ evento.titulo }}</span>
+        }
+        @if (dia.mas) {
+          <small>+{{ dia.mas }}</small>
+        }
+      </div>
+    </button>
+  }
+</div>

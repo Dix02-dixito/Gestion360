@@ -1,0 +1,15 @@
+<div aria-live="polite" aria-relevant="additions">
+  @for (item of servicio.avisos(); track item.id) {
+    <div class="toast" [class.fallo]="item.tono === 'peligro'">
+      <svg [lucideIcon]="iconos[item.tono]"></svg><span>{{ item.mensaje }}</span>
+      <button
+        type="button"
+        class="icono-boton"
+        aria-label="Cerrar aviso"
+        (click)="servicio.cerrar(item.id)"
+      >
+        <svg [lucideIcon]="iconos.cerrar"></svg>
+      </button>
+    </div>
+  }
+</div>

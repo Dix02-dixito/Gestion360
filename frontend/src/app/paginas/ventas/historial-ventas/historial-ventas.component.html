@@ -1,0 +1,39 @@
+<g-encabezado-pagina titulo="Historial de ventas" subtitulo="Consulta ventas, cobros y comprobantes."
+  ><a acciones routerLink="/negocio/punto-venta" class="boton"
+    ><svg [lucideIcon]="iconos.nuevo"></svg>Registrar venta</a
+  ></g-encabezado-pagina
+>
+<div class="contenido">
+  @if (indicadores().length && tabla.estado() === 'datos') {
+    <g-indicadores [datos]="indicadores()" />
+  }
+  @if (cliente.fallo()) {
+    <g-alerta tono="aviso"
+      >No se pudo cargar el filtro de clientes.
+      <g-boton variante="secundario" tamano="sm" (click)="cliente.recargar()"
+        >Reintentar</g-boton
+      ></g-alerta
+    >
+  }
+  <ng-template #acciones let-v
+    ><g-boton-icono etiqueta="Ver detalle" [icono]="iconos.ver" (click)="ver(v)" /><g-boton-icono
+      etiqueta="Descargar comprobante"
+      [deshabilitado]="recibo.ocupada()"
+      [icono]="iconos.descargar"
+      (click)="descargar(v)"
+  /></ng-template>
+  <g-tarjeta
+    ><g-tabla-datos
+      #tabla
+      clave="ventas"
+      titulo="Historial de ventas"
+      [columnas]="columnas"
+      [filtros]="filtros()"
+      [fuente]="fuente"
+      [tamano]="8"
+      [acciones]="acciones"
+      [exportar]="exportar"
+      buscar="Buscar por número o cliente…"
+      (seleccionar)="ver($event)"
+  /></g-tarjeta>
+</div>

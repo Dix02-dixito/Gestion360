@@ -1,0 +1,47 @@
+{
+  "name": "gestion360",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test --watch=false",
+    "lint": "eslint src",
+    "formato": "prettier --write .",
+    "tipos": "ngc -p tsconfig.biblioteca.json",
+    "verificar": "prettier --check . && npm run lint && npm run tipos && npm test && npm run build",
+    "api": "node --use-env-proxy herramientas/generar-api.mjs"
+  },
+  "dependencies": {
+    "@angular/cdk": "22.3.5",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@lucide/angular": "1.96.0",
+    "chart.js": "^4.5.1",
+    "ng2-charts": "12.0.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "@eslint/js": "^10.0.0",
+    "angular-eslint": "22.9.0",
+    "eslint": "^10.0.0",
+    "jsdom": "^28.1.0",
+    "prettier": "^3.8.0",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "8.79.0",
+    "vitest": "^4.0.8"
+  }
+}

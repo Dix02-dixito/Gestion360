@@ -1,0 +1,89 @@
+<g-encabezado-pagina
+  [migas]="[{ nombre: 'Pedidos', ruta: '/negocio/pedidos' }]"
+  [titulo]="id() ? 'Editar pedido' : 'Nuevo pedido'"
+  subtitulo="Programa la entrega y registra el anticipo del cliente."
+/>
+@if (consulta.datos(); as datos) {
+  @if (datos.original && datos.original.estado !== 'Pendiente') {
+    <g-alerta tono="aviso">Solo se pueden editar los pedidos pendientes.</g-alerta>
+  } @else if (datos.faltante) {
+    <g-alerta tono="aviso"
+      >Un producto del pedido está inactivo. Actívalo en el catálogo antes de editar este
+      pedido.</g-alerta
+    >
+  } @else if (!datos.clientes.length || !datos.productos.length) {
+    <g-alerta tono="aviso"
+      >Para registrar un pedido debes tener <a routerLink="/negocio/clientes">clientes</a> y
+      <a routerLink="/negocio/productos">productos</a> activos.</g-alerta
+    >
+  } @else {
+    <form class="rejilla-doble" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+      <div class="grupo">
+        <g-tarjeta titulo="Datos del pedido"
+          ><g-formulario-dinamico [formulario]="formulario" [campos]="datos.campos"
+        /></g-tarjeta>
+        <g-tarjeta titulo="Productos" subtitulo="El stock se descuenta al entregar el pedido.">
+          <div class="selector">
+            <select class="control" aria-label="Producto" [formControl]="seleccion">
+              <option value="">Selecciona un producto</option>
+              @for (p of datos.productos; track p.id) {
+                <option [value]="p.id" [disabled]="!carrito.admite(p)">
+                  {{ p.nombre }} · {{ dinero(p.precio) }}
+                </option>
+              }
+            </select>
+            <g-boton
+              variante="secundario"
+              [icono]="iconos.agregar"
+              [deshabilitado]="!seleccion.value"
+              (click)="agregar()"
+              >Agregar</g-boton
+            >
+          </div>
+          <g-editor-lineas [carrito]="carrito" />
+          @if (carrito.pendientes()) {
+            <g-alerta tono="aviso">Hay unidades por reponer antes de la entrega.</g-alerta>
+          }
+        </g-tarjeta>
+      </div>
+      <aside>
+        <g-tarjeta titulo="Resumen del pedido"
+          ><div class="grupo">
+            <g-resumen-importes [datos]="total()" />
+            <g-formulario-dinamico [formulario]="formulario" [campos]="pago()" />
+            @if (saldo() < 0) {
+              <g-alerta tono="peligro">{{
+                id()
+                  ? 'El total es inferior al importe ya cobrado.'
+                  : 'El anticipo no puede superar el total.'
+              }}</g-alerta>
+            } @else {
+              <div class="saldo">
+                Por cobrar <strong class="mono">{{ dinero(saldo()) }}</strong>
+              </div>
+            }
+            @if (accion.error()) {
+              <g-alerta tono="peligro"
+                >{{ accion.error() }}
+                @if (accion.conflicto()) {
+                  <g-boton variante="secundario" (click)="consulta.recargar()">Recargar pedido</g-boton>
+                }
+              </g-alerta>
+            }
+            <g-boton
+              [icono]="iconos.guardar"
+              [bloque]="true"
+              tipo="submit"
+              [cargando]="accion.ocupada()"
+              [deshabilitado]="!carrito.unidades() || saldo() < 0 || accion.conflicto()"
+              >{{ id() ? 'Guardar cambios' : 'Registrar pedido' }}</g-boton
+            >
+            <a class="boton secundario" routerLink="/negocio/pedidos">Cancelar</a>
+          </div></g-tarjeta
+        >
+      </aside>
+    </form>
+  }
+} @else {
+  <g-estado-consulta [fallo]="consulta.fallo()" (reintentar)="consulta.recargar()" />
+}

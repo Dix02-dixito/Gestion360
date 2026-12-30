@@ -1,0 +1,44 @@
+fieldset,
+aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  align-content: start;
+  gap: 16px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+aside {
+  align-self: start;
+  position: sticky;
+  top: 88px;
+}
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+strong {
+  display: block;
+  font-size: 25px;
+  color: var(--acento);
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+strong.negativo {
+  color: var(--peligro);
+}
+.detalle {
+  margin-top: 8px;
+}
+g-alerta a {
+  text-decoration: underline;
+}
+@media (max-width: 960px) {
+  aside {
+    position: static;
+  }
+}
